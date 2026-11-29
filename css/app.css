@@ -154,3 +154,17 @@ textarea,input[type=text],input[type=password],input:not([type]),input[type=numb
 .tab.ed tr.pai td{background:var(--alt);font-weight:600}
 @media (max-width:600px){.tab.ed .stc{width:96px}.tab.ed .pill{padding:6px 8px;font-size:12px;white-space:nowrap;min-height:36px}}
 .linha input{flex:1 1 200px;min-width:0}
+
+/* prova transcrita no ensaio */
+.prova{max-width:760px;margin:16px 0}
+.ptexto{font-weight:400;background:#fafaf9;border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin:22px 0 10px;font-family:var(--serif);font-size:17px;line-height:1.6}
+.ptexto p{font-weight:400;margin:0 0 10px;text-indent:1.6em;text-align:justify;hyphens:auto}
+.ptexto .pfonte{text-indent:0;text-align:right;font-size:13px;color:var(--mut);margin-top:8px}
+.ptab{margin:6px auto 12px;font-family:system-ui,sans-serif;font-size:15px}
+.pcmd{font-weight:600;margin:18px 0 8px}
+.pitem{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.pitem>p{margin:0 0 8px;font-size:17px;line-height:1.55;text-align:justify;hyphens:auto}
+.pitem .fi{border:none;padding:0;gap:6px}
+.pitem .fn{display:none}
+.visto{font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:6px;padding:0 5px;font-weight:400}
+.fgab{margin-left:8px;font-size:13px;color:var(--mut)}

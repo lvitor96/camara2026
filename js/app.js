@@ -33,7 +33,7 @@ const S = {
   da: { hist: [], it: {}, cal: {} },
   plano: { chk: {}, dias: {}, sim: {} },
   cad: { A: {}, dom: {}, mot: {}, rev: {} },
-  ensaios: [], pecas: [], peca: null,
+  ensaios: [], pecas: [], peca: null, provas: [],
   view: local.get('view', 'hoje'),
   foco: local.get('foco', false),
   errAss: local.get('errAss', ''),
@@ -181,7 +181,8 @@ function resultadoEnsaio(e) {
   if (e.resumo) return null;
   if (!e.gab || !e.resp) return null;
   const N = e.n;
-  const r = { p1: 0, p2: 0, c: 0, e: 0, b: 0, x: 0, porBloco: {}, cal: { c: [0, 0], d: [0, 0], k: [0, 0] }, mc: 0, gc: 0, resp: 0 };
+  const r = { p1: 0, p2: 0, c: 0, e: 0, b: 0, x: 0, porBloco: {}, cal: { c: [0, 0], d: [0, 0], k: [0, 0] }, mc: 0, gc: 0, resp: 0, sv: 0, nv: 0 };
+  const vistos = new Set(e.vistos || []);
   const blocoDe = (i) => normBlocos(e.blocos).find((b) => i + 1 >= b.ini && i + 1 <= b.fim);
   for (let i = 0; i < N; i++) {
     const a = e.resp[i] || '-', g = e.gab[i] || '-', gr = (e.grau || '')[i] || '-';
@@ -194,6 +195,7 @@ function resultadoEnsaio(e) {
     else if (a === g) { pts = 1; r.c++; pb.c++; }
     else { pts = -1; r.e++; pb.e++; }
     r[parte] += pts;
+    if (vistos.has(i + 1)) r.nv++; else r.sv += pts;
     if (a !== '-' && g !== 'X' && g !== '-') {
       r.resp++; if (a === 'C') r.mc++; if (g === 'C') r.gc++;
       if (GRAUS[gr]) { r.cal[gr][0]++; if (a === g) r.cal[gr][1]++; }
@@ -497,10 +499,68 @@ function salvarEnsaio() {
   clearTimeout(timers.ens);
   timers.ens = setTimeout(() => fb.gravar('ensaios/' + e.id, { ...dados, v: Date.now() }).catch((er) => aviso('Falha ao salvar o ensaio: ' + er.message)), 500);
 }
+// ----- Provas transcritas (coleção provas/<id>; o conteúdo vai como texto JSON porque o Firestore não aceita array aninhado) -----
+function lerProvas(lista) {
+  return (lista || []).map((p) => { try { return { ...JSON.parse(p.json), id: p.id }; } catch { return null; } }).filter(Boolean)
+    .sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+}
+const provaDe = (e) => (e && e.provaId ? S.provas.find((p) => p.id === e.provaId) : null);
+const normTxt = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Itens da prova que já passaram pelo banco: respondidos em sessão (it.s > 0) ou no caderno de erros.
+function vistosDaProva(pr) {
+  if (!S.banco || !pr) return { vistos: [], noBanco: [] };
+  const idx = new Map();
+  for (const b of BK) for (const d of itens(b)) idx.set(normTxt(d.q).slice(0, 160), [b, d]);
+  for (const d of S.banco.cadx || []) idx.set(normTxt(d.q).slice(0, 160), [d.b_, d]);
+  const vistos = [], noBanco = [];
+  for (const bl of pr.blocos) {
+    if (bl.k !== 'i') continue;
+    const hit = idx.get(normTxt(bl.s.replace(/\*/g, '')).slice(0, 160));
+    if (!hit) continue;
+    const [b, d] = hit; const r = (S[b] && S[b].it[String(d.id)]) || null;
+    if ((r && r.s > 0) || S.cad.A[b + ':' + d.id]) vistos.push(bl.n); else noBanco.push(bl.n);
+  }
+  return { vistos, noBanco };
+}
+// **negrito** e *itálico* do caderno, depois de escapar o texto
+const fmtProva = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>');
+function botoesItem(e, i) {
+  const a = e.resp[i] || '-', g = e.grau[i] || '-', gb = e.gab ? e.gab[i] : '';
+  const st = gb ? (gb === 'X' ? 'anul' : a === '-' ? '' : a === gb ? 'ok' : 'no') : '';
+  return `<div class="fi ${st}" data-fi="${i}"><span class="fn">${i + 1}</span>${['C', 'E'].map((x) => `<button class="fx ${a === x ? 'on' : ''}" data-act="fmarca" data-i="${i}" data-a="${x}" aria-label="Item ${i + 1} ${x}">${x}</button>`).join('')}${Object.keys(GRAUS).map((x) => `<button class="fg ${g === x ? 'on' : ''}" data-act="fgrau" data-i="${i}" data-g="${x}" title="${GRAUS[x]}" aria-label="Item ${i + 1} ${GRAUS[x]}">${{ c: 'Ce', d: 'Dú', k: 'Ch' }[x]}</button>`).join('')}${gb ? `<span class="fgab">gab. ${gb === 'X' ? 'anulado' : gb}</span>` : ''}</div>`;
+}
+function vProva(e, pr) {
+  const vistos = new Set(e.vistos || []);
+  return `<div class="prova">${pr.blocos.map((b) => {
+    if (b.k === 't') {
+      let t = 0;
+      const ps = b.p.map((p) => (p === '[[tab]]' ? tabelaProva((b.tab || [])[t++]) : `<p>${fmtProva(p)}</p>`)).join('');
+      return `<div class="ptexto">${ps}${b.f ? `<p class="pfonte">${fmtProva(b.f)}</p>` : ''}</div>`;
+    }
+    if (b.k === 'c') return `<p class="pcmd">${fmtProva(b.s)}</p>`;
+    const i = b.n - 1;
+    return `<div class="pitem" id="it${b.n}"><p><b>${b.n}</b>${vistos.has(b.n) ? ' <span class="visto">já visto</span>' : ''} ${fmtProva(b.s)}</p>${botoesItem(e, i)}</div>`;
+  }).join('')}</div>`;
+}
+function tabelaProva(rows) {
+  if (!rows || !rows.length) return '';
+  return `<table class="tab ptab"><thead><tr>${rows[0].map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+async function importarProva(j) {
+  if (!j.prova || !j.prova.id || !Array.isArray(j.prova.blocos) || !j.prova.gab) throw new Error('arquivo não parece ser uma prova');
+  const p = j.prova;
+  const itens = p.blocos.filter((b) => b.k === 'i').length;
+  if (p.gab.length !== p.n || itens !== p.n) throw new Error(`prova com ${itens} itens e gabarito de ${p.gab.length}; esperado ${p.n}`);
+  await fb.gravar('provas/' + p.id, { json: JSON.stringify(p), nome: p.nome, v: Date.now() });
+  const i = S.provas.findIndex((x) => x.id === p.id); if (i >= 0) S.provas[i] = p; else S.provas.push(p);
+  return p;
+}
+
 function vEnsaio() {
   const e = S.ens; if (!e) return vDesempenho();
   if (e.resumo) return `<h1>${esc(e.nome)}</h1><p>${dm(e.data)} · registro resumido.</p><div class="cards3"><div class="card"><p class="mut">P1</p><p class="num ${e.resumo.p1 < CORTES.p1 ? 'alerta' : ''}">${e.resumo.p1}</p></div><div class="card"><p class="mut">P2</p><p class="num">${e.resumo.p2}</p></div><div class="card"><p class="mut">Total</p><p class="num">${e.resumo.total}</p></div></div><p class="just">${esc(e.obs || '')}</p><button class="btn sec" data-view="desempenho">Voltar</button>`;
   if (e.etapa === 'config') return `<h1>Novo ensaio</h1><form class="filtros" data-form="ensaio">
+    <label class="larga">Prova<select name="prova" data-act="ensProva"><option value="">Nenhuma (só a folha de respostas)</option>${S.provas.map((p) => `<option value="${esc(p.id)}" ${e.provaId === p.id ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
     <label>Nome<input name="nome" value="${esc(e.nome)}"></label>
     <label>Itens<select name="n"><option ${e.n === 90 ? 'selected' : ''}>90</option><option ${e.n === 180 ? 'selected' : ''}>180</option></select></label>
     <label>Fim da P1 no item<input name="corte" type="number" value="${e.corte}"></label>
@@ -510,12 +570,14 @@ function vEnsaio() {
   const r = e.gab ? resultadoEnsaio(e) : null;
   const marc = (e.resp.match(/[CE]/g) || []).length;
   const ritmo = marc ? Math.round(e.tempo / marc) : 0;
-  const folha = Array.from({ length: e.n }, (_, i) => {
+  const pr = provaDe(e);
+  const folha = pr ? '' : Array.from({ length: e.n }, (_, i) => {
     const a = e.resp[i] || '-', g = e.grau[i] || '-', gb = e.gab ? e.gab[i] : '';
     const st = gb ? (gb === 'X' ? 'anul' : a === '-' ? '' : a === gb ? 'ok' : 'no') : '';
-    return `<div class="fi ${st}"><span class="fn">${i + 1}</span>${['C', 'E'].map((x) => `<button class="fx ${a === x ? 'on' : ''}" data-act="fmarca" data-i="${i}" data-a="${x}" aria-label="Item ${i + 1} ${x}">${x}</button>`).join('')}${Object.keys(GRAUS).map((x) => `<button class="fg ${g === x ? 'on' : ''}" data-act="fgrau" data-i="${i}" data-g="${x}" title="${GRAUS[x]}" aria-label="Item ${i + 1} ${GRAUS[x]}">${{ c: 'Ce', d: 'Dú', k: 'Ch' }[x]}</button>`).join('')}${gb ? `<span class="gb">${gb}</span>` : ''}</div>`;
+    return `<div class="fi ${st}" data-fi="${i}"><span class="fn">${i + 1}</span>${['C', 'E'].map((x) => `<button class="fx ${a === x ? 'on' : ''}" data-act="fmarca" data-i="${i}" data-a="${x}" aria-label="Item ${i + 1} ${x}">${x}</button>`).join('')}${Object.keys(GRAUS).map((x) => `<button class="fg ${g === x ? 'on' : ''}" data-act="fgrau" data-i="${i}" data-g="${x}" title="${GRAUS[x]}" aria-label="Item ${i + 1} ${GRAUS[x]}">${{ c: 'Ce', d: 'Dú', k: 'Ch' }[x]}</button>`).join('')}${gb ? `<span class="gb">${gb}</span>` : ''}</div>`;
   }).join('');
   const res = r ? `<section class="resultado"><h2>Resultado</h2><div class="cards3"><div class="card"><p class="mut">P1 (corte ${CORTES.p1})</p><p class="num ${r.p1 < CORTES.p1 ? 'alerta' : ''}">${r.p1}</p></div>${e.n > (e.corte || 90) ? `<div class="card"><p class="mut">P2 (corte ${CORTES.p2})</p><p class="num ${r.p2 < CORTES.p2 ? 'alerta' : ''}">${r.p2}</p></div>` : ''}<div class="card"><p class="mut">Total</p><p class="num">${r.total}</p></div></div>
+    ${r.nv ? `<p>Sem ${r.nv === 1 ? 'o item já visto' : `os ${r.nv} itens já vistos`} no banco: <b>${r.sv}</b> em ${e.n - r.nv} itens. É o número que mede você hoje.</p>` : ''}
     <p>${r.c} certos · ${r.e} errados · ${r.b} em branco · ${r.x} anulados (contam a favor). Marcou C em ${pct(r.mc, r.resp)}; gabarito C em ${pct(r.gc, r.resp)}${Math.abs(Math.round(((r.mc - r.gc) / (r.resp || 1)) * 100)) > 5 ? ' — <b class="alerta">viés de ' + sinal(Math.round(((r.mc - r.gc) / r.resp) * 100)) + ' p.p.</b>' : ''}.</p>
     <table class="tab"><thead><tr><th>Bloco</th><th class="n">C</th><th class="n">E</th><th class="n">Branco</th><th class="n">Líquido</th></tr></thead><tbody>${Object.entries(r.porBloco).map(([n, v]) => `<tr><td>${esc(n)}</td><td class="n">${v.c}</td><td class="n">${v.e}</td><td class="n">${v.b}</td><td class="n ${v.c - v.e < 0 ? 'alerta' : ''}">${sinal(v.c - v.e)}</td></tr>`).join('')}</tbody></table>
     ${tabelaCalibracao(r.cal)}</section>` : '';
@@ -524,9 +586,10 @@ function vEnsaio() {
     <button class="btn sm" data-act="relogio">${e.rodando ? 'Pausar' : 'Iniciar'}</button></div></div>
     ${ritmo && ritmo < 60 && marc > 10 ? '<p class="alerta">Ritmo abaixo de 60 s por item. O piso é 80 s. Volte ao texto antes de marcar.</p>' : ''}
     <p class="mut">Para cada item: C ou E (toque de novo para desmarcar) e o grau: Ce = certeza, Dú = dúvida, Ch = chute.</p>
-    <div class="folha">${folha}</div>
-    <section><h2>Corrigir</h2><p class="mut">Cole o gabarito definitivo, um caractere por item: C, E ou X para anulado. Espaços e quebras de linha são ignorados.</p>
-    <textarea data-act="gab" rows="3" placeholder="CEECE…">${esc(e.gab)}</textarea><button class="btn" data-act="corrigir">Corrigir</button></section>${res}
+    ${pr ? vProva(e, pr) : `<div class="folha">${folha}</div>`}
+    ${pr ? `<section><h2>Corrigir</h2>${e.gab ? '<p class="mut">Corrigido pelo gabarito definitivo da prova.</p>' : `<p class="mut">O gabarito definitivo já está guardado com a prova e só aparece depois da correção. Corrija só quando terminar.</p><button class="btn" data-act="corrigir">Terminei: corrigir</button>`}</section>`
+      : `<section><h2>Corrigir</h2><p class="mut">Cole o gabarito definitivo, um caractere por item: C, E ou X para anulado. Espaços e quebras de linha são ignorados.</p>
+    <textarea data-act="gab" rows="3" placeholder="CEECE…">${esc(e.gab)}</textarea><button class="btn" data-act="corrigir">Corrigir</button></section>`}${res}
     <p><button class="btn sec" data-act="ensSair">Salvar e sair</button></p>`;
 }
 function fmtTempo(s) { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; }
@@ -694,6 +757,7 @@ function vAjustes() {
   <label class="btn sec">Importar banco.json<input type="file" accept=".json,application/json" data-act="impBanco" hidden></label></section>
   <section><h2>Progresso</h2><p class="mut">Importa o arquivo de migração gerado a partir dos artefatos antigos. Mescla com o que já existe: não apaga nada.</p>
   <label class="btn sec">Importar progresso.json<input type="file" accept=".json,application/json" data-act="impProg" hidden></label>
+  <label class="btn sec">Importar prova.json<input type="file" accept=".json,application/json" data-act="impProva" hidden></label>
   <button class="btn sec" data-act="exportar">Baixar cópia de segurança</button></section>
   <section><h2>Sobre</h2><p class="mut">Versão 6.7 (26/11). Dados no Firebase (projeto camara2026-abdb6), acessíveis só pela sua conta. Funciona offline e sincroniza quando a conexão volta.</p></section>`;
 }
@@ -770,13 +834,17 @@ document.addEventListener('click', async (ev) => {
     case 'ensComecar': {
       const f = $('[data-form="ensaio"]'); const fd = new FormData(f);
       e.nome = fd.get('nome') || e.nome; e.n = +fd.get('n'); e.corte = +fd.get('corte') || 90; e.blocosTxt = fd.get('blocos'); e.blocos = parseBlocos(e.blocosTxt);
+      const pr = S.provas.find((p) => p.id === fd.get('prova'));
+      if (pr) { e.provaId = pr.id; e.n = pr.n; e.corte = pr.corte || pr.n; const v = vistosDaProva(pr); e.vistos = v.vistos; e.noBanco = v.noBanco; } else delete e.provaId;
       e.resp = '-'.repeat(e.n); e.grau = '-'.repeat(e.n); e.etapa = 'folha'; salvarEnsaio(); render(); break;
     }
     case 'fmarca': { const i = +a.dataset.i, v = a.dataset.a; const arr = e.resp.padEnd(e.n, '-').split(''); arr[i] = arr[i] === v ? '-' : v; e.resp = arr.join(''); salvarEnsaio(); atualizaFolha(i); break; }
     case 'fgrau': { const i = +a.dataset.i, v = a.dataset.g; const arr = e.grau.padEnd(e.n, '-').split(''); arr[i] = arr[i] === v ? '-' : v; e.grau = arr.join(''); salvarEnsaio(); atualizaFolha(i); break; }
     case 'relogio': e.rodando = !e.rodando; salvarEnsaio(); render(); break;
     case 'corrigir': {
-      const t = ($('[data-act="gab"]').value || '').toUpperCase().replace(/[^CEX]/g, '');
+      const pr = provaDe(e);
+      if (pr && !confirm('Corrigir agora? Depois disso o gabarito aparece em cada item.')) break;
+      const t = pr ? pr.gab : ($('[data-act="gab"]').value || '').toUpperCase().replace(/[^CEX]/g, '');
       if (t.length !== e.n) { aviso(`O gabarito tem ${t.length} itens; o ensaio tem ${e.n}.`); break; }
       e.gab = t; e.rodando = false; salvarEnsaio();
       // erros do ensaio não entram no caderno automaticamente: os itens não estão no banco.
@@ -792,9 +860,12 @@ document.addEventListener('click', async (ev) => {
 });
 
 function atualizaFolha(i) {
-  const e = S.ens; const linha = document.querySelectorAll('.fi')[i]; if (!linha) return;
-  linha.querySelectorAll('.fx').forEach((b) => b.classList.toggle('on', e.resp[i] === b.dataset.a));
-  linha.querySelectorAll('.fg').forEach((b) => b.classList.toggle('on', e.grau[i] === b.dataset.g));
+  const e = S.ens; const linhas = document.querySelectorAll(`[data-fi="${i}"]`);
+  linhas.forEach((linha) => {
+    linha.querySelectorAll('.fx').forEach((b) => b.classList.toggle('on', e.resp[i] === b.dataset.a));
+    linha.querySelectorAll('.fg').forEach((b) => b.classList.toggle('on', e.grau[i] === b.dataset.g));
+  });
+  const el = document.querySelector('.ensaio-top .mut'); if (el) el.textContent = el.textContent.replace(/\d+ marcados/, (e.resp.match(/[CE]/g) || []).length + ' marcados');
 }
 
 document.addEventListener('change', async (ev) => {
@@ -821,7 +892,14 @@ document.addEventListener('change', async (ev) => {
     if (t.value) S.cad.mot[t.dataset.k] = t.value; else delete S.cad.mot[t.dataset.k]; salvar('cad');
   } else if (act === 'errFiltro') { S.errFiltro = t.value; render(); }
   else if (act === 'errAss') { S.errAss = t.value; local.set('errAss', t.value); render(); }
-  else if (act === 'impBanco' || act === 'impProg') {
+  else if (act === 'ensProva') {
+    const pr = S.provas.find((p) => p.id === t.value); const e = S.ens;
+    if (e) { if (pr) { e.provaId = pr.id; e.n = pr.n; e.corte = pr.corte || pr.n; e.blocosTxt = pr.blocosTxt || e.blocosTxt; e.nome = 'Ensaio ' + dm(e.data) + ' · ' + (pr.curto || pr.nome); } else delete e.provaId; render(); }
+  } else if (act === 'impProva') {
+    const f = t.files[0]; if (!f) return;
+    try { const p = await importarProva(JSON.parse(await f.text())); aviso(`Prova importada: ${p.nome} (${p.n} itens).`); render(); }
+    catch (er) { aviso('Falha ao importar a prova: ' + er.message); }
+  } else if (act === 'impBanco' || act === 'impProg') {
     const f = t.files[0]; if (!f) return;
     try {
       const j = JSON.parse(await f.text());
@@ -858,7 +936,8 @@ const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal:
 async function carregarTudo() {
   S.pronto = false; render();
   try {
-    const [leg, ti, da, plano, cad, ens, pecas] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.listar('ensaios'), fb.listar('pecas')]);
+    const [leg, ti, da, plano, cad, ens, pecas, provas] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch(() => [])]);
+    S.provas = lerProvas(provas);
     S.leg = { ...vazio.leg, ...(leg || {}) }; S.ti = { ...vazio.ti, ...(ti || {}) }; S.da = { ...vazio.da, ...(da || {}) };
     S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) };
     Object.assign(base, { leg: clone(leg), ti: clone(ti), da: clone(da), plano: clone(plano), cad: clone(cad) });
