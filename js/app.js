@@ -105,8 +105,40 @@ function itemDeProva(chave) {
   }
   if (!it) return null;
   const bl = normBlocos(parseBlocos(pr.blocosTxt || '')).find((x) => n >= x.ini && n <= x.fim);
-  const tx = !texto ? '' : texto.ln ? texto.ln.map(([num, l]) => (num ? num.padStart(3) + '  ' : '     ') + semMarcas(l)).join('\n') : texto.p.filter((x) => x !== '[[tab]]').map(semMarcas).join('\n\n');
-  return { id: pid + ':' + n, g: pr.gab[n - 1], q: semMarcas(it.s), m: semMarcas(cmd), n: (pr.curto || pr.nome) + ' · ' + (bl ? bl.nome : '—'), c: it.c || '', tx: tx ? tx + (texto.f ? '\n\n' + semMarcas(texto.f) : '') : '', o: 'real', s: (pr.curto || pr.nome) + ', item ' + (it.o || n), b_: 'pv' };
+  return { id: pid + ':' + n, g: pr.gab[n - 1], q: semMarcas(it.s), m: semMarcas(cmd), n: (pr.curto || pr.nome) + ' · ' + (bl ? bl.nome : '—'), c: it.c || '', tx: textoDoBloco(texto), o: 'real', s: (pr.curto || pr.nome) + ', item ' + (it.o || n), b_: 'pv' };
+}
+// Texto de apoio de uma prova transcrita, em texto corrido (linhas numeradas, tabela e fonte incluídas)
+function textoDoBloco(texto) {
+  if (!texto) return '';
+  let t = 0;
+  const tab = (rows) => (rows || []).map((r) => r.join(' | ')).join('\n');
+  const tx = texto.ln ? texto.ln.map(([num, l]) => (num ? String(num).padStart(3) + '  ' : '     ') + semMarcas(l)).join('\n')
+    : texto.p.map((x) => (x === '[[tab]]' ? tab((texto.tab || [])[t++]) : semMarcas(x))).join('\n\n');
+  return tx ? tx + (texto.f ? '\n\n' + semMarcas(texto.f) : '') : '';
+}
+// Item do banco ou do caderno sem texto próprio: procura o mesmo enunciado nas provas transcritas
+// e devolve o texto de apoio e o comando que o antecedem no caderno.
+let idxProvas = null, idxProvasChave = [];
+function apoioDaProva(d) {
+  if (!S.provas || !S.provas.length || !d || !d.q) return null;
+  if (!idxProvas || idxProvasChave.length !== S.provas.length || S.provas.some((p, i) => idxProvasChave[i] !== p)) {
+    idxProvas = new Map(); idxProvasChave = [...S.provas];
+    for (const pr of S.provas) {
+      let texto = null, cmd = '';
+      for (const b of pr.blocos || []) {
+        if (b.k === 't') { texto = b; cmd = ''; }
+        else if (b.k === 'c') cmd = b.s;
+        else if (b.k === 'i') {
+          const k = normTxt(semMarcas(b.s)), v = { texto, cmd, pr, n: b.n };
+          for (const t of [k.slice(0, 120), 'c:' + k.slice(0, 70)]) if (k && !idxProvas.has(t)) idxProvas.set(t, v);
+        }
+      }
+    }
+  }
+  const q = normTxt(semMarcas(d.q));
+  const h = idxProvas.get(q.slice(0, 120)) || (q.length >= 70 ? idxProvas.get('c:' + q.slice(0, 70)) : null);
+  if (!h) return null;
+  return { tx: textoDoBloco(h.texto), m: semMarcas(h.cmd), nome: h.pr.curto || h.pr.nome, n: h.n };
 }
 
 async function carregarBanco() {
@@ -388,7 +420,10 @@ function iniciarSessao(lista, rotulo, banco, revisao = false) {
 }
 function textoProva(d) {
   if (d.tx) return `<details class="txp" open><summary>Texto da prova</summary><pre>${esc(d.tx)}</pre></details>`;
-  if (!d.x || !S.banco.TX[d.x]) return '';
+  if (!d.x || !S.banco.TX[d.x]) {
+    const a = apoioDaProva(d);
+    return a && a.tx ? `<details class="txp" open><summary>Texto da prova · ${esc(a.nome)}, item ${a.n}</summary><pre>${esc(a.tx)}</pre></details>` : '';
+  }
   const sig = (d.a || '').match(/^(TQ|TL|CD14|PL|STJ|TRF6|FUB|PF)/); const u = sig && S.banco.TXL[sig[1]];
   return `<details class="txp" open><summary>Texto da prova${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">caderno em PDF</a>` : ''}</summary><pre>${esc(S.banco.TX[d.x])}</pre></details>`;
 }
@@ -413,7 +448,7 @@ function vSessao() {
   }
   return `<div class="sessao"><div class="sbar"><span>Item ${q.i + 1} de ${q.items.length} · ${esc(d.n)}</span><button class="btn sm sec" data-act="encerrar">Encerrar</button></div>
     <div class="prog"><div style="width:${(q.i / q.items.length) * 100}%"></div></div>
-    ${textoProva(d)}${d.m || d.cmd ? `<p class="cmd">${esc(d.m || d.cmd)}</p>` : ''}<p class="item">${esc(d.q)}</p>
+    ${textoProva(d)}${(() => { const c = d.m || d.cmd || (!d.tx && !(d.x && S.banco.TX[d.x]) && (apoioDaProva(d) || {}).m); return c ? `<p class="cmd">${esc(c)}</p>` : ''; })()}<p class="item">${esc(d.q)}</p>
     <p class="mut">${q.feito ? '' : q.gsel ? 'Agora responda.' : 'Primeiro, o grau de certeza:'}</p>
     <div class="graus">${grauBtns}</div>
     <div class="resp"><button class="btn ce ${resp === 'C' ? 'sel' : ''}" data-act="resp" data-a="C" ${q.feito || !q.gsel ? 'disabled' : ''}>Certo</button><button class="btn ce ${resp === 'E' ? 'sel' : ''}" data-act="resp" data-a="E" ${q.feito || !q.gsel ? 'disabled' : ''}>Errado</button><button class="btn sec" data-act="resp" data-a="B" ${q.feito ? 'disabled' : ''}>Em branco</button></div>
@@ -597,7 +632,7 @@ function vEnsaio() {
   const e = S.ens; if (!e) return vDesempenho();
   if (e.resumo) return `<h1>${esc(e.nome)}</h1><p>${dm(e.data)} · registro resumido.</p><div class="cards3"><div class="card"><p class="mut">P1</p><p class="num ${e.resumo.p1 < CORTES.p1 ? 'alerta' : ''}">${e.resumo.p1}</p></div><div class="card"><p class="mut">P2</p><p class="num">${e.resumo.p2}</p></div><div class="card"><p class="mut">Total</p><p class="num">${e.resumo.total}</p></div></div><p class="just">${esc(e.obs || '')}</p><button class="btn sec" data-view="desempenho">Voltar</button>`;
   if (e.etapa === 'config') return `<h1>Novo ensaio</h1><form class="filtros" data-form="ensaio">
-    <label class="larga">Prova<select name="prova" data-act="ensProva"><option value="">Nenhuma (só a folha de respostas)</option>${S.provas.map((p) => `<option value="${esc(p.id)}" ${e.provaId === p.id ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
+    <label class="larga">Prova<select name="prova" data-act="ensProva"><option value="">Nenhuma (só a folha de respostas)</option>${S.provas.filter((p) => !p.arquivo || e.provaId === p.id).map((p) => `<option value="${esc(p.id)}" ${e.provaId === p.id ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
     <label>Nome<input name="nome" value="${esc(e.nome)}"></label>
     <label>Itens<select name="n"><option ${e.n === 90 ? 'selected' : ''}>90</option><option ${e.n === 180 ? 'selected' : ''}>180</option></select></label>
     <label>Fim da P1 no item<input name="corte" type="number" value="${e.corte}"></label>
