@@ -2,6 +2,7 @@
 import * as fb from './fb.js';
 import { EDITAL, CRONOGRAMA, CONTEUDOS, STATUS } from './edital.js';
 import { PROVA, CORTES, SEMANAS, roteiro, semanaDe, ROTULO_DIA, resumoDia, MATERIAIS } from './plano.js';
+import * as cart from './cartoes.js';
 
 // ---------- utilidades ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -33,13 +34,14 @@ const S = {
   da: { hist: [], it: {}, cal: {} },
   plano: { chk: {}, dias: {}, sim: {} },
   cad: { A: {}, dom: {}, mot: {}, rev: {} },
+  cart: cart.vazio(),
   ensaios: [], pecas: [], peca: null, provas: [],
   view: local.get('view', 'hoje'),
   foco: local.get('foco', false),
   errAss: local.get('errAss', ''),
   q: null, ens: null, filtros: local.get('filtros', { banco: 'leg', n: '', o: '', modo: 'novos', qtd: 20 }),
 };
-const DOCS = { leg: 'dados/leg', ti: 'dados/ti', da: 'dados/da', plano: 'dados/plano', cad: 'dados/caderno' };
+const DOCS = { leg: 'dados/leg', ti: 'dados/ti', da: 'dados/da', plano: 'dados/plano', cad: 'dados/caderno', cart: 'dados/cartoes' };
 
 const timers = {};
 // base[k]: última versão do documento vinda do servidor (ou do cache). Salvar = mandar só a diferença.
@@ -233,6 +235,7 @@ const VIEWS = {
   hoje: { t: 'Hoje', ic: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>' },
   plano: { t: 'Plano', ic: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2 2 4-4"/>' },
   questoes: { t: 'Questões', ic: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>' },
+  cartoes: { t: 'Cartões', ic: '<rect x="2" y="6" width="15" height="14" rx="2"/><path d="M7 6V4h13a2 2 0 0 1 2 2v11h-5"/>' },
   erros: { t: 'Erros', ic: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>' },
   desempenho: { t: 'Desempenho', ic: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>' },
 };
@@ -244,7 +247,7 @@ function nav() {
 }
 
 function ir(view) {
-  if (!VIEWS[view] && !['ajustes', 'sessao', 'ensaio', 'discursiva', 'peca', 'edital', 'materiais'].includes(view)) view = 'hoje';
+  if (!VIEWS[view] && !['ajustes', 'sessao', 'ensaio', 'discursiva', 'peca', 'edital', 'materiais', 'cartoesEstudo'].includes(view)) view = 'hoje';
   S.view = view; if (VIEWS[view] || view === 'ajustes') local.set('view', view);
   render();
   window.scrollTo(0, 0);
@@ -255,7 +258,7 @@ function render() {
   const m = $('#main');
   if (!S.user) { m.innerHTML = telaLogin(); return; }
   if (!S.pronto) { m.innerHTML = '<p class="carregando">Carregando seus dados…</p>'; return; }
-  const v = { hoje: vHoje, plano: vPlano, questoes: vQuestoes, sessao: vSessao, erros: vErros, desempenho: vDesempenho, ensaio: vEnsaio, discursiva: vDiscursiva, edital: () => { S.planoAba = 'edital'; return vPlano(); }, peca: vPeca, materiais: () => { S.planoAba = 'mat'; return vPlano(); }, ajustes: vAjustes }[S.view] || vHoje;
+  const v = { hoje: vHoje, plano: vPlano, questoes: vQuestoes, sessao: vSessao, erros: vErros, desempenho: vDesempenho, ensaio: vEnsaio, discursiva: vDiscursiva, edital: () => { S.planoAba = 'edital'; return vPlano(); }, peca: vPeca, materiais: () => { S.planoAba = 'mat'; return vPlano(); }, ajustes: vAjustes, cartoes: cart.vCartoes, cartoesEstudo: cart.vEstudo }[S.view] || vHoje;
   m.innerHTML = v();
   if (S.view === 'ensaio') posEnsaio();
   if (S.view === 'peca') posPeca();
@@ -316,7 +319,8 @@ function vHoje() {
       ${(() => { const w = s && CRONOGRAMA.find((x) => x.id === 's' + s.n); return w ? `<h2>Checklist da semana ${s.n}</h2><p class="mut">Marcar aqui cobre o edital automaticamente.</p>${w.it.map((it) => linhaChk(it)).join('')}` : ''; })()}
       <label class="nota"><span>Anotação do dia</span><textarea data-act="anot" rows="3" placeholder="O que foi feito, o que ficou para trás">${esc(reg.a || '')}</textarea></label>
       <label class="tarefa ${reg.ok ? 'feita' : ''}"><input type="checkbox" data-act="diaok" ${reg.ok ? 'checked' : ''}><span><b>Dia cumprido</b></span></label>
-      <div class="cards3">
+      <div class="cards4">
+        ${(() => { const c = cart.resumoHoje(); if (!c) cart.carregar().then(() => { if (S.view === 'hoje') render(); }).catch(() => {}); return `<a class="card" href="#cartoes" data-view="cartoes"><p class="mut">Cartões</p><p class="num cor">${c ? c.revisar : '…'}</p><p class="mut">${c ? 'para revisar · ' + c.novos + ' novos' : 'abrindo'}</p></a>`; })()}
         <div class="card"><p class="mut">Última sessão</p><p class="num">${ult ? ult.c + ' / ' + ult.n : '—'}</p><p class="mut">${ult ? esc(ult.f) + ' · líquido ' + sinal(ult.l) : 'nenhuma ainda'}</p></div>
         <div class="card"><p class="mut">Último ensaio</p><p class="num ${nE && nE.p1 < CORTES.p1 ? 'alerta' : ''}">${nE ? 'P1 ' + nE.p1 : '—'}</p><p class="mut">${nE ? 'P2 ' + nE.p2 + ' · total ' + nE.total : ''}</p></div>
         <a class="card" href="#erros" data-view="erros"><p class="mut">Caderno de erros</p><p class="num cor">${pend}</p><p class="mut">para revisar hoje</p></a>
@@ -887,10 +891,10 @@ document.addEventListener('click', async (ev) => {
     }
     case 'ensSair': e.rodando = false; salvarEnsaio(); clearInterval(timers.rel); S.ens = null; ir('desempenho'); break;
     case 'exportar': {
-      const blob = new Blob([JSON.stringify({ leg: S.leg, ti: S.ti, da: S.da, plano: S.plano, cad: S.cad, ensaios: S.ensaios, pecas: S.pecas, em: new Date().toISOString() })], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ leg: S.leg, ti: S.ti, da: S.da, plano: S.plano, cad: S.cad, cart: S.cart, ensaios: S.ensaios, pecas: S.pecas, em: new Date().toISOString() })], { type: 'application/json' });
       const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'camara2026-copia-' + hojeISO() + '.json'; l.click(); URL.revokeObjectURL(u); break;
     }
-    default: break;
+    default: cart.acao(act, a); break;
   }
 });
 
@@ -912,6 +916,7 @@ document.addEventListener('change', async (ev) => {
     else S.peca[t.name] = t.value;
     salvarPeca(); render(); return;
   }
+  if (t.dataset.act && t.dataset.act.startsWith('cart') && cart.mudanca(t.dataset.act, t)) return;
   if (form) { S.filtros[t.name] = t.value; if (t.name === 'banco') S.filtros.n = ''; local.set('filtros', S.filtros); render(); return; }
   const act = t.dataset.act;
   const dia = S.diaSel || hojeISO();
@@ -967,15 +972,20 @@ document.addEventListener('input', (ev) => {
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== S.view && (VIEWS[v] || v === 'ajustes')) ir(v); });
 
 // ---------- inicialização ----------
-const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal: {} }, da: { hist: [], it: {}, cal: {} }, plano: { chk: {}, dias: {}, sim: {} }, cad: { A: {}, dom: {}, mot: {}, rev: {} } };
+const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal: {} }, da: { hist: [], it: {}, cal: {} }, plano: { chk: {}, dias: {}, sim: {} }, cad: { A: {}, dom: {}, mot: {}, rev: {} }, cart: cart.vazio() };
+function juntarCart(d) {
+  const v = cart.vazio(); d = d || {};
+  return { ...v, ...d, cfg: { ...v.cfg, ...(d.cfg || {}), bar: { ...v.cfg.bar, ...((d.cfg || {}).bar || {}) } } };
+}
+cart.iniciar({ S, salvar, render, aviso, esc, hojeISO, ir });
 async function carregarTudo() {
   S.pronto = false; render();
   try {
-    const [leg, ti, da, plano, cad, ens, pecas, provas] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch((er) => { aviso('Não consegui ler as provas: ' + er.message); return []; })]);
+    const [leg, ti, da, plano, cad, cartD, ens, pecas, provas] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.ler(DOCS.cart).catch((er) => { aviso('Não consegui ler os cartões: ' + er.message); return null; }), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch((er) => { aviso('Não consegui ler as provas: ' + er.message); return []; })]);
     S.provas = lerProvas(provas);
     S.leg = { ...vazio.leg, ...(leg || {}) }; S.ti = { ...vazio.ti, ...(ti || {}) }; S.da = { ...vazio.da, ...(da || {}) };
-    S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) };
-    Object.assign(base, { leg: clone(leg), ti: clone(ti), da: clone(da), plano: clone(plano), cad: clone(cad) });
+    S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) }; S.cart = juntarCart(cartD);
+    Object.assign(base, { leg: clone(leg), ti: clone(ti), da: clone(da), plano: clone(plano), cad: clone(cad), cart: clone(cartD) });
     S.ensaios = ens; S.pecas = pecas;
     carregarBanco().then((b) => { S.banco = b; if (!S.q && S.view !== 'ensaio' && S.view !== 'peca') render(); }).catch((e) => aviso('Erro ao carregar o banco: ' + e.message));
     S.pronto = true;
@@ -983,7 +993,7 @@ async function carregarTudo() {
       // O servidor já tem a soma das duas máquinas: adota o documento inteiro, sem comparar versão.
       if (!d || meta.hasPendingWrites || timers[k]) return;
       base[k] = clone(d);
-      if (JSON.stringify(d) !== JSON.stringify(S[k])) { S[k] = { ...vazio[k], ...clone(d) }; if (!S.q && S.view !== 'ensaio') render(); }
+      if (JSON.stringify(d) !== JSON.stringify(S[k])) { S[k] = k === 'cart' ? juntarCart(clone(d)) : { ...vazio[k], ...clone(d) }; if (!S.q && S.view !== 'ensaio' && !(k === 'cart' && cart.emSessao())) render(); }
     });
   } catch (e) {
     S.pronto = true; aviso('Erro ao carregar: ' + e.message);

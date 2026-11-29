@@ -4,3 +4,5 @@ App de estudo para o concurso da Câmara dos Deputados (Analista Legislativo, ca
 
 - Hospedagem: GitHub Pages (este repositório só tem o código).
 - Dados: Firebase (projeto `camara2026-abdb6`), acessíveis só pela conta do dono. O banco de questões **não** está neste repositório: é importado pelo próprio app em Ajustes.
+
+- Cartões (aba Cartões): revisão espaçada com FSRS-6 (`js/vendor/ts-fsrs.mjs`, MIT). Os baralhos ficam em `dados/` (glossário da Câmara, itens C/E e números da lei), gerados pelos scripts `cartoes_glossario.py` e `cartoes_numeros.py` do projeto; o progresso fica no documento `dados/cartoes` do Firestore.
