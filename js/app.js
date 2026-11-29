@@ -936,7 +936,7 @@ const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal:
 async function carregarTudo() {
   S.pronto = false; render();
   try {
-    const [leg, ti, da, plano, cad, ens, pecas, provas] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch(() => [])]);
+    const [leg, ti, da, plano, cad, ens, pecas, provas] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch((er) => { aviso('Não consegui ler as provas: ' + er.message); return []; })]);
     S.provas = lerProvas(provas);
     S.leg = { ...vazio.leg, ...(leg || {}) }; S.ti = { ...vazio.ti, ...(ti || {}) }; S.da = { ...vazio.da, ...(da || {}) };
     S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) };
