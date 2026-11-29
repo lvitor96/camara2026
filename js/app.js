@@ -534,12 +534,14 @@ function vProva(e, pr) {
   return `<div class="prova">${pr.blocos.map((b) => {
     if (b.k === 't') {
       let t = 0;
-      const ps = b.p.map((p) => (p === '[[tab]]' ? tabelaProva((b.tab || [])[t++]) : `<p>${fmtProva(p)}</p>`)).join('');
-      return `<div class="ptexto">${ps}${b.f ? `<p class="pfonte">${fmtProva(b.f)}</p>` : ''}</div>`;
+      // ln: texto com as linhas do caderno ([número, linha, início de parágrafo]); itens citam "ℓ. 12"
+      const ps = b.ln ? `<div class="plinhas ${b.plain ? 'plain' : ''}">${b.ln.map(([n, l, par]) => `<span class="pn">${esc(n)}</span><span class="pl ${par ? 'par' : ''}">${fmtProva(l)}</span>`).join('')}</div>`
+        : b.p.map((p) => (p === '[[tab]]' ? tabelaProva((b.tab || [])[t++]) : `<p>${fmtProva(p)}</p>`)).join('');
+      return `<div class="ptexto">${b.tit ? `<p class="ptit">${fmtProva(b.tit)}</p>` : ''}${ps}${b.f ? `<p class="pfonte">${fmtProva(b.f)}</p>` : ''}</div>`;
     }
     if (b.k === 'c') return `<p class="pcmd">${fmtProva(b.s)}</p>`;
     const i = b.n - 1;
-    return `<div class="pitem" id="it${b.n}"><p><b>${b.n}</b>${vistos.has(b.n) ? ' <span class="visto">já visto</span>' : ''} ${fmtProva(b.s)}</p>${botoesItem(e, i)}</div>`;
+    return `<div class="pitem" id="it${b.n}"><p><b>${b.n}</b>${b.o && b.o !== b.n ? ` <span class="orig">(${b.o})</span>` : ''}${vistos.has(b.n) ? ' <span class="visto">já visto</span>' : ''} ${fmtProva(b.s)}</p>${botoesItem(e, i)}</div>`;
   }).join('')}</div>`;
 }
 function tabelaProva(rows) {
@@ -547,6 +549,7 @@ function tabelaProva(rows) {
   return `<table class="tab ptab"><thead><tr>${rows[0].map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 async function importarProva(j) {
+  if (Array.isArray(j.provas)) { const r = []; for (const p of j.provas) r.push(await importarProva({ prova: p })); return r; }
   if (!j.prova || !j.prova.id || !Array.isArray(j.prova.blocos) || !j.prova.gab) throw new Error('arquivo não parece ser uma prova');
   const p = j.prova;
   const itens = p.blocos.filter((b) => b.k === 'i').length;
@@ -897,7 +900,7 @@ document.addEventListener('change', async (ev) => {
     if (e) { if (pr) { e.provaId = pr.id; e.n = pr.n; e.corte = pr.corte || pr.n; e.blocosTxt = pr.blocosTxt || e.blocosTxt; e.nome = 'Ensaio ' + dm(e.data) + ' · ' + (pr.curto || pr.nome); } else delete e.provaId; render(); }
   } else if (act === 'impProva') {
     const f = t.files[0]; if (!f) return;
-    try { const p = await importarProva(JSON.parse(await f.text())); aviso(`Prova importada: ${p.nome} (${p.n} itens).`); render(); }
+    try { const r = await importarProva(JSON.parse(await f.text())); const ps = Array.isArray(r) ? r : [r]; aviso(ps.length === 1 ? `Prova importada: ${ps[0].nome} (${ps[0].n} itens).` : `${ps.length} provas importadas: ${ps.map((p) => p.curto || p.nome).join(', ')}.`); render(); }
     catch (er) { aviso('Falha ao importar a prova: ' + er.message); }
   } else if (act === 'impBanco' || act === 'impProg') {
     const f = t.files[0]; if (!f) return;
