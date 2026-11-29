@@ -210,3 +210,6 @@ textarea,input[type=text],input[type=password],input:not([type]),input[type=numb
 .cfrente.item{font-family:var(--sans);font-weight:400;font-size:20px}
 .cfrente,.cfrente.lei,.cctx,.cestudo .just{hyphens:auto;-webkit-hyphens:auto}
 .lac{padding:0 3px}
+.cgrupo{font-family:var(--serif);font-size:18px;margin:22px 0 4px;color:var(--ac)}
+.clista{margin:10px 0 0;padding-left:0;list-style:none}
+.clista li{padding:6px 0;border-top:1px solid var(--bd);text-align:justify}
