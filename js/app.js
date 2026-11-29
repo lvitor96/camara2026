@@ -182,11 +182,11 @@ function resultadoEnsaio(e) {
   if (!e.gab || !e.resp) return null;
   const N = e.n;
   const r = { p1: 0, p2: 0, c: 0, e: 0, b: 0, x: 0, porBloco: {}, cal: { c: [0, 0], d: [0, 0], k: [0, 0] }, mc: 0, gc: 0, resp: 0 };
-  const blocoDe = (i) => (e.blocos || []).find((b) => i + 1 >= b[0] && i + 1 <= b[1]);
+  const blocoDe = (i) => normBlocos(e.blocos).find((b) => i + 1 >= b.ini && i + 1 <= b.fim);
   for (let i = 0; i < N; i++) {
     const a = e.resp[i] || '-', g = e.gab[i] || '-', gr = (e.grau || '')[i] || '-';
     const parte = i < (e.corte || N / 2) ? 'p1' : 'p2';
-    const bl = blocoDe(i); const nome = bl ? bl[2] : '—';
+    const bl = blocoDe(i); const nome = bl ? bl.nome : '—';
     const pb = r.porBloco[nome] = r.porBloco[nome] || { c: 0, e: 0, b: 0 };
     let pts = 0;
     if (g === 'X') { pts = 1; r.x++; }
@@ -482,11 +482,16 @@ function novoEnsaio() {
   ir('ensaio');
 }
 function parseBlocos(txt) {
-  return txt.split('\n').map((l) => l.trim().match(/^(\d+)\s*[-–]\s*(\d+)\s+(.+)$/)).filter(Boolean).map((m) => [+m[1], +m[2], m[3].trim()]);
+  return txt.split('\n').map((l) => l.trim().match(/^(\d+)\s*[-–]\s*(\d+)\s+(.+)$/)).filter(Boolean).map((m) => ({ ini: +m[1], fim: +m[2], nome: m[3].trim() }));
+}
+// O Firestore não aceita array dentro de array: blocos são objetos {ini, fim, nome}. Lê também o formato antigo [ini, fim, nome].
+function normBlocos(bs) {
+  return (bs || []).map((b) => (Array.isArray(b) ? { ini: b[0], fim: b[1], nome: b[2] } : b));
 }
 function salvarEnsaio() {
   const e = S.ens; if (!e) return;
   const { rodando, etapa, ...dados } = e;
+  dados.blocos = normBlocos(dados.blocos); e.blocos = dados.blocos;
   const i = S.ensaios.findIndex((x) => x.id === e.id);
   if (i >= 0) S.ensaios[i] = dados; else S.ensaios.push(dados);
   clearTimeout(timers.ens);
