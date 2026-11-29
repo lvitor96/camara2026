@@ -62,6 +62,7 @@ function diferencas(a, b, cam = [], out = []) {
   return out;
 }
 function salvar(chave) {
+  if (!DOCS[chave]) return; // itens de prova (pv:) não têm documento próprio: o progresso deles fica só no caderno
   clearTimeout(timers[chave]);
   timers[chave] = setTimeout(() => {
     S[chave].v = Date.now();
@@ -82,11 +83,29 @@ function aviso(msg) {
 function itemKey(b, d) { return b + ':' + d.id; }
 function itens(b) { return S.banco ? S.banco[b] || [] : []; }
 function acharItem(chave) {
+  if (chave.startsWith('pv:')) return itemDeProva(chave);
   const [b, id] = chave.split(':');
   return itens(b).find((d) => String(d.id) === id) || (S.banco && (S.banco.cadx || []).find((d) => d.b_ === b && String(d.id) === id)) || null;
 }
 const origem = (d) => d.o || 'aut';
 const ORIG = { aut: 'Autorais', real: 'Cebraspe (provas reais)', conv: 'FGV convertidas' };
+
+// Item de prova transcrita como item de banco (para o caderno de erros e a revisão): chave pv:<provaId>:<n>
+const semMarcas = (t) => String(t || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1');
+function itemDeProva(chave) {
+  const [, pid, ns] = chave.split(':'); const n = +ns;
+  const pr = S.provas.find((p) => p.id === pid); if (!pr) return null;
+  let texto = null, cmd = '', it = null;
+  for (const b of pr.blocos) {
+    if (b.k === 't') { texto = b; cmd = ''; }
+    else if (b.k === 'c') cmd = b.s;
+    else if (b.k === 'i' && b.n === n) { it = b; break; }
+  }
+  if (!it) return null;
+  const bl = normBlocos(parseBlocos(pr.blocosTxt || '')).find((x) => n >= x.ini && n <= x.fim);
+  const tx = !texto ? '' : texto.ln ? texto.ln.map(([num, l]) => (num ? num.padStart(3) + '  ' : '     ') + semMarcas(l)).join('\n') : texto.p.filter((x) => x !== '[[tab]]').map(semMarcas).join('\n\n');
+  return { id: pid + ':' + n, g: pr.gab[n - 1], q: semMarcas(it.s), m: semMarcas(cmd), n: (pr.curto || pr.nome) + ' · ' + (bl ? bl.nome : '—'), c: it.c || '', tx: tx ? tx + (texto.f ? '\n\n' + semMarcas(texto.f) : '') : '', o: 'real', s: (pr.curto || pr.nome) + ', item ' + (it.o || n), b_: 'pv' };
+}
 
 async function carregarBanco() {
   const meta = await fb.ler('banco/meta');
@@ -113,7 +132,7 @@ async function importarBanco(json) {
 
 // ---------- registro de respostas ----------
 function registrar(b, d, resp, grau) {
-  const st = S[b];
+  const st = S[b] || { it: {}, cal: {} }; // pv: itens de prova não têm estatística por banco
   const k = String(d.id);
   const r = st.it[k] || { s: 0, e: 0 };
   r.s++;
@@ -364,6 +383,7 @@ function iniciarSessao(lista, rotulo, banco, revisao = false) {
   ir('sessao');
 }
 function textoProva(d) {
+  if (d.tx) return `<details class="txp" open><summary>Texto da prova</summary><pre>${esc(d.tx)}</pre></details>`;
   if (!d.x || !S.banco.TX[d.x]) return '';
   const sig = (d.a || '').match(/^(TQ|TL|CD14|PL|STJ|TRF6|FUB|PF)/); const u = sig && S.banco.TXL[sig[1]];
   return `<details class="txp" open><summary>Texto da prova${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">caderno em PDF</a>` : ''}</summary><pre>${esc(S.banco.TX[d.x])}</pre></details>`;
@@ -401,7 +421,7 @@ function fecharSessao() {
   let c = 0, e = 0, b = 0, mc = 0, gc = 0;
   q.items.slice(0, n).forEach((d, i) => { const a = q.ans[i]; if (a === 'B') b++; else { if (a === d.g) c++; else e++; if (a === 'C') mc++; if (d.g === 'C') gc++; } });
   const h = { d: dm(hojeISO()), ts: Date.now(), f: q.f, n, c, e, b, l: c - e, mc, gc, min: Math.round((Date.now() - q.t0) / 60000) };
-  S[q.banco].hist.push(h);
+  if (S[q.banco]) S[q.banco].hist.push(h);
   salvar(q.banco); salvar('cad');
   q.fim = h;
   render();
@@ -435,7 +455,7 @@ function vErros() {
   let lista = todos.filter(([k]) => (filtro === 'todos' || pend.has(k)) && noAss(k));
   if (filtro === 'semmot') lista = todos.filter(([k]) => !S.cad.mot[k] && noAss(k));
   const pendF = [...pend].filter(noAss).length;
-  const NOMEB = { ...BANCOS, cad: 'Diagnóstico' };
+  const NOMEB = { ...BANCOS, cad: 'Diagnóstico', pv: 'Ensaios' };
   const opAss = `<select data-act="errAss"><option value="">Todas as disciplinas</option>${Object.entries(grupos).map(([b, g]) => `<optgroup label="${esc(NOMEB[b] || b)}"><option value="${b}" ${ass === b ? 'selected' : ''}>${esc(NOMEB[b] || b)}: tudo (${Object.values(g).reduce((x, y) => x + y, 0)})</option>${Object.entries(g).sort((x, y) => x[0].localeCompare(y[0], 'pt')).map(([n, c]) => `<option value="${esc(b + '|' + n)}" ${ass === b + '|' + n ? 'selected' : ''}>${esc(n)} (${c})</option>`).join('')}</optgroup>`).join('')}</select>`;
   lista.sort((a, b) => (b[1].last || '').localeCompare(a[1].last || ''));
   const contMot = {}; todos.forEach(([k]) => { const m = S.cad.mot[k] || 'sem'; contMot[m] = (contMot[m] || 0) + 1; });
@@ -554,7 +574,17 @@ async function importarProva(j) {
   const p = j.prova;
   const itens = p.blocos.filter((b) => b.k === 'i').length;
   if (p.gab.length !== p.n || itens !== p.n) throw new Error(`prova com ${itens} itens e gabarito de ${p.gab.length}; esperado ${p.n}`);
+  const erros = p.erros || []; delete p.erros;
   await fb.gravar('provas/' + p.id, { json: JSON.stringify(p), nome: p.nome, v: Date.now() });
+  // erros de ensaio que entram no caderno: [n, marcada, grau, motivo, data]
+  if (erros.length) {
+    for (const [n, m, gr, mot, data] of erros) {
+      const k = 'pv:' + p.id + ':' + n;
+      if (!S.cad.A[k]) { S.cad.A[k] = { n: 1, g: p.gab[n - 1], m, gr: gr || '', last: new Date((data || hojeISO()) + 'T12:00:00').toISOString() }; S.cad.rev[k] = { box: 0, next: somaDias(data || hojeISO(), 1) }; }
+      if (mot && !S.cad.mot[k]) S.cad.mot[k] = mot;
+    }
+    salvar('cad');
+  }
   const i = S.provas.findIndex((x) => x.id === p.id); if (i >= 0) S.provas[i] = p; else S.provas.push(p);
   return p;
 }
@@ -590,7 +620,7 @@ function vEnsaio() {
     ${ritmo && ritmo < 60 && marc > 10 ? '<p class="alerta">Ritmo abaixo de 60 s por item. O piso é 80 s. Volte ao texto antes de marcar.</p>' : ''}
     <p class="mut">Para cada item: C ou E (toque de novo para desmarcar) e o grau: Ce = certeza, Dú = dúvida, Ch = chute.</p>
     ${pr ? vProva(e, pr) : `<div class="folha">${folha}</div>`}
-    ${pr ? `<section><h2>Corrigir</h2>${e.gab ? '<p class="mut">Corrigido pelo gabarito definitivo da prova.</p>' : `<p class="mut">O gabarito definitivo já está guardado com a prova e só aparece depois da correção. Corrija só quando terminar.</p><button class="btn" data-act="corrigir">Terminei: corrigir</button>`}</section>`
+    ${pr ? `<section><h2>Corrigir</h2>${e.gab ? '<p class="mut">Corrigido pelo gabarito definitivo da prova.</p>' : `<p class="mut">O gabarito definitivo já está guardado com a prova e só aparece depois da correção. O botão só funciona depois do piso de ${fmtTempo(e.n * 80)} (80 s por item).</p><button class="btn" data-act="corrigir">Terminei: corrigir</button>`}</section>`
       : `<section><h2>Corrigir</h2><p class="mut">Cole o gabarito definitivo, um caractere por item: C, E ou X para anulado. Espaços e quebras de linha são ignorados.</p>
     <textarea data-act="gab" rows="3" placeholder="CEECE…">${esc(e.gab)}</textarea><button class="btn" data-act="corrigir">Corrigir</button></section>`}${res}
     <p><button class="btn sec" data-act="ensSair">Salvar e sair</button></p>`;
@@ -818,9 +848,9 @@ document.addEventListener('click', async (ev) => {
     case 'revisar': {
       const ass = S.errAss || '';
       const ks = pendentesRevisao().filter((k) => { if (!ass) return true; const [fb_, fn] = ass.split('|'); if (k.split(':')[0] !== fb_) return false; if (fn === undefined) return true; const d = acharItem(k); return d && (d.n || '—') === fn; });
-      const por = BK.map((b) => [b, ks.filter((k) => k.startsWith(b + ':')).map(acharItem).filter(Boolean)]).sort((x, y) => y[1].length - x[1].length);
+      const por = [...BK, 'pv'].map((b) => [b, ks.filter((k) => k.startsWith(b + ':')).map(acharItem).filter(Boolean)]).sort((x, y) => y[1].length - x[1].length);
       const [b, l] = por[0];
-      if (l.length) iniciarSessao(embaralhar(l).slice(0, 40), 'Revisão do caderno · ' + BANCOS[b], b, true);
+      if (l.length) iniciarSessao(embaralhar(l).slice(0, 40), 'Revisão do caderno · ' + (BANCOS[b] || 'Ensaios'), b, true);
       break;
     }
     case 'novoEnsaio': novoEnsaio(); break;
@@ -846,6 +876,8 @@ document.addEventListener('click', async (ev) => {
     case 'relogio': e.rodando = !e.rodando; salvarEnsaio(); render(); break;
     case 'corrigir': {
       const pr = provaDe(e);
+      const piso = e.n * 80;
+      if (!e.gab && e.tempo < piso) { aviso(`Ainda não: o piso é ${fmtTempo(piso)} para ${e.n} itens (80 s por item) e o cronômetro está em ${fmtTempo(e.tempo)}. Volte aos itens de leitura e aos marcados com dúvida.`); break; }
       if (pr && !confirm('Corrigir agora? Depois disso o gabarito aparece em cada item.')) break;
       const t = pr ? pr.gab : ($('[data-act="gab"]').value || '').toUpperCase().replace(/[^CEX]/g, '');
       if (t.length !== e.n) { aviso(`O gabarito tem ${t.length} itens; o ensaio tem ${e.n}.`); break; }

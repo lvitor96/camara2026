@@ -27,8 +27,25 @@ export const ESPECIAIS = {
 
 const par = (n) => n % 2 === 0;
 
+// Regra do plano disparada no ensaio de 29/11 (Português com 4 erros com certeza): Português ganha a quinta até 31/12.
+const quintaPortugues = (iso) => iso >= '2026-12-03' && iso <= '2026-12-31';
+
+// Ajustes do dia a dia vindos dos ensaios: substituem o detalhe da tarefa (chave = k da tarefa).
+const AJUSTES = {
+  '2026-11-30': { corr: 'Relatório do ensaio 29/11: os 24 erros que importam, uma linha por erro. Refazer à mão os itens 39, 41 e 42.', port: 'Compreensão (cap. 1) + itens 4, 12, 13 e 14 do ensaio' },
+  '2026-12-01': { port: 'Reescrita 1 (cap. 6 até 6.2) + item 26 do ensaio (ponto e vírgula no lugar de “e”)' },
+  '2026-12-02': { adm: 'Letra da lei dos erros: Lei 9.784 arts. 11–17 e 53–55; Lei 8.112 art. 117; Lei 14.133 arts. 72–75 e 140. Fecha com 15 itens do banco.' },
+  '2026-12-03': { port: 'Sintaxe dos erros: “se” apassivador × indeterminação; haver × existir; predicativo do sujeito; infinitivo flexionado (Caderno 5.1 e 5.3)' },
+  '2026-12-04': { ti: 'Segurança (edital 4.1 a 4.3): malware, ransomware combinado, VPN, firewall' },
+  '2026-12-06': { ens: 'Prova: Câmara 2014, Agente de Polícia, P1 (62 itens). Chute vira branco. O app só corrige depois do piso (1h23).' },
+  '2026-12-09': { adm: 'Parecer e responsabilidade do parecerista (2.2) e requisição (3.3), vindos de 02/12' },
+  '2026-12-13': { ens: 'Prova: Câmara 2014, Consultor de Orçamento, conhecimentos básicos (78 itens). Chute vira branco. Piso: 1h44.' },
+};
+const ajustar = (iso, lista) => lista.map((t) => (AJUSTES[iso] && AJUSTES[iso][t.k] ? { ...t, det: AJUSTES[iso][t.k] } : t));
+
 // Roteiro do dia (4 h). Cada tarefa tem uma chave usada no registro diário.
-export function roteiro(dataISO) {
+export function roteiro(dataISO) { return ajustar(dataISO, roteiroBase(dataISO)); }
+function roteiroBase(dataISO) {
   const d = new Date(dataISO + 'T12:00:00');
   const dow = d.getDay();
   const s = semanaDe(dataISO);
@@ -54,7 +71,7 @@ export function roteiro(dataISO) {
   const rod = {
     2: { k: 'port', t: 'Português', det: 'Segunda hora da semana' },
     3: { k: 'adm', t: 'Direito Administrativo', det: 'Vol. 2' },
-    4: s && par(s.n) ? { k: 'ing', t: 'Inglês', det: 'Rodízio de quinta' } : { k: 'cpol', t: 'Ciência Política', det: 'Rodízio de quinta' },
+    4: quintaPortugues(dataISO) ? { k: 'port', t: 'Português', det: 'Terceira hora da semana (regra do ensaio de 29/11, até 31/12)' } : s && par(s.n) ? { k: 'ing', t: 'Inglês', det: 'Rodízio de quinta' } : { k: 'cpol', t: 'Ciência Política', det: 'Rodízio de quinta' },
     5: s && par(s.n) ? { k: 'adm', t: 'Direito Administrativo', det: 'Segunda hora quinzenal' } : { k: 'ti', t: 'TI e Dados', det: 'Rodízio de sexta' },
   }[dow];
   const out = [
@@ -79,7 +96,7 @@ export function resumoDia(dataISO) {
   if (dow === 0) return dataISO === '2026-12-20' ? 'Dia inteiro' : 'Ensaio';
   if (dow === 1) return 'Correção';
   const s = semanaDe(dataISO);
-  return { 2: 'Português', 3: 'Dir. Adm.', 4: s && s.n % 2 === 0 ? 'Inglês' : 'C. Política', 5: s && s.n % 2 === 0 ? 'Dir. Adm.' : 'TI e Dados' }[dow];
+  return { 2: 'Português', 3: 'Dir. Adm.', 4: quintaPortugues(dataISO) ? 'Português' : s && s.n % 2 === 0 ? 'Inglês' : 'C. Política', 5: s && s.n % 2 === 0 ? 'Dir. Adm.' : 'TI e Dados' }[dow];
 }
 
 export const MATERIAIS = [
