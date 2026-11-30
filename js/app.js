@@ -3,6 +3,7 @@ import * as fb from './fb.js';
 import { EDITAL, CRONOGRAMA, CONTEUDOS, STATUS } from './edital.js';
 import { PROVA, CORTES, SEMANAS, roteiro, semanaDe, ROTULO_DIA, resumoDia, MATERIAIS } from './plano.js';
 import * as cart from './cartoes.js';
+import * as hl from './marcas.js';
 
 // ---------- utilidades ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -35,13 +36,14 @@ const S = {
   plano: { chk: {}, dias: {}, sim: {} },
   cad: { A: {}, dom: {}, mot: {}, rev: {} },
   cart: cart.vazio(),
+  marcas: hl.vazio(),
   ensaios: [], pecas: [], peca: null, provas: [],
   view: local.get('view', 'hoje'),
   foco: local.get('foco', false),
   errAss: local.get('errAss', ''),
   q: null, ens: null, filtros: local.get('filtros', { banco: 'leg', n: '', o: '', modo: 'novos', qtd: 20 }),
 };
-const DOCS = { leg: 'dados/leg', ti: 'dados/ti', da: 'dados/da', plano: 'dados/plano', cad: 'dados/caderno', cart: 'dados/cartoes' };
+const DOCS = { leg: 'dados/leg', ti: 'dados/ti', da: 'dados/da', plano: 'dados/plano', cad: 'dados/caderno', cart: 'dados/cartoes', marcas: 'dados/marcas' };
 
 const timers = {};
 // base[k]: última versão do documento vinda do servidor (ou do cache). Salvar = mandar só a diferença.
@@ -299,6 +301,7 @@ function render() {
   m.innerHTML = v();
   if (S.view === 'ensaio') posEnsaio();
   if (S.view === 'peca') posPeca();
+  hl.aplicar(m);
 }
 
 // ---------- telas ----------
@@ -424,13 +427,13 @@ function iniciarSessao(lista, rotulo, banco, revisao = false) {
   ir('sessao');
 }
 function textoProva(d) {
-  if (d.tx) return `<details class="txp" open><summary>Texto da prova</summary><pre>${esc(d.tx)}</pre></details>`;
+  if (d.tx) return `<details class="txp" open><summary>Texto da prova</summary><pre data-hl>${esc(d.tx)}</pre></details>`;
   if (!d.x || !S.banco.TX[d.x]) {
     const a = apoioDaProva(d);
-    return a && a.tx ? `<details class="txp" open><summary>Texto da prova · ${esc(a.nome)}, item ${a.n}</summary><pre>${esc(a.tx)}</pre></details>` : '';
+    return a && a.tx ? `<details class="txp" open><summary>Texto da prova · ${esc(a.nome)}, item ${a.n}</summary><pre data-hl>${esc(a.tx)}</pre></details>` : '';
   }
   const sig = (d.a || '').match(/^(TQ|TL|CD14|PL|STJ|TRF6|FUB|PF)/); const u = sig && S.banco.TXL[sig[1]];
-  return `<details class="txp" open><summary>Texto da prova${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">caderno em PDF</a>` : ''}</summary><pre>${esc(S.banco.TX[d.x])}</pre></details>`;
+  return `<details class="txp" open><summary>Texto da prova${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">caderno em PDF</a>` : ''}</summary><pre data-hl>${esc(S.banco.TX[d.x])}</pre></details>`;
 }
 function baseLei(d) {
   if (d.J && typeof d.J === 'string' && !d.L) return `<div class="lei"><div class="lh">Fundamento</div><div class="lt">${esc(d.J)}</div></div>`;
@@ -449,11 +452,11 @@ function vSessao() {
   let fb = '';
   if (q.feito) {
     const ok = resp === d.g, br = resp === 'B';
-    fb = `<div class="fb ${br ? '' : ok ? 'ok' : 'no'}"><b>${br ? 'Em branco' : ok ? 'Correto' : 'Incorreto'} — gabarito: ${d.g === 'C' ? 'CERTO' : 'ERRADO'}</b><p class="just">${esc(d.c)}</p>${baseLei(d)}<p class="ref">${refItem(d)}</p></div>`;
+    fb = `<div class="fb ${br ? '' : ok ? 'ok' : 'no'}"><b>${br ? 'Em branco' : ok ? 'Correto' : 'Incorreto'} — gabarito: ${d.g === 'C' ? 'CERTO' : 'ERRADO'}</b><p class="just" data-hl>${esc(d.c)}</p>${baseLei(d)}<p class="ref">${refItem(d)}</p></div>`;
   }
   return `<div class="sessao"><div class="sbar"><span>Item ${q.i + 1} de ${q.items.length} · ${esc(d.n)}</span><button class="btn sm sec" data-act="encerrar">Encerrar</button></div>
     <div class="prog"><div style="width:${(q.i / q.items.length) * 100}%"></div></div>
-    ${textoProva(d)}${(() => { const c = d.m || d.cmd || (!d.tx && !(d.x && S.banco.TX[d.x]) && (apoioDaProva(d) || {}).m); return c ? `<p class="cmd">${esc(c)}</p>` : ''; })()}<p class="item">${esc(d.q)}</p>
+    ${textoProva(d)}${(() => { const c = d.m || d.cmd || (!d.tx && !(d.x && S.banco.TX[d.x]) && (apoioDaProva(d) || {}).m); return c ? `<p class="cmd" data-hl>${esc(c)}</p>` : ''; })()}<p class="item" data-hl>${esc(d.q)}</p>
     <p class="mut">${q.feito ? '' : q.gsel ? 'Agora responda.' : 'Primeiro, o grau de certeza:'}</p>
     <div class="graus">${grauBtns}</div>
     <div class="resp"><button class="btn ce ${resp === 'C' ? 'sel' : ''}" data-act="resp" data-a="C" ${q.feito || !q.gsel ? 'disabled' : ''}>Certo</button><button class="btn ce ${resp === 'E' ? 'sel' : ''}" data-act="resp" data-a="E" ${q.feito || !q.gsel ? 'disabled' : ''}>Errado</button><button class="btn sec" data-act="resp" data-a="B" ${q.feito ? 'disabled' : ''}>Em branco</button></div>
@@ -601,11 +604,11 @@ function vProva(e, pr) {
       // ln: texto com as linhas do caderno ([número, linha, início de parágrafo]); itens citam "ℓ. 12"
       const ps = b.ln ? `<div class="plinhas ${b.plain ? 'plain' : ''}">${b.ln.map(([n, l, par]) => `<span class="pn">${esc(n)}</span><span class="pl ${par ? 'par' : ''}">${fmtProva(l)}</span>`).join('')}</div>`
         : b.p.map((p) => (p === '[[tab]]' ? tabelaProva((b.tab || [])[t++]) : `<p>${fmtProva(p)}</p>`)).join('');
-      return `<div class="ptexto">${b.tit ? `<p class="ptit">${fmtProva(b.tit)}</p>` : ''}${ps}${b.f ? `<p class="pfonte">${fmtProva(b.f)}</p>` : ''}</div>`;
+      return `<div class="ptexto" data-hl>${b.tit ? `<p class="ptit">${fmtProva(b.tit)}</p>` : ''}${ps}${b.f ? `<p class="pfonte">${fmtProva(b.f)}</p>` : ''}</div>`;
     }
-    if (b.k === 'c') return `<p class="pcmd">${fmtProva(b.s)}</p>`;
+    if (b.k === 'c') return `<p class="pcmd" data-hl>${fmtProva(b.s)}</p>`;
     const i = b.n - 1;
-    return `<div class="pitem" id="it${b.n}"><p><b>${b.n}</b>${b.o && b.o !== b.n ? ` <span class="orig">(${b.o})</span>` : ''}${vistos.has(b.n) ? ' <span class="visto">já visto</span>' : ''} ${fmtProva(b.s)}</p>${botoesItem(e, i)}</div>`;
+    return `<div class="pitem" id="it${b.n}"><p><b>${b.n}</b>${b.o && b.o !== b.n ? ` <span class="orig">(${b.o})</span>` : ''}${vistos.has(b.n) ? ' <span class="visto">já visto</span>' : ''} <span data-hl>${fmtProva(b.s)}</span></p>${botoesItem(e, i)}</div>`;
   }).join('')}</div>`;
 }
 function tabelaProva(rows) {
@@ -1012,19 +1015,20 @@ document.addEventListener('input', (ev) => {
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== S.view && (VIEWS[v] || v === 'ajustes')) ir(v); });
 
 // ---------- inicialização ----------
-const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal: {} }, da: { hist: [], it: {}, cal: {} }, plano: { chk: {}, dias: {}, sim: {} }, cad: { A: {}, dom: {}, mot: {}, rev: {} }, cart: cart.vazio() };
+const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal: {} }, da: { hist: [], it: {}, cal: {} }, plano: { chk: {}, dias: {}, sim: {} }, cad: { A: {}, dom: {}, mot: {}, rev: {} }, cart: cart.vazio(), marcas: hl.vazio() };
 function juntarCart(d) {
   const v = cart.vazio(); d = d || {};
   return { ...v, ...d, cfg: { ...v.cfg, ...(d.cfg || {}), bar: { ...v.cfg.bar, ...((d.cfg || {}).bar || {}) } } };
 }
 cart.iniciar({ S, salvar, render, aviso, esc, hojeISO, ir });
+hl.iniciar({ S, salvar });
 async function carregarTudo() {
   S.pronto = false; render();
   try {
-    const [leg, ti, da, plano, cad, cartD, ens, pecas, provas] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.ler(DOCS.cart).catch((er) => { aviso('Não consegui ler os cartões: ' + er.message); return null; }), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch((er) => { aviso('Não consegui ler as provas: ' + er.message); return []; })]);
+    const [leg, ti, da, plano, cad, cartD, ens, pecas, provas, marcasD] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.ler(DOCS.cart).catch((er) => { aviso('Não consegui ler os cartões: ' + er.message); return null; }), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch((er) => { aviso('Não consegui ler as provas: ' + er.message); return []; }), fb.ler(DOCS.marcas).catch(() => null)]);
     S.provas = lerProvas(provas);
     S.leg = { ...vazio.leg, ...(leg || {}) }; S.ti = { ...vazio.ti, ...(ti || {}) }; S.da = { ...vazio.da, ...(da || {}) };
-    S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) }; S.cart = juntarCart(cartD);
+    S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) }; S.cart = juntarCart(cartD); S.marcas = { ...hl.vazio(), ...(marcasD || {}) }; base.marcas = clone(marcasD);
     Object.assign(base, { leg: clone(leg), ti: clone(ti), da: clone(da), plano: clone(plano), cad: clone(cad), cart: clone(cartD) });
     S.ensaios = ens; S.pecas = pecas;
     carregarBanco().then((b) => { S.banco = b; if (!S.q && S.view !== 'ensaio' && S.view !== 'peca') render(); }).catch((e) => aviso('Erro ao carregar o banco: ' + e.message));
@@ -1033,6 +1037,7 @@ async function carregarTudo() {
       // O servidor já tem a soma das duas máquinas: adota o documento inteiro, sem comparar versão.
       if (!d || meta.hasPendingWrites || timers[k]) return;
       base[k] = clone(d);
+      if (k === 'marcas') { if (JSON.stringify(d) !== JSON.stringify(S.marcas)) hl.adotar(clone(d), $('#main')); return; }
       if (JSON.stringify(d) !== JSON.stringify(S[k])) { S[k] = k === 'cart' ? juntarCart(clone(d)) : { ...vazio[k], ...clone(d) }; if (!S.q && S.view !== 'ensaio' && !(k === 'cart' && cart.emSessao())) render(); }
     });
   } catch (e) {
