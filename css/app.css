@@ -1,3 +1,9 @@
+/* Fontes locais (Fontsource, OFL): as mesmas medidas em todo aparelho, também offline — a tinta depende disso */
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-serif-4-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/source-serif-4-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format('woff2')}
 :root{--ac:#166534;--ac2:#f0fdf4;--tx:#1c1917;--mut:#57534e;--bd:#e7e5e4;--bg:#fff;--alt:#fafaf9;--no:#b91c1c;--ok:#166534;--serif:'Source Serif 4',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -163,7 +169,7 @@ textarea,input[type=text],input[type=password],input:not([type]),input[type=numb
 .ptab{margin:6px auto 12px;font-family:system-ui,sans-serif;font-size:15px}
 .pcmd{font-weight:600;margin:18px 0 8px}
 .pitem{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
-.pitem>p{margin:0 0 8px;font-size:17px;line-height:1.55;text-align:justify;hyphens:auto}
+.pitem .fpag>p{margin:0 0 8px;font-size:17px;line-height:1.55;text-align:justify;hyphens:auto}
 .pitem .fi{border:none;padding:0;gap:6px}
 .pitem .fn{display:none}
 .visto{font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:6px;padding:0 5px;font-weight:400}
@@ -217,10 +223,21 @@ textarea,input[type=text],input[type=password],input:not([type]),input[type=numb
 mark.hl-g{background:rgba(250,204,21,.5);color:inherit;border-radius:2px;padding:0}
 .hl-s{text-decoration:underline;text-decoration-color:#b91c1c;text-decoration-thickness:2px;text-underline-offset:3px}
 mark.hl-g .hl-s,.hl-s mark.hl-g{background:rgba(250,204,21,.5)}
-#hlbar{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:none;gap:4px;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hlbar{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:none;gap:2px;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #hlbar.on{display:flex}
-#hlbar button{font:600 14px var(--sans);border:0;background:none;border-radius:999px;padding:9px 13px;min-height:40px;color:var(--tx,#1c1917);cursor:pointer;-webkit-user-select:none;user-select:none}
-#hlbar button mark,#hlbar button span{pointer-events:none}
-#hlbar button.ativa{background:var(--alt,#f5f5f4);box-shadow:inset 0 0 0 1.5px var(--ac)}
-#hlbar.sel button{background:var(--ac2)}
+#hlbar button{font:600 15px var(--sans);border:0;background:none;border-radius:999px;width:42px;height:42px;padding:0;display:grid;place-items:center;color:var(--tx);cursor:pointer;-webkit-user-select:none;user-select:none}
+#hlbar button>*{pointer-events:none}
+#hlbar button.ativa{background:var(--alt);box-shadow:inset 0 0 0 2px var(--ac)}
+#hlbar.sel button[data-f=g],#hlbar.sel button[data-f=s],#hlbar.sel button[data-f=x]{background:var(--ac2)}
+#hlbar .bola{width:16px;height:16px;border-radius:50%;display:block}
+#hlbar .mtx{width:22px;height:12px;border-radius:2px;background:rgba(250,204,21,.7);display:block}
+#hlbar mark,#hlbar .hl-s{padding:0 3px}
 @media (min-width:1024px){#hlbar{bottom:24px;right:24px}}
+/* Folhas de largura fixa (js/marcas.js): a tinta fica presa ao texto */
+.anota{position:relative;width:100%}
+.fpag{position:relative;width:760px;transform-origin:0 0;display:flow-root}
+.fpag *{hyphens:manual!important;-webkit-hyphens:manual!important}
+.fpag pre{max-height:none;overflow:visible}
+.fpag svg.tinta{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.fpag svg.tinta path.mt{mix-blend-mode:multiply}
+.pitem .visto{display:inline-block;margin-bottom:4px}

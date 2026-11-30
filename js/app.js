@@ -427,13 +427,13 @@ function iniciarSessao(lista, rotulo, banco, revisao = false) {
   ir('sessao');
 }
 function textoProva(d) {
-  if (d.tx) return `<details class="txp" open><summary>Texto da prova</summary><pre data-hl>${esc(d.tx)}</pre></details>`;
+  if (d.tx) return `<details class="txp" open><summary>Texto da prova</summary>${hl.folha(`<pre data-hl>${esc(d.tx)}</pre>`)}</details>`;
   if (!d.x || !S.banco.TX[d.x]) {
     const a = apoioDaProva(d);
-    return a && a.tx ? `<details class="txp" open><summary>Texto da prova · ${esc(a.nome)}, item ${a.n}</summary><pre data-hl>${esc(a.tx)}</pre></details>` : '';
+    return a && a.tx ? `<details class="txp" open><summary>Texto da prova · ${esc(a.nome)}, item ${a.n}</summary>${hl.folha(`<pre data-hl>${esc(a.tx)}</pre>`)}</details>` : '';
   }
   const sig = (d.a || '').match(/^(TQ|TL|CD14|PL|STJ|TRF6|FUB|PF)/); const u = sig && S.banco.TXL[sig[1]];
-  return `<details class="txp" open><summary>Texto da prova${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">caderno em PDF</a>` : ''}</summary><pre data-hl>${esc(S.banco.TX[d.x])}</pre></details>`;
+  return `<details class="txp" open><summary>Texto da prova${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">caderno em PDF</a>` : ''}</summary>${hl.folha(`<pre data-hl>${esc(S.banco.TX[d.x])}</pre>`)}</details>`;
 }
 function baseLei(d) {
   if (d.J && typeof d.J === 'string' && !d.L) return `<div class="lei"><div class="lh">Fundamento</div><div class="lt">${esc(d.J)}</div></div>`;
@@ -452,11 +452,11 @@ function vSessao() {
   let fb = '';
   if (q.feito) {
     const ok = resp === d.g, br = resp === 'B';
-    fb = `<div class="fb ${br ? '' : ok ? 'ok' : 'no'}"><b>${br ? 'Em branco' : ok ? 'Correto' : 'Incorreto'} — gabarito: ${d.g === 'C' ? 'CERTO' : 'ERRADO'}</b><p class="just" data-hl>${esc(d.c)}</p>${baseLei(d)}<p class="ref">${refItem(d)}</p></div>`;
+    fb = `<div class="fb ${br ? '' : ok ? 'ok' : 'no'}"><b>${br ? 'Em branco' : ok ? 'Correto' : 'Incorreto'} — gabarito: ${d.g === 'C' ? 'CERTO' : 'ERRADO'}</b>${hl.folha(`<p class="just" data-hl>${esc(d.c)}</p>`)}${baseLei(d)}<p class="ref">${refItem(d)}</p></div>`;
   }
   return `<div class="sessao"><div class="sbar"><span>Item ${q.i + 1} de ${q.items.length} · ${esc(d.n)}</span><button class="btn sm sec" data-act="encerrar">Encerrar</button></div>
     <div class="prog"><div style="width:${(q.i / q.items.length) * 100}%"></div></div>
-    ${textoProva(d)}${(() => { const c = d.m || d.cmd || (!d.tx && !(d.x && S.banco.TX[d.x]) && (apoioDaProva(d) || {}).m); return c ? `<p class="cmd" data-hl>${esc(c)}</p>` : ''; })()}<p class="item" data-hl>${esc(d.q)}</p>
+    ${textoProva(d)}${hl.folha((() => { const c = d.m || d.cmd || (!d.tx && !(d.x && S.banco.TX[d.x]) && (apoioDaProva(d) || {}).m); return c ? `<p class="cmd" data-hl>${esc(c)}</p>` : ''; })() + `<p class="item" data-hl>${esc(d.q)}</p>`)}
     <p class="mut">${q.feito ? '' : q.gsel ? 'Agora responda.' : 'Primeiro, o grau de certeza:'}</p>
     <div class="graus">${grauBtns}</div>
     <div class="resp"><button class="btn ce ${resp === 'C' ? 'sel' : ''}" data-act="resp" data-a="C" ${q.feito || !q.gsel ? 'disabled' : ''}>Certo</button><button class="btn ce ${resp === 'E' ? 'sel' : ''}" data-act="resp" data-a="E" ${q.feito || !q.gsel ? 'disabled' : ''}>Errado</button><button class="btn sec" data-act="resp" data-a="B" ${q.feito ? 'disabled' : ''}>Em branco</button></div>
@@ -604,11 +604,11 @@ function vProva(e, pr) {
       // ln: texto com as linhas do caderno ([número, linha, início de parágrafo]); itens citam "ℓ. 12"
       const ps = b.ln ? `<div class="plinhas ${b.plain ? 'plain' : ''}">${b.ln.map(([n, l, par]) => `<span class="pn">${esc(n)}</span><span class="pl ${par ? 'par' : ''}">${fmtProva(l)}</span>`).join('')}</div>`
         : b.p.map((p) => (p === '[[tab]]' ? tabelaProva((b.tab || [])[t++]) : `<p>${fmtProva(p)}</p>`)).join('');
-      return `<div class="ptexto" data-hl>${b.tit ? `<p class="ptit">${fmtProva(b.tit)}</p>` : ''}${ps}${b.f ? `<p class="pfonte">${fmtProva(b.f)}</p>` : ''}</div>`;
+      return hl.folha(`<div class="ptexto" data-hl>${b.tit ? `<p class="ptit">${fmtProva(b.tit)}</p>` : ''}${ps}${b.f ? `<p class="pfonte">${fmtProva(b.f)}</p>` : ''}</div>`);
     }
-    if (b.k === 'c') return `<p class="pcmd" data-hl>${fmtProva(b.s)}</p>`;
+    if (b.k === 'c') return hl.folha(`<p class="pcmd" data-hl>${fmtProva(b.s)}</p>`);
     const i = b.n - 1;
-    return `<div class="pitem" id="it${b.n}"><p><b>${b.n}</b>${b.o && b.o !== b.n ? ` <span class="orig">(${b.o})</span>` : ''}${vistos.has(b.n) ? ' <span class="visto">já visto</span>' : ''} <span data-hl>${fmtProva(b.s)}</span></p>${botoesItem(e, i)}</div>`;
+    return `<div class="pitem" id="it${b.n}">${vistos.has(b.n) ? '<span class="visto">já visto</span>' : ''}${hl.folha(`<p><b>${b.n}</b>${b.o && b.o !== b.n ? ` <span class="orig">(${b.o})</span>` : ''} <span data-hl>${fmtProva(b.s)}</span></p>`)}${botoesItem(e, i)}</div>`;
   }).join('')}</div>`;
 }
 function tabelaProva(rows) {
@@ -1021,7 +1021,7 @@ function juntarCart(d) {
   return { ...v, ...d, cfg: { ...v.cfg, ...(d.cfg || {}), bar: { ...v.cfg.bar, ...((d.cfg || {}).bar || {}) } } };
 }
 cart.iniciar({ S, salvar, render, aviso, esc, hojeISO, ir });
-hl.iniciar({ S, salvar });
+hl.iniciar({ S, salvar, fb, aviso });
 async function carregarTudo() {
   S.pronto = false; render();
   try {
