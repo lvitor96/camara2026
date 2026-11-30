@@ -98,14 +98,24 @@ function itemDeProva(chave) {
   const [, pid, ns] = chave.split(':'); const n = +ns;
   const pr = S.provas.find((p) => p.id === pid); if (!pr) return null;
   let texto = null, cmd = '', it = null;
-  for (const b of pr.blocos) {
-    if (b.k === 't') { texto = b; cmd = ''; }
-    else if (b.k === 'c') cmd = b.s;
-    else if (b.k === 'i' && b.n === n) { it = b; break; }
-  }
+  percorrerProva(pr, (b, t, c) => { if (b.n === n) { it = b; texto = t; cmd = c; return true; } });
   if (!it) return null;
   const bl = normBlocos(parseBlocos(pr.blocosTxt || '')).find((x) => n >= x.ini && n <= x.fim);
   return { id: pid + ':' + n, g: pr.gab[n - 1], q: semMarcas(it.s), m: semMarcas(cmd), n: (pr.curto || pr.nome) + ' · ' + (bl ? bl.nome : '—'), c: it.c || '', tx: textoDoBloco(texto), o: 'real', s: (pr.curto || pr.nome) + ', item ' + (it.o || n), b_: 'pv' };
+}
+// Percorre os itens de uma prova transcrita com o texto de apoio e o comando que valem para cada um.
+// Um texto vale para o comando logo abaixo dele. Comando novo que não vem logo depois de um texto
+// só continua com o texto anterior se o citar ("do texto", "ainda", "fragmento"...); senão, o item fica sem texto.
+// (Antes o último texto valia até o fim da prova: o de Estatística aparecia em Direito Administrativo e Constitucional.)
+const CITA_TEXTO = /\b(text[oa]s?|texts?|fragmentos?|trechos?|excertos?|passages?|tabelas?|tables?|gr[aá]ficos?|graphs?|charts?|figuras?|quadros?|poemas?|tirinhas?|charges?|infogr[aá]ficos?|ainda|anterior(es)?|acima|precedentes?|above|preceding)\b/i;
+function percorrerProva(pr, cb) {
+  let texto = null, cmd = '', ant = null;
+  for (const b of pr.blocos || []) {
+    if (b.k === 't') { texto = b; cmd = ''; }
+    else if (b.k === 'c') { if (ant !== 't' && !CITA_TEXTO.test(semMarcas(b.s))) texto = null; cmd = b.s; }
+    else if (b.k === 'i' && cb(b, texto, cmd)) return;
+    ant = b.k;
+  }
 }
 // Texto de apoio de uma prova transcrita, em texto corrido (linhas numeradas, tabela e fonte incluídas)
 function textoDoBloco(texto) {
@@ -124,15 +134,10 @@ function apoioDaProva(d) {
   if (!idxProvas || idxProvasChave.length !== S.provas.length || S.provas.some((p, i) => idxProvasChave[i] !== p)) {
     idxProvas = new Map(); idxProvasChave = [...S.provas];
     for (const pr of S.provas) {
-      let texto = null, cmd = '';
-      for (const b of pr.blocos || []) {
-        if (b.k === 't') { texto = b; cmd = ''; }
-        else if (b.k === 'c') cmd = b.s;
-        else if (b.k === 'i') {
-          const k = normTxt(semMarcas(b.s)), v = { texto, cmd, pr, n: b.n };
-          for (const t of [k.slice(0, 120), 'c:' + k.slice(0, 70)]) if (k && !idxProvas.has(t)) idxProvas.set(t, v);
-        }
-      }
+      percorrerProva(pr, (b, texto, cmd) => {
+        const k = normTxt(semMarcas(b.s)), v = { texto, cmd, pr, n: b.n };
+        for (const t of [k.slice(0, 120), 'c:' + k.slice(0, 70)]) if (k && !idxProvas.has(t)) idxProvas.set(t, v);
+      });
     }
   }
   const q = normTxt(semMarcas(d.q));
