@@ -1,6 +1,6 @@
 {
 "gerado": "2026-11-30",
-"fonte": "Apostila Câmara · Transcrição e IA · Bloco 1 (itens autorais e inéditos)",
+"fonte": "Apostila Câmara · Transcrição e IA · itens 1 a 4 (itens autorais e inéditos)",
 "itens": [
 {
 "id": 110101,
@@ -9,7 +9,7 @@
 "c": "É a definição do resumo do cap. 16 de Jurafsky e Martin: mapear formas de onda acústicas em sequências de grafemas.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.1",
+"s": "JM, cap. 16 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.1",
 "ed": [
 "transc|1.1"
 ]
@@ -21,7 +21,7 @@
 "c": "As inserções entram no numerador; um sistema que insere muitas palavras pode ter WER acima de 100%.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.2",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.2",
 "ed": [
 "transc|1.1"
 ]
@@ -33,7 +33,7 @@
 "c": "WER = 100 × (I + S + D) ÷ total de palavras da transcrição correta.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.3",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.3",
 "ed": [
 "transc|1.1"
 ]
@@ -45,7 +45,7 @@
 "c": "É o contrário: fala lida e fala dirigida à máquina são mais fáceis; conversa entre pessoas é o caso mais difícil.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.4",
+"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.4",
 "ed": [
 "transc|1.1"
 ]
@@ -57,7 +57,7 @@
 "c": "Canal e ruído são uma das quatro dimensões de dificuldade; a fala captada a distância em ambiente ruidoso é a mais difícil.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.5",
+"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.5",
 "ed": [
 "transc|1.1"
 ]
@@ -69,7 +69,7 @@
 "c": "A ordem de grandeza é dez vezes menor: janela típica de 25 ms com deslocamento de 10 ms, isto é, um vetor a cada 10 ms (cem por segundo).",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, caps. 15 e 16 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.6",
+"s": "JM, caps. 15 e 16 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.6",
 "ed": [
 "transc|1.1"
 ]
@@ -81,7 +81,7 @@
 "c": "As taxas de treino e teste devem coincidir; para testar em 8 kHz, reamostra-se o treino para 8 kHz.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 15, 15.5.1 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.7",
+"s": "JM, cap. 15, 15.5.1 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.7",
 "ed": [
 "transc|1.1"
 ]
@@ -93,7 +93,7 @@
 "c": "É a limitação apontada pelos autores: seria desejável pesar mais as palavras de conteúdo, mas não há métrica consensual para isso.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.8",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.8",
 "ed": [
 "transc|1.1"
 ]
@@ -105,7 +105,7 @@
 "c": "RTF = tempo de processamento ÷ duração do áudio. RTF 2,0 significa levar o dobro do tempo do áudio; tempo real exige RTF menor que 1.",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025, seção 2.2 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.9",
+"s": "Santos et al., ENIAC 2025, seção 2.2 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.9",
 "ed": [
 "transc|1.1"
 ]
@@ -117,7 +117,7 @@
 "c": "O livro lista regras de normalização aplicadas antes da avaliação (hesitações, números, datas, metalinguagem entre colchetes).",
 "n": "1.1 ASR",
 "o": "aut",
-"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.10",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA (itens 1 a 4), 1.1.7, item 1.1.10",
 "ed": [
 "transc|1.1"
 ]
@@ -129,7 +129,7 @@
 "c": "É a definição de E2E: migração das arquiteturas híbridas HMM-GMM para modelos únicos de aprendizado profundo.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025; Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.1",
+"s": "Santos et al., ENIAC 2025; Radford et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.1",
 "ed": [
 "transc|1.2"
 ]
@@ -141,7 +141,7 @@
 "c": "O Whisper é um codificador-decodificador Transformer (a arquitetura com atenção, do tipo Listen, Attend and Spell) e processa janelas de 30 s; não é um modelo CTC.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.3; Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.2",
+"s": "JM, cap. 16, 16.3; Radford et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.2",
 "ed": [
 "transc|1.2"
 ]
@@ -153,7 +153,7 @@
 "c": "É o contrário: o CTC emite letras da esquerda para a direita à medida que o áudio chega e por isso se presta ao streaming; quem precisa da entrada inteira é a atenção.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.3",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.3",
 "ed": [
 "transc|1.2"
 ]
@@ -165,7 +165,7 @@
 "c": "É a solução do CTC para o colapso ingênuo, que transformaria \"dinner\" em \"diner\" e não saberia representar o silêncio.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.5 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.4",
+"s": "JM, cap. 16, 16.5 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.4",
 "ed": [
 "transc|1.2"
 ]
@@ -177,7 +177,7 @@
 "c": "O livro afirma que, por essa suposição de independência condicional, é essencial interpolar um modelo de linguagem ao usar CTC.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.5 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.5",
+"s": "JM, cap. 16, 16.5 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.5",
 "ed": [
 "transc|1.2"
 ]
@@ -189,7 +189,7 @@
 "c": "O CTC é menos preciso que os modelos com atenção; sua vantagem é o streaming.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.5.4 e 16.7 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.6",
+"s": "JM, cap. 16, 16.5.4 e 16.7 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.6",
 "ed": [
 "transc|1.2"
 ]
@@ -201,7 +201,7 @@
 "c": "O pré-treino mascarado não exige transcrições; o ajuste fino usa áudio pareado com texto.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.4 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.7",
+"s": "JM, cap. 16, 16.4 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.7",
 "ed": [
 "transc|1.2"
 ]
@@ -213,7 +213,7 @@
 "c": "O Whisper usa supervisão fraca em larga escala (680 mil horas de transcrições da web) e, segundo o próprio artigo, não usa pré-treino autossupervisionado.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.8",
+"s": "Radford et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.8",
 "ed": [
 "transc|1.2"
 ]
@@ -225,7 +225,7 @@
 "c": "É a técnica de rescoring sobre a lista n-best, com peso ajustado em dados separados.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.3 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.9",
+"s": "JM, cap. 16, 16.3 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.9",
 "ed": [
 "transc|1.2"
 ]
@@ -237,7 +237,7 @@
 "c": "É a descrição do RNN-T no livro, apresentado como melhoria do CTC para streaming.",
 "n": "1.2 Modelos end-to-end",
 "o": "aut",
-"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.10",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA (itens 1 a 4), 1.2.7, item 1.2.10",
 "ed": [
 "transc|1.2"
 ]
@@ -249,7 +249,7 @@
 "c": "É o sentido de \"nativo\": o áudio entra no modelo, que o entende e gera texto.",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.1",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.1",
 "ed": [
 "transc|1.3"
 ]
@@ -261,7 +261,7 @@
 "c": "O estudo do ENIAC descreve a propagação dos erros de transcrição por todo o pipeline.",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.2",
+"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.2",
 "ed": [
 "transc|1.3"
 ]
@@ -273,7 +273,7 @@
 "c": "A documentação lista diarização (identificar falantes diferentes) e afirma que o modelo entende sons não verbais, como pássaros e sirenes.",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.3",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.3",
 "ed": [
 "transc|1.3"
 ]
@@ -285,7 +285,7 @@
 "c": "Consta dos detalhes técnicos: multi-channel audio combined to single channel.",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.4",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.4",
 "ed": [
 "transc|1.3"
 ]
@@ -297,7 +297,7 @@
 "c": "A página remete ao Cloud Speech-to-Text para modelos dedicados com suporte a tempo real, e à Live API para interações em tempo real.",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.5",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.5",
 "ed": [
 "transc|1.3"
 ]
@@ -309,7 +309,7 @@
 "c": "Rótulos numéricos separam vozes (diarização); dizer quem é cada falante é outra tarefa (identificação ou reconhecimento de orador).",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Gemini API, doc.; Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.6",
+"s": "Gemini API, doc.; Park et al., 2021 · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.6",
 "ed": [
 "transc|1.3"
 ]
@@ -321,7 +321,7 @@
 "c": "É a hipótese registrada na ficha técnica do Whisper para explicar as alucinações.",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Whisper, model card · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.7",
+"s": "Whisper, model card · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.7",
 "ed": [
 "transc|1.3"
 ]
@@ -333,7 +333,7 @@
 "c": "O Gemini 2.0 Flash teve desempenho intermediário e maior variabilidade entre amostras que as soluções de maior porte (Whisper Large, Turbo e API).",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025, seção 6.1 · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.8",
+"s": "Santos et al., ENIAC 2025, seção 6.1 · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.8",
 "ed": [
 "transc|1.3"
 ]
@@ -345,7 +345,7 @@
 "c": "São 32 tokens por segundo, não por minuto: 1 minuto equivale a 1.920 tokens.",
 "n": "1.3 LLMs de áudio nativo",
 "o": "aut",
-"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.9",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA (itens 1 a 4), 1.3.7, item 1.3.9",
 "ed": [
 "transc|1.3"
 ]
@@ -357,7 +357,7 @@
 "c": "É a definição de Park e colegas, que destacam que o processo não requer conhecimento prévio dos falantes.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.1",
+"s": "Park et al., 2021 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.1",
 "ed": [
 "transc|1.4"
 ]
@@ -369,7 +369,7 @@
 "c": "Diarização separa e rotula vozes (falante 0, 1…); atribuir nomes é identificação de orador, que exige amostras de voz ou metadados.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "Park et al., 2021; UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.2",
+"s": "Park et al., 2021; UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.2",
 "ed": [
 "transc|1.4"
 ]
@@ -381,7 +381,7 @@
 "c": "É a fórmula da DER apresentada na revisão de Park e colegas.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "Park et al., 2021, seção 1.4.1 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.3",
+"s": "Park et al., 2021, seção 1.4.1 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.3",
 "ed": [
 "transc|1.4"
 ]
@@ -393,7 +393,7 @@
 "c": "A JER foi criada para avaliar cada falante com peso igual; a DER pondera pelo tempo de fala.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "Park et al., 2021, seção 1.4.2 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.4",
+"s": "Park et al., 2021, seção 1.4.2 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.4",
 "ed": [
 "transc|1.4"
 ]
@@ -405,7 +405,7 @@
 "c": "Nos sistemas clássicos, esses submódulos são independentes e otimizados separadamente; a otimização conjunta é a marca das abordagens neurais ponta a ponta (EEND).",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.5",
+"s": "Park et al., 2021 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.5",
 "ed": [
 "transc|1.4"
 ]
@@ -417,7 +417,7 @@
 "c": "A documentação informa no máximo 30 falantes únicos, rotulados de spk_0 a spk_29.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.6",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.6",
 "ed": [
 "transc|1.4"
 ]
@@ -429,7 +429,7 @@
 "c": "A ficha diz que os modelos podem apresentar capacidades como diarização se ajustados, mas que não foram avaliados de forma robusta nessas áreas.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "Whisper, model card · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.7",
+"s": "Whisper, model card · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.7",
 "ed": [
 "transc|1.4"
 ]
@@ -441,7 +441,7 @@
 "c": "O guia cita Bahrein e Brasil como adotantes desse método, que exige amostras de todos os parlamentares e pode falhar com vozes parecidas.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.8",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.8",
 "ed": [
 "transc|1.4"
 ]
@@ -453,7 +453,7 @@
 "c": "O guia aponta o registro manual como o de maior precisão, com a desvantagem de exigir pessoal dedicado e admitir erro humano.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.9",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.9",
 "ed": [
 "transc|1.4"
 ]
@@ -465,7 +465,7 @@
 "c": "WER mede palavras; DER mede o tempo atribuído a cada falante. São dimensões independentes do erro.",
 "n": "1.4 Diarização",
 "o": "aut",
-"s": "JM, cap. 16; Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.10",
+"s": "JM, cap. 16; Park et al., 2021 · Apostila Transcrição e IA (itens 1 a 4), 1.4.7, item 1.4.10",
 "ed": [
 "transc|1.4"
 ]
@@ -477,7 +477,7 @@
 "c": "É a observação do artigo do Whisper sobre os sistemas de ASR existentes.",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "Radford et al., 2023, seção 2.1 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.1",
+"s": "Radford et al., 2023, seção 2.1 · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.1",
 "ed": [
 "transc|1.5"
 ]
@@ -489,7 +489,7 @@
 "c": "O Whisper prevê o texto bruto das transcrições, sem padronização significativa, inclusive pontuação e maiúsculas.",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "Radford et al., 2023, seção 2.1 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.2",
+"s": "Radford et al., 2023, seção 2.1 · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.2",
 "ed": [
 "transc|1.5"
 ]
@@ -501,7 +501,7 @@
 "c": "É o que diz a página de pontuação automática da documentação.",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "Google STT, doc. · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.3",
+"s": "Google STT, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.3",
 "ed": [
 "transc|1.5"
 ]
@@ -513,7 +513,7 @@
 "c": "ITN faz o caminho oposto: converte a forma verbalizada (\"nine hundred dollars\") na forma escrita simbólica (\"$900\").",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "Azure Speech, doc. \"Display text formatting\" · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.4",
+"s": "Azure Speech, doc. \"Display text formatting\" · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.4",
 "ed": [
 "transc|1.5"
 ]
@@ -525,7 +525,7 @@
 "c": "Estudos como o do ENIAC removem a pontuação antes do cálculo; a WER fica cega à pontuação.",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025; JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.5",
+"s": "Santos et al., ENIAC 2025; JM, cap. 16 · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.5",
 "ed": [
 "transc|1.5"
 ]
@@ -537,7 +537,7 @@
 "c": "A documentação prevê a opção \"Masked\", que substitui as letras por asteriscos, além de remover ou manter as palavras.",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "Azure Speech, doc. · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.6",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.6",
 "ed": [
 "transc|1.5"
 ]
@@ -549,7 +549,7 @@
 "c": "A etapa 2 do processo genérico (\"Reviewing and correcting\") inclui assegurar pontuação adequada e legibilidade.",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.7",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.7",
 "ed": [
 "transc|1.5"
 ]
@@ -561,7 +561,7 @@
 "c": "Maiúsculas distinguem, por exemplo, a Mesa (órgão) da mesa (móvel) e marcam nomes próprios; a pontuação também altera o sentido.",
 "n": "1.5 Pontuação e capitalização",
 "o": "aut",
-"s": "Aplicação; Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.8",
+"s": "Aplicação; Radford et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 1.5.7, item 1.5.8",
 "ed": [
 "transc|1.5"
 ]
@@ -573,7 +573,7 @@
 "c": "Gris e colegas citam o PB como exemplo de língua com poucos dados disponíveis.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "Gris et al., 2022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.1",
+"s": "Gris et al., 2022 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.1",
 "ed": [
 "transc|1.6"
 ]
@@ -585,7 +585,7 @@
 "c": "A ficha afirma desempenho desigual entre sotaques e dialetos, com possível WER maior para certos grupos de falantes.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "Whisper, model card · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.2",
+"s": "Whisper, model card · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.2",
 "ed": [
 "transc|1.6"
 ]
@@ -597,7 +597,7 @@
 "c": "São fenômenos listados pelo estudo do ENIAC, ao lado da variação de sotaque.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.3",
+"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.3",
 "ed": [
 "transc|1.6"
 ]
@@ -609,7 +609,7 @@
 "c": "É o inverso: 12,4% sem modelo de linguagem e 10,5% com ele. O modelo de linguagem reduziu o erro.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "Gris et al., 2022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.4",
+"s": "Gris et al., 2022 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.4",
 "ed": [
 "transc|1.6"
 ]
@@ -621,7 +621,7 @@
 "c": "Em áudio real, Tiny e Base passaram de 35% de WER; Turbo, Large e API é que ficaram abaixo de 10%.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025, seção 6.1 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.5",
+"s": "Santos et al., ENIAC 2025, seção 6.1 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.5",
 "ed": [
 "transc|1.6"
 ]
@@ -633,7 +633,7 @@
 "c": "É uma das conclusões do artigo, a partir do contraste entre áudios sintéticos e reais.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025, seção 7 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.6",
+"s": "Santos et al., ENIAC 2025, seção 7 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.6",
 "ed": [
 "transc|1.6"
 ]
@@ -645,7 +645,7 @@
 "c": "Ambos constam como potential challenges do caso de uso 022.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "UIP, caso de uso 022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.7",
+"s": "UIP, caso de uso 022 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.7",
 "ed": [
 "transc|1.6"
 ]
@@ -657,7 +657,7 @@
 "c": "O caso afirma o contrário: textos de discursos já registrados podem ser usados para melhorar o desempenho dos modelos.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "UIP, caso de uso 022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.8",
+"s": "UIP, caso de uso 022 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.8",
 "ed": [
 "transc|1.6"
 ]
@@ -669,7 +669,7 @@
 "c": "O estudo usou 20 voluntários, quase todos do Pará e do Maranhão, lendo comandos curtos de programação; os próprios autores apontam a limitação de representatividade.",
 "n": "1.6 ASR em português",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025, seção 6.5 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.9",
+"s": "Santos et al., ENIAC 2025, seção 6.5 · Apostila Transcrição e IA (itens 1 a 4), 1.6.7, item 1.6.9",
 "ed": [
 "transc|1.6"
 ]
@@ -681,7 +681,7 @@
 "c": "É a definição de Jurafsky e Martin.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.1",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.1",
 "ed": [
 "transc|1.7"
 ]
@@ -693,7 +693,7 @@
 "c": "A atenção precisa da representação de toda a entrada antes de decodificar; CTC e RNN-T é que se adaptam ao streaming.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.2",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.2",
 "ed": [
 "transc|1.7"
 ]
@@ -705,7 +705,7 @@
 "c": "É o inverso: síncronas até 1 minuto; assíncronas (operação de longa duração) até 480 minutos.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "Google STT, doc. \"Speech requests\" · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.3",
+"s": "Google STT, doc. \"Speech requests\" · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.3",
 "ed": [
 "transc|1.7"
 ]
@@ -717,7 +717,7 @@
 "c": "Os resultados provisórios representam o reconhecimento atual e são substituídos pelo resultado final, o melhor palpite para o trecho.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "Google STT, doc. · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.4",
+"s": "Google STT, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.4",
 "ed": [
 "transc|1.7"
 ]
@@ -729,7 +729,7 @@
 "c": "A documentação descreve os dois modos e ressalva que as transcrições em streaming não são suportadas em todas as línguas.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.5",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.5",
 "ed": [
 "transc|1.7"
 ]
@@ -741,7 +741,7 @@
 "c": "Foi treinado com trechos de 30 s; áudio longo é transcrito em janelas consecutivas de 30 s.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "Radford et al., 2023, seção 3.8 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.6",
+"s": "Radford et al., 2023, seção 3.8 · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.6",
 "ed": [
 "transc|1.7"
 ]
@@ -753,7 +753,7 @@
 "c": "É o caso do Chile descrito no guia, com diarização para até seis participantes e exibição ao vivo para o Secretário-Geral.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.7",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.7",
 "ed": [
 "transc|1.7"
 ]
@@ -765,7 +765,7 @@
 "c": "Apresentaram RTF acima de 2,0 em áudio real; o único modelo local com RTF abaixo de 1 e qualidade aceitável foi o Small.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025, seção 6.3 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.8",
+"s": "Santos et al., ENIAC 2025, seção 6.3 · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.8",
 "ed": [
 "transc|1.7"
 ]
@@ -777,7 +777,7 @@
 "c": "É o que descreve o rol de produtos e serviços do departamento de taquigrafia.",
 "n": "1.7 Tempo real",
 "o": "aut",
-"s": "Câmara, DETAQ, Rol de produtos e serviços · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.9",
+"s": "Câmara, DETAQ, Rol de produtos e serviços · Apostila Transcrição e IA (itens 1 a 4), 1.7.7, item 1.7.9",
 "ed": [
 "transc|1.7"
 ]
@@ -789,7 +789,7 @@
 "c": "O README informa que código e pesos estão sob licença MIT; o modelo pode rodar localmente.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "Whisper, README · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.1",
+"s": "Whisper, README · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.1",
 "ed": [
 "transc|1.8"
 ]
@@ -801,7 +801,7 @@
 "c": "Das quatro, a aberta e executável localmente é o Whisper; Google, Azure e AWS são serviços em nuvem.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "Whisper, README; documentações · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.2",
+"s": "Whisper, README; documentações · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.2",
 "ed": [
 "transc|1.8"
 ]
@@ -813,7 +813,7 @@
 "c": "É o inverso: o vocabulário personalizado dá dicas (como pronúncias); o modelo de linguagem personalizado aprende o contexto.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.3",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.3",
 "ed": [
 "transc|1.8"
 ]
@@ -825,7 +825,7 @@
 "c": "Lista de frases é outro recurso (phrase list). O Custom Speech treina modelos personalizados com dados acústicos, de linguagem e de pronúncia.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "Azure Speech, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.4",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.4",
 "ed": [
 "transc|1.8"
 ]
@@ -837,7 +837,7 @@
 "c": "A documentação apresenta model adaptation para palavras raras e o boost para aumentar o viés de certas frases.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "Google STT, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.5",
+"s": "Google STT, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.5",
 "ed": [
 "transc|1.8"
 ]
@@ -849,7 +849,7 @@
 "c": "É programa opcional (opt-in); o cliente mantém a propriedade dos dados.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "Google STT, doc. \"Data logging\" · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.6",
+"s": "Google STT, doc. \"Data logging\" · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.6",
 "ed": [
 "transc|1.8"
 ]
@@ -861,7 +861,7 @@
 "c": "É o que diz o README do Whisper.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "Whisper, README · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.7",
+"s": "Whisper, README · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.7",
 "ed": [
 "transc|1.8"
 ]
@@ -873,7 +873,7 @@
 "c": "Consta da página de dados, privacidade e segurança.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "Azure Speech, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.8",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.8",
 "ed": [
 "transc|1.8"
 ]
@@ -885,7 +885,7 @@
 "c": "A documentação orienta a não incluir informações confidenciais nem dados pessoais (PII) no vocabulário personalizado.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.9",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.9",
 "ed": [
 "transc|1.8"
 ]
@@ -897,9 +897,1449 @@
 "c": "É uma das conclusões do guia e da seção sobre soberania de dados.",
 "n": "1.8 Ferramentas e APIs",
 "o": "aut",
-"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.10",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), 1.8.7, item 1.8.10",
 "ed": [
 "transc|1.8"
+]
+},
+{
+"id": 120101,
+"g": "C",
+"q": "No âmbito do antigo DETAQ da Câmara dos Deputados, o termo degravação designa a transcrição do áudio dos eventos, atividade distinta da revisão do texto transcrito.",
+"c": "Diniz registra a transcrição do áudio \"também chamada degravação\" e trata a revisão como prática que começa após ela.",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Diniz, UniCEUB · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.1",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120102,
+"g": "E",
+"q": "A revisão humana de uma transcrição parlamentar consiste em ouvir o áudio e digitar, palavra por palavra, o que foi dito, sem qualquer intervenção na linguagem.",
+"c": "Isso descreve a transcrição. A revisão retextualiza o discurso falado para o documento oficial escrito, intervindo na linguagem dentro de limites de fidelidade.",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Diniz, citando Marcuschi · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.2",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120103,
+"g": "E",
+"q": "Na Câmara dos Deputados, o apanhamento taquigráfico integral é feito em todos os eventos taquigrafados, inclusive nas reuniões de comissões.",
+"c": "Somente as sessões plenárias têm apanhamento integral; nos demais eventos, os taquígrafos atuam como roteiristas, registrando as deixas.",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Diniz, UniCEUB, 4.1.1 · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.3",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120104,
+"g": "C",
+"q": "Segundo Marcuschi, a transcrição da fala deve operar mudanças que não interfiram na natureza do discurso quanto à linguagem e ao conteúdo, ao passo que, na retextualização, a interferência é maior.",
+"c": "É a distinção citada por Diniz (Marcuschi, 2010, p. 49).",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Diniz, citando Marcuschi · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.4",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120105,
+"g": "E",
+"q": "Uma transcrição que reproduz fielmente todas as palavras pronunciadas, incluindo hesitações e repetições, está, por isso, pronta para publicação como registro oficial.",
+"c": "Transcrição literal fiel ainda precisa de retextualização para o gênero escrito oficial; hesitações e repetições são tratadas na revisão.",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Diniz, UniCEUB · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.5",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120106,
+"g": "C",
+"q": "Pelo Ato da Mesa nº 251/2026, cabe ao Departamento de Registro Oficial e Redação Parlamentar garantir a precisão, a veracidade, a integridade, a autenticidade e a fé pública do registro oficial.",
+"c": "É competência listada no art. 2º do ato que reestruturou o antigo DETAQ.",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Ato da Mesa 251/2026 · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.6",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120107,
+"g": "E",
+"q": "Na comparação relatada no artigo do Whisper, o modelo superou todos os transcritores humanos profissionais e serviços assistidos por computador avaliados.",
+"c": "O melhor serviço assistido por computador ficou 1,15 ponto de WER à frente do Whisper; o modelo ficou próximo, não acima, do desempenho humano.",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Radford et al., 2023, 3.9 · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.7",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120108,
+"g": "C",
+"q": "Nos eventos em que atua como roteirista, o taquígrafo da Câmara registra as falas iniciais de cada orador, chamadas deixas, para orientar a degravação posterior do áudio.",
+"c": "É a descrição de Diniz; o roteirista também anota nomes completos, siglas e grafias.",
+"n": "2.1 Transcrição × degravação × revisão",
+"o": "aut",
+"s": "Diniz, UniCEUB, 4.1.1 · Apostila Transcrição e IA (itens 1 a 4), 2.1.7, item 2.1.8",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 120201,
+"g": "E",
+"q": "No fluxo de transcrição por IA descrito pela UIP, a verificação final de qualidade por editor sênior ocorre antes da revisão e correção humana do rascunho.",
+"c": "A ordem é: processar o áudio, revisar e corrigir, formatar, verificação final por editor sênior, publicar e arquivar.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.1",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120202,
+"g": "C",
+"q": "No caso de uso registrado pela Câmara dos Deputados na UIP, a transcrição gerada pela IA é preliminar e passa por correção de revisores antes da publicação.",
+"c": "É o desenho do caso de uso 022: IA gera o rascunho, servidores registram oradores e tempos, revisores corrigem.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "UIP, caso de uso 022 · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.2",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120203,
+"g": "C",
+"q": "A Portaria DG nº 227/2025 atribui ao usuário a responsabilidade pelos resultados gerados por IA generativa e determina que ele os revise.",
+"c": "Art. 14: o usuário responde pelos resultados e deve revisá-los, evitando decisões automatizadas sem revisão humana.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "Portaria 227/2025, art. 14 · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.3",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120204,
+"g": "E",
+"q": "Em um fluxo com humano no circuito, a presença do revisor torna desnecessárias auditorias por amostragem do texto publicado.",
+"c": "O revisor também erra, sobretudo quando confia demais no rascunho; o controle de qualidade mede a saída revisada.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "itens 2.2 e 2.7 · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.4",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120205,
+"g": "C",
+"q": "Em projetos de transcrição em larga escala, revisar integralmente todo o material ou transcrevê-lo várias vezes é considerado impraticável, o que motiva estimativas automáticas para decidir quais trechos revisar.",
+"c": "É o ponto de partida de Roy et al. (2010), que propõem estimar acurácia e dificuldade para orientar revisão e distribuição do trabalho.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "Roy et al., 2010 · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.5",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120206,
+"g": "C",
+"q": "Entre os princípios da política de uso de IA da Câmara dos Deputados está a primazia da decisão humana.",
+"c": "É um dos princípios do art. 4º da Portaria 227/2025.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "Portaria 227/2025, art. 4º · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.6",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120207,
+"g": "E",
+"q": "O ganho de produtividade da degravação assistida por IA independe da qualidade da transcrição preliminar, pois toda correção leva o mesmo tempo.",
+"c": "O ganho depende da qualidade do rascunho; rascunho muito ruim pode custar mais a corrigir que a degravar do zero.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "item 2.2 · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.7",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120208,
+"g": "C",
+"q": "Na Câmara, o registro feito pelo taquígrafo durante o evento, como deixas, nomes e siglas, é etapa humana anterior ao processamento automático que pode subsidiar a correção do rascunho.",
+"c": "O roteirista registra deixas e informações de grafia, usadas na degravação e na revisão.",
+"n": "2.2 Fluxo HITL",
+"o": "aut",
+"s": "Diniz, UniCEUB · Apostila Transcrição e IA (itens 1 a 4), 2.2.7, item 2.2.8",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 120301,
+"g": "C",
+"q": "Na revisão de discursos feita pelo antigo DETAQ, não se aplica a reordenação tópica do texto e da sequência argumentativa, porque ela compromete a fidedignidade do registro.",
+"c": "É a 8ª operação de Marcuschi, que Diniz registra como não utilizada pelo DETAQ pelo motivo indicado.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Diniz, UniCEUB, 5.3 · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.1",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120302,
+"g": "E",
+"q": "Ao revisar uma transcrição, é legítimo converter um diálogo entre parlamentares em um texto monologado, desde que as ideias de cada um sejam preservadas.",
+"c": "É uma operação especial de Marcuschi; não é usada no DETAQ porque compromete a fidedignidade do pronunciamento.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Diniz, UniCEUB, 5.3 · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.2",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120303,
+"g": "C",
+"q": "A eliminação de hesitações e de partes de palavras corresponde à primeira operação de retextualização descrita por Marcuschi.",
+"c": "1ª operação: eliminação de marcas estritamente interacionais, hesitações e partes de palavras.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Marcuschi, via Diniz · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.3",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120304,
+"g": "E",
+"q": "Na revisão do DETAQ, a operação de agrupamento de argumentos é empregada como técnica de resumo, autorizando a exclusão de informações secundárias do discurso.",
+"c": "No DETAQ, a 9ª operação só elimina redundâncias e repetições da oralidade; não é resumo nem exclusão de informação.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Diniz, UniCEUB · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.4",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120305,
+"g": "C",
+"q": "A introdução de paragrafação e de pontuação detalhada, na retextualização, deve ser feita sem modificar a ordem dos tópicos.",
+"c": "É o enunciado da 4ª operação.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Marcuschi, via Diniz · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.5",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120306,
+"g": "E",
+"q": "Fidelidade do registro taquigráfico significa reproduzir o som da fala com todas as suas marcas, razão pela qual repetições e truncamentos devem ser mantidos no texto publicado.",
+"c": "Fidelidade é ao conteúdo e à sequência do discurso; a revisão regulariza repetições e reconstrói estruturas truncadas.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Diniz, UniCEUB · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.6",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120307,
+"g": "C",
+"q": "Segundo o Ato da Mesa nº 251/2026, a supressão de expressões antirregimentais do registro dos pronunciamentos ocorre por determinação da Mesa.",
+"c": "É competência do Derep listada no ato, condicionada à determinação da Mesa.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Ato da Mesa 251/2026, art. 2º · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.7",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120308,
+"g": "E",
+"q": "O processo de retextualização descrito por Marcuschi exige que as nove operações sejam aplicadas integralmente e na ordem numérica.",
+"c": "O processo não precisa seguir a sequência e pode parar já após a primeira operação.",
+"n": "2.3 Revisão e fidelidade",
+"o": "aut",
+"s": "Marcuschi, via Diniz · Apostila Transcrição e IA (itens 1 a 4), 2.3.7, item 2.3.8",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 120401,
+"g": "C",
+"q": "Nas notas taquigráficas da Câmara, a fala de alguém que se manifesta sem microfone, e cujo conteúdo não é captado, é indicada pela marcação \"(Intervenção fora do microfone.)\".",
+"c": "É a marcação usada, com variantes no plural e \"ininteligível\".",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "Câmara, NT Coetica 06/05/2025 · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.1",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120402,
+"g": "E",
+"q": "Na identificação do presidente nas notas taquigráficas da Câmara, o nome do parlamentar aparece antes do parêntese e a função de presidente dentro dele.",
+"c": "É o inverso: \"O SR. PRESIDENTE (Nome. Partido - UF) -\"; a função vem fora e o nome dentro.",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "Câmara, NT Coetica 06/05/2025 · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.2",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120403,
+"g": "C",
+"q": "Em especificações de transcrição de corpora para pesquisa, como a do LDC para reuniões, hesitações são preservadas com grafia padronizada, ao passo que, no registro parlamentar revisado, elas são eliminadas.",
+"c": "O LDC marca pausas preenchidas com %; a revisão parlamentar elimina hesitações (1ª operação).",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "LDC, Meeting Spec; Diniz · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.3",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120404,
+"g": "E",
+"q": "Na convenção do LDC, os parênteses duplos vazios \"(( ))\" indicam trecho com ruído de fundo intenso, mas com fala compreensível.",
+"c": "\"(( ))\" marca trecho que não se consegue entender; ruído de fundo é marcado com .",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "LDC, Meeting Spec · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.4",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120405,
+"g": "C",
+"q": "A marcação \"(Pausa.)\" nas notas taquigráficas registra a ausência de resposta ou de manifestação após uma chamada ou pergunta, como quando o presidente consulta um parlamentar e aguarda.",
+"c": "É o uso observado nas notas (por exemplo, após \"V.Exa. ainda quer contraditar?\").",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "Câmara, NT Coetica 06/05/2025 · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.5",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120406,
+"g": "E",
+"q": "A diarização automática, por si só, fornece a identificação nominal dos oradores no formato exigido pelas notas taquigráficas.",
+"c": "A diarização separa falantes com rótulos anônimos; nome, partido e UF vêm de metadados, como listas de oradores.",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "Park et al., 2021; UIP, caso 032 · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.6",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120407,
+"g": "C",
+"q": "No caso de uso do Senado italiano registrado na UIP, sobre resumos de sessões gerados por IA, a atribuição incorreta de falas a oradores figura entre os riscos identificados.",
+"c": "Os riscos listados incluem conteúdo inventado, condensação inadequada e erro na identificação ou atribuição de oradores.",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "UIP, caso de uso 032 · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.7",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120408,
+"g": "E",
+"q": "Nas notas taquigráficas da Câmara, as marcações de ocorrências são feitas entre colchetes e em letras minúsculas, como \"[palmas]\".",
+"c": "São feitas entre parênteses, com inicial maiúscula e ponto dentro: \"(Palmas.)\".",
+"n": "2.4 Formatação parlamentar",
+"o": "aut",
+"s": "Câmara, NT Coetica 06/05/2025 · Apostila Transcrição e IA (itens 1 a 4), 2.4.7, item 2.4.8",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 120501,
+"g": "C",
+"q": "A normalização inversa do texto (ITN) converte formas verbalizadas, como \"seis e quarenta e cinco\", em formas simbólicas escritas, como \"6h45\".",
+"c": "É a definição da documentação do Azure: converter a forma falada na forma escrita simbólica.",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.1",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120502,
+"g": "E",
+"q": "A normalização aplicada antes do cálculo da WER tem por finalidade definir a forma escrita que constará do registro publicado.",
+"c": "Essa normalização serve só para não contar diferenças de forma como erro na medição; não define o texto final.",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.2",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120503,
+"g": "C",
+"q": "Na documentação do Azure AI Speech, a lista de frases é indicada para nomes, homônimos e palavras ou siglas próprias de um setor ou organização.",
+"c": "São exemplos expressos de uso da phrase list.",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.3",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120504,
+"g": "E",
+"q": "A documentação do Amazon Transcribe recomenda incluir no vocabulário personalizado informações pessoais dos falantes, como números de documentos, para melhorar a acurácia.",
+"c": "A recomendação é o oposto: não inserir informação confidencial, pessoal ou de saúde em vocabulário personalizado.",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.4",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120505,
+"g": "C",
+"q": "A regra da Lei Complementar nº 95/1998 que manda grafar por extenso referências a números e percentuais aplica-se à redação de textos normativos, e não necessariamente à transcrição de discursos.",
+"c": "A LC 95 dispõe sobre elaboração e redação de leis; o registro de discursos segue o padrão de redação da Casa.",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "LC 95/1998, art. 11 · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.5",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120506,
+"g": "E",
+"q": "No Azure AI Speech, a opção padrão do filtro de palavrões é exibir as palavras exatamente como pronunciadas.",
+"c": "O padrão é \"Masked\", que substitui letras por asteriscos; há também as opções de remover e de manter.",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.6",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120507,
+"g": "C",
+"q": "Em transcrições parlamentares, a falta de padronização na grafia de valores e siglas prejudica a recuperação de informações no acervo, pois a mesma entidade passa a ter formas diferentes.",
+"c": "Consistência redacional é condição para a busca funcionar (item 3.2).",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "itens 2.5 e 3.2 · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.7",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120508,
+"g": "E",
+"q": "A remoção automática de disfluências oferecida por serviços de ASR é neutra quanto à fidelidade e dispensa conferência quando o objetivo é o registro oficial.",
+"c": "A remoção automática pode apagar repetição com função expressiva; no registro oficial, precisa de revisão humana.",
+"n": "2.5 Normalização",
+"o": "aut",
+"s": "Azure Speech, doc.; item 2.3 · Apostila Transcrição e IA (itens 1 a 4), 2.5.7, item 2.5.8",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 120601,
+"g": "C",
+"q": "Nos sistemas de transcrição assistida por computador (CAT), o software converte os toques do estenotipista em texto mediante consulta a um dicionário que associa cada toque a palavras ou expressões.",
+"c": "É o funcionamento descrito nas patentes: bibliotecas de referência cruzada fazem a maior parte da transcrição.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "Patente US 5.815.639 · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.1",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120602,
+"g": "E",
+"q": "Um sistema CAT dispensa o profissional de estenotipia, pois realiza o reconhecimento automático do áudio captado na sessão.",
+"c": "O CAT traduz os toques do estenotipista; quem dispensa o codificador humano é o ASR.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "Patente US 5.815.639; item 1 · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.2",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120603,
+"g": "C",
+"q": "No CAT, os toques que não encontram correspondência no dicionário podem ser apresentados em forma fonética pronunciável, para manter a legibilidade da transcrição em tempo real.",
+"c": "É a solução descrita na patente US 5.815.639 para toques não traduzidos.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "Patente US 5.815.639 · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.3",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120604,
+"g": "E",
+"q": "Na máquina de estenotipia, cada tecla é acionada isoladamente, uma após a outra, à semelhança da digitação em teclado comum.",
+"c": "Várias teclas são pressionadas ao mesmo tempo (acorde), formando sílabas, palavras ou frases num único toque.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "Wikipedia, Stenotype · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.4",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120605,
+"g": "C",
+"q": "Na escrita por voz, o profissional repete a fala dos oradores em um microfone com máscara abafadora, e um sistema de reconhecimento de fala converte sua voz em texto.",
+"c": "É a definição de voice writing com stenomask.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "Wikipedia, Voice writing · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.5",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120606,
+"g": "E",
+"q": "No pregão do Senado Federal para legenda em tempo real por estenotipia, admitiu-se índice mínimo de acertos de 90% e atraso de até 30 segundos.",
+"c": "O edital exigiu no mínimo 98% de acertos (NBR 15290, item 4.1.2) e atraso não superior a 6 segundos.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "Senado, Pregão 32/2021 · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.6",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120607,
+"g": "C",
+"q": "O formato RTF/CRE é utilizado para intercâmbio de dicionários e transcrições entre diferentes sistemas CAT.",
+"c": "O ProCAT informa importar notas, dicionários e transcrições em RTF de outros sistemas CAT.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "ProCAT · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.7",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120608,
+"g": "E",
+"q": "O Plover é um software proprietário de CAT voltado exclusivamente a tribunais, que funciona apenas dentro do próprio editor.",
+"c": "O Plover é livre, de código aberto, e permite escrever em qualquer programa.",
+"n": "2.6 CAT e editores",
+"o": "aut",
+"s": "Plover, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.6.7, item 2.6.8",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 120701,
+"g": "C",
+"q": "A elevada concordância entre duas transcrições independentes do mesmo áudio indica consistência entre os transcritores, mas não comprova, por si só, a acurácia do resultado.",
+"c": "Concordância mede coincidência; a acurácia exige comparação com padrão-ouro ou com anotador de qualidade conhecida.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "LDC, Cieri 2006 · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.1",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120702,
+"g": "E",
+"q": "Estudos do LDC indicam que transcrições de fala espontânea tendem a apresentar maior concordância entre transcritores do que as de fala planejada.",
+"c": "É o contrário: fala planejada gera transcrições mais consistentes.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "LDC, LREC 2010 · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.2",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120703,
+"g": "C",
+"q": "Na auditoria por amostragem, a seleção aleatória dá a todos os trabalhos entregues a mesma chance de serem examinados, o que favorece a representatividade da amostra.",
+"c": "É a justificativa do guia da AHDI para a amostragem aleatória.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "AHDI, QABP 2017, ap. D · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.3",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120704,
+"g": "E",
+"q": "O tamanho mínimo de amostra calculado para toda a produção de um departamento pode ser aplicado diretamente à auditoria individual de cada profissional, pois a variação é a mesma.",
+"c": "O guia adverte que o cálculo não se generaliza a subconjuntos, cujo desvio-padrão pode ser diferente.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "AHDI, QABP 2017, ap. D · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.4",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120705,
+"g": "C",
+"q": "No modelo de pontuação de auditoria da AHDI, a ocorrência de erro crítico acarreta reprovação automática, ainda que a nota final calculada seja igual ou superior a 98.",
+"c": "O modelo informa que qualquer erro crítico encontrado reprova automaticamente a auditoria.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "AHDI, QABP 2017, ap. A · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.5",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120706,
+"g": "E",
+"q": "Mantidos os demais fatores, aumentar o nível de confiança desejado reduz o tamanho mínimo da amostra de auditoria.",
+"c": "Elevar o nível de confiança aumenta o tamanho mínimo da amostra.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "AHDI, QABP 2017, ap. D · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.6",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120707,
+"g": "C",
+"q": "No pregão do Senado Federal para legenda em tempo real, o acordo de nível de serviço fixou índice mínimo de acertos e atraso máximo da legenda.",
+"c": "Exigiu no mínimo 98% de acertos (NBR 15290, 4.1.2) e atraso de até 6 segundos.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "Senado, Pregão 32/2021 · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.7",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120708,
+"g": "E",
+"q": "A transcrição rápida, por incluir múltiplos passes de controle de qualidade, é o método do LDC indicado para produzir transcrições de referência para avaliação de sistemas.",
+"c": "Transcrições de referência (padrão-ouro) são produzidas pelo método cuidadoso (CTR), que tem múltiplos passes; a rápida prioriza velocidade.",
+"n": "2.7 Controle de qualidade",
+"o": "aut",
+"s": "LDC, LREC 2010 · Apostila Transcrição e IA (itens 1 a 4), 2.7.7, item 2.7.8",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 120801,
+"g": "C",
+"q": "A perplexidade de um modelo de linguagem é inversamente relacionada à probabilidade que ele atribui ao conjunto de teste, de modo que valores menores indicam modelo melhor.",
+"c": "Perplexidade é o inverso da probabilidade do teste normalizado pelo número de palavras; menor é melhor.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "JM, cap. 3 · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.1",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 120802,
+"g": "E",
+"q": "A redução da perplexidade de um modelo de linguagem assegura, necessariamente, a redução da taxa de erro de palavras do sistema de reconhecimento de fala em que ele é usado.",
+"c": "Perplexidade é medida intrínseca; só a avaliação extrínseca, na aplicação, mostra se a melhora ajuda.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "JM, cap. 3 · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.2",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 120803,
+"g": "C",
+"q": "Para reconhecer discursos parlamentares, um modelo de linguagem treinado com textos do próprio domínio, como notas taquigráficas revisadas, tende a ser mais adequado que um treinado apenas com textos gerais.",
+"c": "O texto de treino e teste deve refletir a linguagem do uso; a AWS indica transcrições exatas do domínio como melhor dado.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "JM, cap. 3; AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.3",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 120804,
+"g": "E",
+"q": "No Amazon Transcribe, o vocabulário personalizado e o modelo de linguagem personalizado são equivalentes, pois ambos aprendem o contexto em que cada termo é empregado.",
+"c": "O vocabulário dá pistas sobre palavras; o custom language model aprende o contexto de uso.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.4",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 120805,
+"g": "C",
+"q": "No Google Speech-to-Text, a adaptação de modelo permite atribuir peso (boost) a palavras ou frases para que sejam reconhecidas com mais frequência do que alternativas acusticamente semelhantes.",
+"c": "É o recurso de model adaptation com boost descrito na documentação.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "Google STT, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.5",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 120806,
+"g": "E",
+"q": "Segundo a documentação do Amazon Transcribe, textos genéricos de notícias são preferíveis a transcrições exatas do próprio tipo de áudio para treinar um modelo de linguagem personalizado.",
+"c": "As transcrições exatas do domínio são o melhor dado; textos relacionados ao domínio são a alternativa quando elas faltam.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.6",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 120807,
+"g": "C",
+"q": "No ajuste do wav2vec 2.0 para o português brasileiro relatado por Gris et al., o acréscimo de um modelo de linguagem reduziu a taxa média de erro de palavras.",
+"c": "A WER média caiu de 12,4% para 10,5% com o modelo de linguagem.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "Gris et al., 2022 · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.7",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 120808,
+"g": "E",
+"q": "Ao usar um modelo de linguagem personalizado no Amazon Transcribe, é possível deixar a cargo do serviço a identificação automática do idioma do áudio.",
+"c": "Com custom language model, não se pode ativar a identificação de idioma; é preciso especificar o código do idioma.",
+"n": "2.8 Vocabulário adaptado",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), 2.8.7, item 2.8.8",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 130101,
+"g": "C",
+"q": "Entre as recomendações das Diretrizes da UIP para IA em parlamentos estão iniciar por projetos-piloto pequenos e priorizar casos de uso com benefícios claros e riscos administráveis.",
+"c": "São recomendações-chave listadas na apresentação das diretrizes.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "UIP, Diretrizes · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.1",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130102,
+"g": "E",
+"q": "As Diretrizes da UIP recomendam introduzir a IA de imediato nos sistemas legislativos centrais, para que o parlamento colha logo os maiores ganhos de eficiência.",
+"c": "A implantação prematura em sistemas centrais é apontada como risco; recomenda-se adoção em fases, testando antes em ambiente controlado.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "UIP, Diretrizes, riscos · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.2",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130103,
+"g": "C",
+"q": "O trabalho de coleta de casos de uso de IA em parlamentos, no âmbito do Centro para a Inovação no Parlamento da UIP, é coordenado pela Câmara dos Deputados do Brasil.",
+"c": "O Hub de Ciência de Dados Parlamentar, que conduz o projeto, é coordenado pela Câmara.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "UIP, Innovation Tracker · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.3",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130104,
+"g": "C",
+"q": "Pelo Ato da Mesa nº 251/2026, compete à Coordenação de Gestão do Discurso sumarizar, indexar e tematizar os discursos, vinculando os pronunciamentos às proposições legislativas.",
+"c": "É o art. 7º, V, do ato; a Coged também sugere termos para o vocabulário controlado.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "Ato da Mesa 251/2026 · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.4",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130105,
+"g": "E",
+"q": "O Ulysses Chat, desenvolvido na nova etapa do programa Ulysses, é canal destinado a responder a perguntas de cidadãos sobre a tramitação de proposições.",
+"c": "O relatório de gestão o descreve como solução interna para consultas sobre normas e procedimentos.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "Câmara, Relatório de Gestão 2025 · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.5",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130106,
+"g": "E",
+"q": "No caso de uso do Senado italiano para relatórios-resumo de sessões, o texto gerado pela IA é publicado diretamente, sem conferência humana, para ganhar tempo.",
+"c": "A revisão humana é etapa obrigatória: o documentalista verifica exatidão e completude antes de finalizar.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "UIP, caso de uso 032 · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.6",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130107,
+"g": "C",
+"q": "Entre os riscos próprios dos parlamentos apontados pela UIP está a tensão entre ganhos de eficiência e valores democráticos centrais.",
+"c": "A lista de riscos próprios dos parlamentos inclui eficiência × valores democráticos, ritmo da mudança e desacordo entre partidos.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "UIP, Diretrizes, riscos · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.7",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130108,
+"g": "E",
+"q": "A indexação de discursos limita-se à transcrição literal do áudio, razão pela qual dispensa o uso de vocabulário controlado.",
+"c": "Indexar é atribuir termos e temas para recuperação; a Câmara usa vocabulário controlado, e a Coged sugere novos termos.",
+"n": "3.1 IA em parlamentos",
+"o": "aut",
+"s": "Ato da Mesa 251/2026 · Apostila Transcrição e IA (itens 1 a 4), 3.1.7, item 3.1.8",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 130201,
+"g": "C",
+"q": "Na recuperação de informação, o problema do descasamento de vocabulário ocorre quando o usuário formula a consulta com palavras diferentes das usadas no documento relevante, o que prejudica a busca baseada em contagem de palavras.",
+"c": "É a definição de Jurafsky e Martin; a solução apontada é usar embeddings densos.",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.1",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130202,
+"g": "E",
+"q": "No esquema tf-idf, termos presentes em praticamente todos os documentos da coleção recebem peso idf elevado, por serem os mais representativos do acervo.",
+"c": "O idf favorece termos raros; um termo presente em todos os documentos tem idf zero.",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.2",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130203,
+"g": "C",
+"q": "Na recuperação densa, consultas e documentos são representados por embeddings, o que permite recuperar textos de sentido semelhante mesmo sem palavras em comum com a consulta.",
+"c": "Embeddings tratam a sinonímia, ao contrário dos vetores esparsos.",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.3",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130204,
+"g": "E",
+"q": "O codificador cruzado, por processar consulta e documento separadamente, é a arquitetura mais barata para indexar grandes acervos.",
+"c": "Quem processa separadamente é o bi-codificador, que é o barato; o codificador cruzado lê os dois juntos e é mais caro.",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.4",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130205,
+"g": "C",
+"q": "A revocação de um sistema de busca corresponde à fração de todos os documentos relevantes da coleção que foram efetivamente devolvidos.",
+"c": "Revocação = relevantes devolvidos ÷ todos os relevantes.",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.5",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130206,
+"g": "C",
+"q": "Para recuperação densa em larga escala, é comum dividir documentos longos em trechos menores e usar algoritmos de busca aproximada de vizinhos mais próximos, como o FAISS.",
+"c": "O capítulo descreve a divisão em trechos (por exemplo, 100 tokens) e o uso de busca aproximada (FAISS).",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.6",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130207,
+"g": "E",
+"q": "Segundo a Portaria DG nº 227/2025, a geração aumentada por recuperação é técnica que dispensa bases de dados específicas, pois o modelo generativo responde apenas com o conhecimento adquirido no treinamento.",
+"c": "A portaria define RAG justamente como a combinação da IA generativa com busca em bases específicas, para contextualizar a geração.",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "Portaria 227/2025, art. 2º, IX · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.7",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130208,
+"g": "E",
+"q": "A busca semântica densa supera a busca por palavra-chave em todas as situações, inclusive na localização de um número exato de proposição, razão pela qual a segunda deve ser abandonada.",
+"c": "A busca esparsa é forte para nomes, números e siglas exatos; na prática, combinam-se as duas.",
+"n": "3.2 Busca semântica",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), 3.2.7, item 3.2.8",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 130301,
+"g": "C",
+"q": "No caso de uso do Senado italiano registrado na UIP, a IA generativa produz rascunhos de relatórios-resumo a partir das transcrições, cabendo a um documentalista verificar exatidão e completude antes da finalização.",
+"c": "É o fluxo descrito, com revisão humana obrigatória.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "UIP, caso de uso 032 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.1",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130302,
+"g": "E",
+"q": "Entre os requisitos de qualidade do caso de uso 032 está a fixação de extensão idêntica para o resumo de todas as intervenções, independentemente da duração de cada uma.",
+"c": "O requisito é o oposto: extensão proporcional à de cada intervenção.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "UIP, caso de uso 032 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.2",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130303,
+"g": "C",
+"q": "Pela Portaria DG nº 227/2025, alucinação é a resposta fictícia e convincente gerada por IA, que pode ser aceita por quem não conhece profundamente o assunto.",
+"c": "É a definição do art. 2º, VIII.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "Portaria 227/2025 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.3",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130304,
+"g": "E",
+"q": "Na Câmara dos Deputados, a elaboração das atas das sessões plenárias foi atribuída pelo Ato da Mesa nº 251/2026 à Secretaria de Comunicação Social.",
+"c": "É competência do Derep, exercida pela Coordenação de Registro Oficial.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "Ato da Mesa 251/2026 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.4",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130305,
+"g": "C",
+"q": "No caso de uso 032, a preservação das intervenções de quem preside a sessão ou a comissão figura entre os requisitos de qualidade do resumo.",
+"c": "O conteúdo essencial deve ser mantido, especialmente as intervenções do presidente.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "UIP, caso de uso 032 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.5",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130306,
+"g": "E",
+"q": "Uma vez que o resumo é gerado a partir da transcrição revisada, o risco de atribuição errada de falas a oradores desaparece.",
+"c": "A atribuição errada de oradores é risco expresso do caso 032; por isso pautas e listas de oradores são dados necessários.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "UIP, caso de uso 032 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.6",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130307,
+"g": "C",
+"q": "Segundo a Portaria 227/2025, os procedimentos de ciclo de vida de sistemas de IA devem considerar medidas de identificação e controle de vieses e alucinações.",
+"c": "É o art. 26, § 4º.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "Portaria 227/2025 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.7",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130308,
+"g": "E",
+"q": "O resumo de sessão gerado por IA generativa e revisado pode substituir as notas taquigráficas como registro oficial integral dos debates.",
+"c": "O registro oficial é a íntegra retextualizada; o resumo é produto derivado, que não a substitui.",
+"n": "3.3 Atas e resumos",
+"o": "aut",
+"s": "itens 2.1 e 3.3 · Apostila Transcrição e IA (itens 1 a 4), 3.3.7, item 3.3.8",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 130401,
+"g": "C",
+"q": "No artigo do Whisper, o desempenho de reconhecimento em cada língua mostrou correlação com a quantidade de horas de treinamento disponíveis para aquela língua.",
+"c": "Os autores estudam e mostram essa relação entre volume de dados da língua e desempenho.",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Radford et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.1",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 130402,
+"g": "E",
+"q": "O Sabiá foi construído a partir do zero, com pré-treinamento exclusivamente em português, sem aproveitar modelos treinados anteriormente em outras línguas.",
+"c": "Os autores continuaram o pré-treino de GPT-J e LLaMA com texto em português, usando 3% ou menos do orçamento original.",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Pires et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.2",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 130403,
+"g": "C",
+"q": "Segundo os autores do Sabiá, a maior parte do ganho obtido com o pré-treinamento em português decorre do conhecimento de domínio e de cultura adquirido, e não apenas da captura de nuances linguísticas.",
+"c": "É a conclusão do trabalho a partir da comparação entre bases nativas e traduzidas.",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Pires et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.3",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 130404,
+"g": "E",
+"q": "A especialização do Sabiá em português foi obtida sem custo para o desempenho em tarefas em inglês, que se manteve inalterado ou melhorou.",
+"c": "O modelo em português teve desempenho menor em inglês, evidenciando o compromisso da especialização.",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Pires et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.4",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 130405,
+"g": "C",
+"q": "O Tucano é uma série de modelos decodificadores treinados com o GigaVerbo, corpus em português de cerca de 200 bilhões de tokens, e foi disponibilizado de forma aberta.",
+"c": "É o que o trabalho documenta; modelos, dados e código foram liberados.",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Corrêa et al., 2024 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.5",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 130406,
+"g": "E",
+"q": "Os autores do Tucano verificaram que o desempenho nos benchmarks de português disponíveis cresce de forma consistente com o aumento de tokens ingeridos no treinamento.",
+"c": "Verificaram pouca ou nenhuma correlação, o que expõe limites dessas avaliações.",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Corrêa et al., 2024 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.6",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 130407,
+"g": "C",
+"q": "No Multilingual LibriSpeech, a taxa de erro de palavras do Whisper em português diminui expressivamente com o aumento do tamanho do modelo, do tiny ao large-v2.",
+"c": "Cai de 31,3% (tiny) para 9,0% (medium) e 6,8% (large-v2).",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Radford et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.7",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 130408,
+"g": "E",
+"q": "Do total de 680 mil horas de treinamento do Whisper, a maior parte corresponde a línguas diferentes do inglês.",
+"c": "Apenas 117 mil horas cobrem as 96 outras línguas; a maioria é inglês (além de 125 mil horas de tradução para o inglês).",
+"n": "3.4 Modelos em português",
+"o": "aut",
+"s": "Radford et al., 2023 · Apostila Transcrição e IA (itens 1 a 4), 3.4.7, item 3.4.8",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 140101,
+"g": "C",
+"q": "A gravação em áudio de uma reunião de comissão, por conter a voz e a identificação dos oradores, constitui dado pessoal, e sua transcrição por sistema de IA caracteriza tratamento nos termos da LGPD.",
+"c": "Dado pessoal é informação de pessoa identificada ou identificável; tratamento abrange coleta, processamento, transmissão, armazenamento etc.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "LGPD, art. 5º, I e X · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.1",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140102,
+"g": "E",
+"q": "Segundo a Portaria DG nº 227/2025, dados pessoais previamente anonimizados podem ser submetidos a sistemas de IA em nuvem pública independentemente de qualquer autorização.",
+"c": "O art. 8º veda a submissão a nuvem pública, mesmo anonimizados, sem autorização prévia e expressa do Gestor de Dados e do Encarregado.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "Portaria 227/2025, art. 8º · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.2",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140103,
+"g": "C",
+"q": "A opinião política e o dado biométrico, quando vinculados a pessoa natural, são classificados pela LGPD como dados pessoais sensíveis.",
+"c": "Ambos constam da definição do art. 5º, II.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "LGPD, art. 5º, II · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.3",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140104,
+"g": "E",
+"q": "Por estarem disponíveis ao público, as manifestações feitas em sessões abertas podem ser tratadas para qualquer finalidade, sem observância dos princípios da LGPD.",
+"c": "O tratamento de dados de acesso público deve considerar finalidade, boa-fé e interesse público que justificaram sua disponibilização.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "LGPD, art. 7º, § 3º · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.4",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140105,
+"g": "C",
+"q": "A Portaria DG nº 227/2025 estabelece como regra que o uso de dados pessoais por sistemas de IA deve ser evitado.",
+"c": "É o art. 6º.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "Portaria 227/2025, art. 6º · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.5",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140106,
+"g": "E",
+"q": "Na contratação de serviço de transcrição em nuvem, o fornecedor que processa o áudio em nome da Câmara atua, em regra, como controlador, cabendo a ele as decisões sobre o tratamento.",
+"c": "Quem decide é o controlador (a Câmara); o fornecedor, que trata em nome dela e segundo suas instruções, é operador.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "LGPD, arts. 5º e 39 · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.6",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140107,
+"g": "C",
+"q": "Conforme a Portaria 227/2025, o tratamento de dados pessoais por sistemas de IA depende de justificativa formal e de autorização prévia e expressa do Gestor de Dados e do Encarregado de Proteção de Dados Pessoais.",
+"c": "É o art. 7º, § 1º.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "Portaria 227/2025 · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.7",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140108,
+"g": "E",
+"q": "A remoção dos nomes dos oradores do texto transcrito é suficiente para tornar anônima a gravação de áudio correspondente.",
+"c": "A voz pode identificar a pessoa; anonimizado é o dado cujo titular não pode ser identificado por meios técnicos razoáveis.",
+"n": "4.1 LGPD",
+"o": "aut",
+"s": "LGPD, art. 5º, III · Apostila Transcrição e IA (itens 1 a 4), 4.1.7, item 4.1.8",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 140201,
+"g": "C",
+"q": "A Lei nº 9.610/1998 inclui as conferências e alocuções entre as obras intelectuais protegidas, mas não considera ofensa aos direitos autorais a reprodução, em diários ou periódicos, de discursos pronunciados em reuniões públicas.",
+"c": "Combina o art. 7º, II, com o art. 46, I, b.",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Lei 9.610/1998 · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.1",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140202,
+"g": "E",
+"q": "A publicação, no Diário da Câmara, das notas taquigráficas de sessão pública depende de autorização prévia de cada orador, sob pena de violação de direito autoral.",
+"c": "A reprodução de discursos de reuniões públicas em diários ou periódicos não constitui ofensa (art. 46, I, b).",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Lei 9.610/1998, art. 46 · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.2",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140203,
+"g": "C",
+"q": "Segundo a Lei nº 9.610/1998, autor é a pessoa física criadora de obra literária, artística ou científica.",
+"c": "É o art. 11.",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Lei 9.610/1998, art. 11 · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.3",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140204,
+"g": "E",
+"q": "Pela Portaria DG nº 227/2025, o Comitê de Ética no Uso da Inteligência Artificial é presidido pela Diretoria de Inovação e Tecnologia da Informação, que também emite o parecer final sobre os projetos.",
+"c": "O CETIA é presidido pela Assessoria de Projetos e Gestão; a Ditec faz a avaliação de riscos que submete ao comitê.",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Portaria 227/2025, arts. 23 e 24 · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.4",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140205,
+"g": "C",
+"q": "Caso o parecer do CETIA indique alto risco para a Câmara ou para os cidadãos, a demanda por sistema de IA será rejeitada.",
+"c": "É o art. 24, § 2º; as justificativas são comunicadas à Ditec, ao CDTI e ao CGE.",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Portaria 227/2025, art. 24 · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.5",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140206,
+"g": "E",
+"q": "Os textos de leis, decretos e demais atos oficiais são obras protegidas pela Lei de Direitos Autorais, cabendo ao ente público autorizar sua reprodução.",
+"c": "Não são objeto de proteção como direito autoral (art. 8º, IV).",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Lei 9.610/1998, art. 8º · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.6",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140207,
+"g": "C",
+"q": "Pela política de governança de IA da Câmara, os usuários devem ser informados quando estiverem interagindo com um agente de IA.",
+"c": "É o art. 12 da Portaria 227/2025.",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Portaria 227/2025 · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.7",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140208,
+"g": "E",
+"q": "A Portaria 227/2025 admite o desenvolvimento de sistemas de IA que avaliem perfis de pessoas com base em traços de personalidade, desde que os resultados sejam revisados por humano.",
+"c": "O art. 15 veda sistemas que valorem traços de personalidade ou comportamentos para avaliação de perfis.",
+"n": "4.2 Direitos autorais e ética",
+"o": "aut",
+"s": "Portaria 227/2025, art. 15 · Apostila Transcrição e IA (itens 1 a 4), 4.2.7, item 4.2.8",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 140301,
+"g": "C",
+"q": "Pela Portaria DG nº 227/2025, é vedado o tratamento, por sistemas de IA em nuvem pública, de dados com restrição de acesso sob a responsabilidade da Câmara dos Deputados.",
+"c": "É o art. 19.",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "Portaria 227/2025, art. 19 · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.1",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 140302,
+"g": "E",
+"q": "Mediante autorização expressa do Gestor de Dados, o áudio de reunião classificada em grau de sigilo pode ser transcrito por serviço de IA em nuvem pública.",
+"c": "A autorização do Gestor de Dados (art. 18) vale para nuvem privada ou infraestrutura própria; a nuvem pública é vedada (art. 19).",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "Portaria 227/2025, arts. 18 e 19 · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.2",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 140303,
+"g": "C",
+"q": "As credenciais de acesso a sistemas e dispositivos conectados à rede da Câmara estão incluídas entre os dados com restrição de acesso definidos na Portaria 227/2025.",
+"c": "Constam do art. 19, § 1º.",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "Portaria 227/2025, art. 19, § 1º · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.3",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 140304,
+"g": "E",
+"q": "Segundo a LGPD, as medidas de segurança para proteção de dados pessoais devem ser adotadas apenas após a entrada em operação do sistema, quando os riscos se tornam conhecidos.",
+"c": "Devem ser observadas desde a fase de concepção do produto ou serviço até a sua execução.",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "LGPD, art. 46, § 2º · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.4",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 140305,
+"g": "C",
+"q": "A LGPD impõe ao controlador o dever de comunicar à Autoridade Nacional e ao titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares.",
+"c": "É o art. 48.",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "LGPD, art. 48 · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.5",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 140306,
+"g": "E",
+"q": "Pela Portaria 227/2025, os sistemas de IA contratados por terceiros ficam dispensados de testes de robustez, que se aplicam apenas aos sistemas desenvolvidos internamente.",
+"c": "O art. 16 abrange sistemas desenvolvidos, contratados ou adaptados pela Câmara.",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "Portaria 227/2025, art. 16 · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.6",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 140307,
+"g": "C",
+"q": "Entre as competências do Departamento de Registro Oficial e Redação Parlamentar está manter o arquivo dos registros oficiais, inclusive de sessões e reuniões com informações classificadas em grau de sigilo.",
+"c": "É o art. 2º, IX, do Ato da Mesa 251/2026.",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "Ato da Mesa 251/2026 · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.7",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 140308,
+"g": "E",
+"q": "Em um pipeline de transcrição, a criptografia em trânsito dispensa a criptografia em repouso, pois o áudio só fica exposto durante a transmissão.",
+"c": "Áudio, rascunhos, versões e logs ficam armazenados; a proteção em repouso é independente da proteção em trânsito.",
+"n": "4.3 Segurança da informação",
+"o": "aut",
+"s": "AWS Transcribe, doc.; item 4.3 · Apostila Transcrição e IA (itens 1 a 4), 4.3.7, item 4.3.8",
+"ed": [
+"transc|4.3"
 ]
 },
 {
@@ -909,7 +2349,7 @@
 "c": "Combina duas dimensões de dificuldade: conversa entre pessoas (mais difícil que fala lida) e microfone distante/ruído.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M1",
+"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M1",
 "ed": [
 "transc|1"
 ]
@@ -921,7 +2361,7 @@
 "c": "Com as palavras certas, a WER é baixa; o erro de atribuição eleva a DER (confusão de falante).",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "JM, cap. 16; Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M2",
+"s": "JM, cap. 16; Park et al., 2021 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M2",
 "ed": [
 "transc|1"
 ]
@@ -933,7 +2373,7 @@
 "c": "CTC e RNN-T emitem saída à medida que o áudio chega; a atenção precisa da entrada inteira.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M3",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M3",
 "ed": [
 "transc|1"
 ]
@@ -945,7 +2385,7 @@
 "c": "É o inverso: o Whisper usa supervisão fraca (transcrições imperfeitas da web); o wav2vec 2.0 faz pré-treino autossupervisionado com áudio sem transcrição.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "Radford et al., 2023; JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M4",
+"s": "Radford et al., 2023; JM, cap. 16 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M4",
 "ed": [
 "transc|1"
 ]
@@ -957,7 +2397,7 @@
 "c": "Execução local mantém o áudio na instituição (soberania de dados), recomendação do Guia da UIP para dados sensíveis.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "UIP, Quick Guide 2025; Whisper, README · Apostila Transcrição e IA, Bloco 1, minissimulado, item M5",
+"s": "UIP, Quick Guide 2025; Whisper, README · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M5",
 "ed": [
 "transc|1"
 ]
@@ -969,7 +2409,7 @@
 "c": "A documentação informa que o áudio multicanal é combinado em um único canal.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "Gemini API, doc. · Apostila Transcrição e IA, Bloco 1, minissimulado, item M6",
+"s": "Gemini API, doc. · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M6",
 "ed": [
 "transc|1"
 ]
@@ -981,7 +2421,7 @@
 "c": "Os serviços oferecem lista de frases, adaptação de modelo e vocabulário personalizado para termos raros; o caso da Câmara aponta siglas como desafio.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "UIP, caso 022; Google, Azure e AWS, doc. · Apostila Transcrição e IA, Bloco 1, minissimulado, item M7",
+"s": "UIP, caso 022; Google, Azure e AWS, doc. · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M7",
 "ed": [
 "transc|1"
 ]
@@ -993,7 +2433,7 @@
 "c": "Se a pontuação é removida na normalização, os dois sistemas terão a mesma WER; a métrica não enxerga a pontuação.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025; JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M8",
+"s": "Santos et al., ENIAC 2025; JM, cap. 16 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M8",
 "ed": [
 "transc|1"
 ]
@@ -1005,7 +2445,7 @@
 "c": "O speaker partitioning diferencia no máximo 30 falantes únicos.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, minissimulado, item M9",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M9",
 "ed": [
 "transc|1"
 ]
@@ -1017,9 +2457,129 @@
 "c": "Conclusão do estudo do ENIAC a partir do contraste entre áudios sintéticos e reais.",
 "n": "1 Minissimulado (integrador)",
 "o": "aut",
-"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M10",
+"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M10",
 "ed": [
 "transc|1"
+]
+},
+{
+"id": 15901,
+"g": "C",
+"q": "Em um fluxo com humano no circuito, a revisão do rascunho gerado por ASR deve preceder a formatação conforme o padrão da Casa e a verificação final por editor sênior.",
+"c": "É a ordem do guia da UIP: processar, revisar e corrigir, formatar, verificação final, publicar.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M11",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15902,
+"g": "E",
+"q": "Se o revisor reorganiza a ordem dos argumentos de um orador para tornar o texto mais persuasivo, ele aplica operação admitida pelo antigo DETAQ por melhorar a legibilidade.",
+"c": "Reordenar argumentos é a 8ª operação de Marcuschi, não usada pelo DETAQ por comprometer a fidedignidade.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "Diniz, UniCEUB · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M12",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15903,
+"g": "C",
+"q": "A remoção da pontuação antes do cálculo da WER, por ser normalização para avaliação, não interfere na forma como números e siglas serão grafados nas notas taquigráficas publicadas.",
+"c": "Normalização para medir erro é distinta da normalização redacional do texto final.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "JM, cap. 16; item 2.5 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M13",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15904,
+"g": "C",
+"q": "Um sistema CAT e um serviço de ASR em nuvem diferem principalmente no fato de que o primeiro converte em texto os toques de um estenotipista, ao passo que o segundo converte o próprio sinal de áudio.",
+"c": "O CAT traduz códigos produzidos por um humano; o ASR reconhece o áudio diretamente.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "Patente US 5.815.639; item 1.1 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M14",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15905,
+"g": "E",
+"q": "Dois revisores independentes que concordam em 99% das palavras de uma transcrição comprovam que a transcrição tem 99% de acurácia.",
+"c": "Concordância mede consistência; ambos podem errar igual. Acurácia se mede contra padrão-ouro.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "LDC, Cieri 2006 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M15",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15906,
+"g": "C",
+"q": "Para que o ASR reconheça melhor o nome de deputados recém-empossados, incluí-los em lista de frases do serviço é medida mais rápida que treinar um modelo de linguagem personalizado, pois não exige treinamento.",
+"c": "Listas de frases (Azure) e vocabulários atuam como pistas aplicadas na hora; o modelo personalizado precisa ser treinado com texto.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "Azure Speech, doc.; AWS Transcribe, doc. · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M16",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15907,
+"g": "C",
+"q": "Uma consulta ao acervo de discursos por \"carga tributária\" que não encontra discursos que falam em \"peso dos impostos\" ilustra limitação típica da busca esparsa, que a busca densa por embeddings tende a superar.",
+"c": "É o problema do descasamento de vocabulário, resolvido pela representação densa.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "JM, cap. 11 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M17",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15908,
+"g": "E",
+"q": "Um resumo de sessão gerado por IA a partir da transcrição revisada pode ser publicado sem conferência humana, desde que a ferramenta use técnica de geração aumentada por recuperação.",
+"c": "RAG aumenta precisão e confiabilidade, mas não elimina alucinação; o usuário deve revisar antes de publicar (Portaria 227, art. 14).",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "Portaria 227/2025; UIP, caso 032 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M18",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15909,
+"g": "C",
+"q": "Enviar o áudio de reunião reservada de comissão a um serviço de transcrição em nuvem pública, ainda que o fornecedor garanta exclusão posterior dos arquivos, contraria a Portaria DG nº 227/2025.",
+"c": "Dados com restrição de acesso não podem ser tratados por IA em nuvem pública (art. 19).",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "Portaria 227/2025, art. 19 · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M19",
+"ed": [
+"transc|2"
+]
+},
+{
+"id": 15910,
+"g": "E",
+"q": "Como as notas taquigráficas reproduzem discursos, que são obras protegidas, sua publicação no Diário da Câmara exige cessão de direitos por parte de cada parlamentar.",
+"c": "A reprodução em diários ou periódicos de discursos pronunciados em reuniões públicas não constitui ofensa aos direitos autorais.",
+"n": "2–4 Minissimulado (integrador)",
+"o": "aut",
+"s": "Lei 9.610/1998, art. 46, I, b · Apostila Transcrição e IA (itens 1 a 4), minissimulado, item M20",
+"ed": [
+"transc|2"
 ]
 }
 ]
