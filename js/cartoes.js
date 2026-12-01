@@ -8,7 +8,7 @@ export const BARALHOS = {
   ce: { t: 'Glossário · Certo ou Errado', d: 'Itens no estilo Cebraspe sobre regras da Câmara', g: 'Regimentos e Constituição' },
   num: { t: 'Números da lei', d: 'Prazos, quóruns e composições · CF 44–75, RICD, RCCN', g: 'Regimentos e Constituição' },
 };
-const ARQ = ['dados/glossario.json', 'dados/numeros.json', 'dados/leis-da.json'];
+const ARQ = ['dados/glossario.json', 'dados/numeros.json', 'dados/leis-da.json', 'dados/transcricao.json'];
 const NOVOS_OPC = [10, 15, 20, 25, 30, 40, 50];
 const JANELA_APRENDIZ = 20 * 60e3; // cartões em aprendizagem que vencem nos próximos 20 min voltam na mesma sessão
 
@@ -204,7 +204,7 @@ export function vCartoes() {
 
 function frente(it) {
   const e = C.esc, c = it.c;
-  if (c.t === 'def') return `<p class="cbadge">${e(BARALHOS.glo.t)}</p><div class="cfrente termo">${e(c.f)}</div>${c.selo ? `<p class="centro"><span class="chip">${e(c.selo)}</span></p>` : ''}`;
+  if (c.t === 'def') return `<p class="cbadge">${e((BARALHOS[c.b] || BARALHOS.glo).t)}</p><div class="cfrente termo">${e(c.f)}</div>${c.selo ? `<p class="centro"><span class="chip">${e(c.selo)}</span></p>` : ''}`;
   if (c.t === 'ce') return `<p class="cbadge">Julgue o item</p><div class="cfrente item">${e(c.f)}</div>`;
   if (c.t === 'lista') return `<p class="cbadge">${e(c.sub)} · lembre os ${c.itens.length} incisos</p>${c.ctx ? `<p class="cctx">${e(c.ctx)}</p>` : ''}<div class="cfrente lei">${e(c.f)}</div><p class="ref">${e(c.ref)}</p>`;
   return `<p class="cbadge">${e(c.sub)} · complete a lacuna</p>${c.ctx ? `<p class="cctx">${e(c.ctx)}</p>` : ''}<div class="cfrente lei">${lacuna(c, it.k, false)}</div><p class="ref">${e(c.ref)}</p>`;

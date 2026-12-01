@@ -1,0 +1,1026 @@
+{
+"gerado": "2026-11-30",
+"fonte": "Apostila Câmara · Transcrição e IA · Bloco 1 (itens autorais e inéditos)",
+"itens": [
+{
+"id": 110101,
+"g": "C",
+"q": "O reconhecimento automático de fala (ASR) consiste em mapear o sinal acústico da fala em uma sequência de grafemas, ou seja, em texto escrito.",
+"c": "É a definição do resumo do cap. 16 de Jurafsky e Martin: mapear formas de onda acústicas em sequências de grafemas.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.1",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110102,
+"g": "E",
+"q": "Por ser calculada como proporção de palavras erradas, a taxa de erro de palavras (WER) de um sistema de ASR está necessariamente compreendida entre 0% e 100%.",
+"c": "As inserções entram no numerador; um sistema que insere muitas palavras pode ter WER acima de 100%.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.2",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110103,
+"g": "C",
+"q": "No cálculo da WER, o denominador é o número total de palavras da transcrição de referência, e não o número de palavras produzidas pelo reconhecedor.",
+"c": "WER = 100 × (I + S + D) ÷ total de palavras da transcrição correta.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.3",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110104,
+"g": "E",
+"q": "Na comparação entre tarefas de ASR, a transcrição de conversa espontânea entre pessoas tende a apresentar taxas de erro menores que a de fala lida em voz alta, porque a fala espontânea é mais natural.",
+"c": "É o contrário: fala lida e fala dirigida à máquina são mais fáceis; conversa entre pessoas é o caso mais difícil.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.4",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110105,
+"g": "C",
+"q": "Microfone distante e ruído ambiente são fatores que, em regra, elevam a taxa de erro do reconhecimento automático de fala.",
+"c": "Canal e ruído são uma das quatro dimensões de dificuldade; a fala captada a distância em ambiente ruidoso é a mais difícil.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.5",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110106,
+"g": "E",
+"q": "Na extração de características para ASR, é usual dividir o sinal em quadros obtidos com janelas de cerca de 250 ms, deslocadas de 100 ms em 100 ms, de modo que o modelo recebe dez vetores por segundo de áudio.",
+"c": "A ordem de grandeza é dez vezes menor: janela típica de 25 ms com deslocamento de 10 ms, isto é, um vetor a cada 10 ms (cem por segundo).",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, caps. 15 e 16 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.6",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110107,
+"g": "E",
+"q": "Um modelo de ASR treinado com áudio de microfone amostrado a 16 kHz pode ser aplicado diretamente a gravações telefônicas de 8 kHz, pois a taxa de amostragem não interfere no reconhecimento.",
+"c": "As taxas de treino e teste devem coincidir; para testar em 8 kHz, reamostra-se o treino para 8 kHz.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 15, 15.5.1 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.7",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110108,
+"g": "C",
+"q": "Como a WER atribui o mesmo peso a todas as palavras, um erro em artigo ou preposição conta, para a métrica, tanto quanto um erro no nome de um parlamentar.",
+"c": "É a limitação apontada pelos autores: seria desejável pesar mais as palavras de conteúdo, mas não há métrica consensual para isso.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.8",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110109,
+"g": "E",
+"q": "Um fator de tempo real (RTF) igual a 2,0 indica que o sistema processa o áudio duas vezes mais rápido do que a sua duração, o que viabiliza a transcrição ao vivo.",
+"c": "RTF = tempo de processamento ÷ duração do áudio. RTF 2,0 significa levar o dobro do tempo do áudio; tempo real exige RTF menor que 1.",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 2.2 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.9",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110110,
+"g": "C",
+"q": "É prática comum normalizar a transcrição de referência e a hipótese do sistema antes do cálculo da WER, por exemplo padronizando hesitações e a grafia de números.",
+"c": "O livro lista regras de normalização aplicadas antes da avaliação (hesitações, números, datas, metalinguagem entre colchetes).",
+"n": "1.1 ASR",
+"o": "aut",
+"s": "JM, cap. 16, 16.6 · Apostila Transcrição e IA, Bloco 1, 1.1.7, item 1.1.10",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 110201,
+"g": "C",
+"q": "Nos modelos de fala ponta a ponta (end-to-end), uma única rede neural aprende a correspondência entre o sinal de áudio e o texto, sem módulos treinados separadamente para acústica, pronúncia e linguagem.",
+"c": "É a definição de E2E: migração das arquiteturas híbridas HMM-GMM para modelos únicos de aprendizado profundo.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025; Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.1",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110202,
+"g": "E",
+"q": "O Whisper, da OpenAI, é um modelo baseado exclusivamente em CTC, sem decodificador, o que explica sua aptidão nativa para o streaming.",
+"c": "O Whisper é um codificador-decodificador Transformer (a arquitetura com atenção, do tipo Listen, Attend and Spell) e processa janelas de 30 s; não é um modelo CTC.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.3; Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.2",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110203,
+"g": "E",
+"q": "Por emitir um símbolo para cada quadro de áudio e depender da sequência completa de entrada antes de começar, o CTC é inadequado para o reconhecimento em streaming.",
+"c": "É o contrário: o CTC emite letras da esquerda para a direita à medida que o áudio chega e por isso se presta ao streaming; quem precisa da entrada inteira é a atenção.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.3",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110204,
+"g": "C",
+"q": "No CTC, o símbolo especial denominado branco permite representar quadros sem letra e evitar que letras repetidas legítimas sejam fundidas pela função de colapso.",
+"c": "É a solução do CTC para o colapso ingênuo, que transformaria \"dinner\" em \"diner\" e não saberia representar o silêncio.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.5 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.4",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110205,
+"g": "C",
+"q": "Por pressupor que a saída em cada instante independe das saídas anteriores, o CTC não aprende implicitamente um modelo de linguagem, sendo recomendável combiná-lo com um modelo de linguagem externo.",
+"c": "O livro afirma que, por essa suposição de independência condicional, é essencial interpolar um modelo de linguagem ao usar CTC.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.5 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.5",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110206,
+"g": "E",
+"q": "Reconhecedores baseados em CTC costumam alcançar precisão superior à dos codificadores-decodificadores com atenção, justamente por não dependerem de modelo de linguagem.",
+"c": "O CTC é menos preciso que os modelos com atenção; sua vantagem é o streaming.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.5.4 e 16.7 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.6",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110207,
+"g": "C",
+"q": "Modelos autossupervisionados como o wav2vec 2.0 e o HuBERT são pré-treinados com grandes volumes de áudio sem transcrição e depois ajustados para ASR com um conjunto menor de dados rotulados.",
+"c": "O pré-treino mascarado não exige transcrições; o ajuste fino usa áudio pareado com texto.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.4 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.7",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110208,
+"g": "E",
+"q": "O Whisper foi desenvolvido a partir de pré-treino autossupervisionado em áudio não transcrito, seguido de ajuste fino em pequeno conjunto de dados anotados com rigor.",
+"c": "O Whisper usa supervisão fraca em larga escala (680 mil horas de transcrições da web) e, segundo o próprio artigo, não usa pré-treino autossupervisionado.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.8",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110209,
+"g": "C",
+"q": "O decodificador de um modelo codificador-decodificador de ASR funciona como modelo de linguagem condicionado ao áudio, mas o resultado pode ser melhorado com a reavaliação das melhores hipóteses por um modelo de linguagem externo.",
+"c": "É a técnica de rescoring sobre a lista n-best, com peso ajustado em dados separados.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.3 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.9",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110210,
+"g": "C",
+"q": "O RNN-Transducer (RNN-T) combina um modelo acústico do tipo CTC com um componente preditor que considera o histórico da saída, sendo usado em reconhecimento em streaming.",
+"c": "É a descrição do RNN-T no livro, apresentado como melhoria do CTC para streaming.",
+"n": "1.2 Modelos end-to-end",
+"o": "aut",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.2.7, item 1.2.10",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 110301,
+"g": "C",
+"q": "Em um LLM multimodal de áudio nativo, o áudio é fornecido diretamente ao modelo como entrada, sem que um sistema de reconhecimento de fala separado o converta antes em texto.",
+"c": "É o sentido de \"nativo\": o áudio entra no modelo, que o entende e gera texto.",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.1",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110302,
+"g": "C",
+"q": "No encadeamento em que um ASR dedicado transcreve o áudio e um modelo de linguagem processa o texto resultante, os erros de transcrição tendem a se propagar para as etapas seguintes.",
+"c": "O estudo do ENIAC descreve a propagação dos erros de transcrição por todo o pipeline.",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.2",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110303,
+"g": "E",
+"q": "Segundo a documentação do Gemini, o modelo é capaz de transcrever e traduzir áudio, mas não de identificar falantes distintos nem de reconhecer sons não verbais.",
+"c": "A documentação lista diarização (identificar falantes diferentes) e afirma que o modelo entende sons não verbais, como pássaros e sirenes.",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.3",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110304,
+"g": "C",
+"q": "A documentação do Gemini informa que áudio com múltiplos canais é combinado em um único canal antes do processamento.",
+"c": "Consta dos detalhes técnicos: multi-channel audio combined to single channel.",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.4",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110305,
+"g": "C",
+"q": "Para transcrição em tempo real com modelo dedicado de fala para texto, a própria documentação do Gemini indica o uso do Google Cloud Speech-to-Text.",
+"c": "A página remete ao Cloud Speech-to-Text para modelos dedicados com suporte a tempo real, e à Live API para interações em tempo real.",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.5",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110306,
+"g": "E",
+"q": "A diarização obtida por instrução em um LLM de áudio, com rótulos como \"Falante 1\" e \"Falante 2\", equivale à identificação nominal dos oradores de uma sessão parlamentar.",
+"c": "Rótulos numéricos separam vozes (diarização); dizer quem é cada falante é outra tarefa (identificação ou reconhecimento de orador).",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Gemini API, doc.; Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.6",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110307,
+"g": "C",
+"q": "A alucinação, isto é, a produção de texto que não corresponde ao áudio, é risco associado a modelos que combinam a previsão da próxima palavra com a transcrição do sinal.",
+"c": "É a hipótese registrada na ficha técnica do Whisper para explicar as alucinações.",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Whisper, model card · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.7",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110308,
+"g": "E",
+"q": "No estudo do ENIAC com áudios reais em português do Brasil, o Gemini 2.0 Flash apresentou a menor variabilidade de erro entre todos os modelos avaliados.",
+"c": "O Gemini 2.0 Flash teve desempenho intermediário e maior variabilidade entre amostras que as soluções de maior porte (Whisper Large, Turbo e API).",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 6.1 · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.8",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110309,
+"g": "E",
+"q": "Na documentação do Gemini, cada minuto de áudio corresponde a 32 tokens, o que torna o custo de processar uma sessão inteira praticamente desprezível.",
+"c": "São 32 tokens por segundo, não por minuto: 1 minuto equivale a 1.920 tokens.",
+"n": "1.3 LLMs de áudio nativo",
+"o": "aut",
+"s": "Gemini API, doc. \"Audio understanding\" · Apostila Transcrição e IA, Bloco 1, 1.3.7, item 1.3.9",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 110401,
+"g": "C",
+"q": "A diarização de falantes busca responder à pergunta \"quem falou quando\" e, em geral, não exige conhecimento prévio da identidade real dos falantes nem do número de participantes.",
+"c": "É a definição de Park e colegas, que destacam que o processo não requer conhecimento prévio dos falantes.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.1",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110402,
+"g": "E",
+"q": "Diarizar uma sessão significa necessariamente atribuir a cada trecho de fala o nome do parlamentar que o proferiu.",
+"c": "Diarização separa e rotula vozes (falante 0, 1…); atribuir nomes é identificação de orador, que exige amostras de voz ou metadados.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "Park et al., 2021; UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.2",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110403,
+"g": "C",
+"q": "A taxa de erro de diarização (DER) corresponde à soma do falso alarme de fala, da fala não detectada e da confusão entre falantes, dividida pela duração total do áudio.",
+"c": "É a fórmula da DER apresentada na revisão de Park e colegas.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "Park et al., 2021, seção 1.4.1 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.3",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110404,
+"g": "C",
+"q": "Ao contrário da DER, a Jaccard Error Rate (JER) calcula o erro por falante e depois faz a média, de modo que cada falante tem o mesmo peso na métrica.",
+"c": "A JER foi criada para avaliar cada falante com peso igual; a DER pondera pelo tempo de fala.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "Park et al., 2021, seção 1.4.2 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.4",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110405,
+"g": "E",
+"q": "Nos sistemas clássicos de diarização, a detecção de atividade de fala, a extração de representações dos trechos e o agrupamento formam uma única rede neural, otimizada de ponta a ponta.",
+"c": "Nos sistemas clássicos, esses submódulos são independentes e otimizados separadamente; a otimização conjunta é a marca das abordagens neurais ponta a ponta (EEND).",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.5",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110406,
+"g": "C",
+"q": "No Amazon Transcribe, o recurso de diarização é denominado speaker partitioning e diferencia até 30 falantes distintos.",
+"c": "A documentação informa no máximo 30 falantes únicos, rotulados de spk_0 a spk_29.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.6",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110407,
+"g": "E",
+"q": "Segundo a ficha técnica do Whisper, a diarização de falantes é uma capacidade nativa do modelo, avaliada de forma robusta pela OpenAI.",
+"c": "A ficha diz que os modelos podem apresentar capacidades como diarização se ajustados, mas que não foram avaliados de forma robusta nessas áreas.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "Whisper, model card · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.7",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110408,
+"g": "C",
+"q": "De acordo com o Guia Rápido da UIP sobre transcrição por IA, o Brasil está entre os parlamentos que adotaram o reconhecimento de voz por IA, treinado com amostras de voz dos parlamentares, para identificar quem fala.",
+"c": "O guia cita Bahrein e Brasil como adotantes desse método, que exige amostras de todos os parlamentares e pode falhar com vozes parecidas.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.8",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110409,
+"g": "E",
+"q": "Segundo o Guia Rápido da UIP, o registro manual de oradores e tempos durante a sessão é o método de identificação menos preciso, por depender de servidores.",
+"c": "O guia aponta o registro manual como o de maior precisão, com a desvantagem de exigir pessoal dedicado e admitir erro humano.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.9",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110410,
+"g": "C",
+"q": "Uma transcrição pode apresentar baixa taxa de erro de palavras e, ainda assim, alta taxa de erro de diarização, caso as falas estejam corretas mas atribuídas aos falantes errados.",
+"c": "WER mede palavras; DER mede o tempo atribuído a cada falante. São dimensões independentes do erro.",
+"n": "1.4 Diarização",
+"o": "aut",
+"s": "JM, cap. 16; Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, 1.4.7, item 1.4.10",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 110501,
+"g": "C",
+"q": "Muitos sistemas de reconhecimento automático de fala produzem apenas um subconjunto limitado da língua escrita, omitindo ou padronizando aspectos como pontuação e capitalização.",
+"c": "É a observação do artigo do Whisper sobre os sistemas de ASR existentes.",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "Radford et al., 2023, seção 2.1 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.1",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110502,
+"g": "E",
+"q": "O Whisper foi treinado para prever transcrições previamente padronizadas em letras minúsculas e sem pontuação, cabendo a etapa posterior a reconstrução da forma escrita.",
+"c": "O Whisper prevê o texto bruto das transcrições, sem padronização significativa, inclusive pontuação e maiúsculas.",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "Radford et al., 2023, seção 2.1 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.2",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110503,
+"g": "C",
+"q": "No Google Speech-to-Text, ao habilitar a pontuação automática, o serviço também passa a grafar com maiúscula a primeira letra após cada ponto final e ponto de interrogação.",
+"c": "É o que diz a página de pontuação automática da documentação.",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "Google STT, doc. · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.3",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110504,
+"g": "E",
+"q": "A normalização inversa do texto (ITN) converte números escritos em algarismos para sua forma por extenso, a fim de facilitar a leitura em voz alta.",
+"c": "ITN faz o caminho oposto: converte a forma verbalizada (\"nine hundred dollars\") na forma escrita simbólica (\"$900\").",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "Azure Speech, doc. \"Display text formatting\" · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.4",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110505,
+"g": "C",
+"q": "Como a WER costuma ser calculada após normalização que remove a pontuação, um valor baixo de WER não assegura, por si só, que a pontuação da transcrição esteja adequada.",
+"c": "Estudos como o do ENIAC removem a pontuação antes do cálculo; a WER fica cega à pontuação.",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025; JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.5",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110506,
+"g": "E",
+"q": "No Azure AI Speech, o filtro de palavrões admite apenas a remoção das palavras, não sendo possível mascará-las com asteriscos.",
+"c": "A documentação prevê a opção \"Masked\", que substitui as letras por asteriscos, além de remover ou manter as palavras.",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.6",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110507,
+"g": "C",
+"q": "Segundo o Guia Rápido da UIP, a verificação da pontuação e da legibilidade é tarefa da etapa de revisão humana, posterior ao rascunho gerado pela IA.",
+"c": "A etapa 2 do processo genérico (\"Reviewing and correcting\") inclui assegurar pontuação adequada e legibilidade.",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.7",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110508,
+"g": "E",
+"q": "Em transcrição parlamentar, a capitalização é aspecto meramente estético, sem repercussão no sentido do texto.",
+"c": "Maiúsculas distinguem, por exemplo, a Mesa (órgão) da mesa (móvel) e marcam nomes próprios; a pontuação também altera o sentido.",
+"n": "1.5 Pontuação e capitalização",
+"o": "aut",
+"s": "Aplicação; Radford et al., 2023 · Apostila Transcrição e IA, Bloco 1, 1.5.7, item 1.5.8",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 110601,
+"g": "C",
+"q": "O português do Brasil é apontado na literatura como língua com relativa escassez de dados de fala anotados, o que dificulta o desenvolvimento de sistemas de ASR.",
+"c": "Gris e colegas citam o PB como exemplo de língua com poucos dados disponíveis.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "Gris et al., 2022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.1",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110602,
+"g": "E",
+"q": "Segundo a ficha técnica do Whisper, o desempenho dos modelos é homogêneo entre diferentes sotaques e dialetos de uma mesma língua.",
+"c": "A ficha afirma desempenho desigual entre sotaques e dialetos, com possível WER maior para certos grupos de falantes.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "Whisper, model card · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.2",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110603,
+"g": "C",
+"q": "Nasalização, redução vocálica e alternância de línguas (code-switching) estão entre os desafios do português brasileiro para o reconhecimento automático de fala.",
+"c": "São fenômenos listados pelo estudo do ENIAC, ao lado da variação de sotaque.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.3",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110604,
+"g": "E",
+"q": "No trabalho de Gris e colegas, o wav2vec 2.0 ajustado para o português alcançou WER média de 10,5%, que subiu para 12,4% quando se acrescentou um modelo de linguagem.",
+"c": "É o inverso: 12,4% sem modelo de linguagem e 10,5% com ele. O modelo de linguagem reduziu o erro.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "Gris et al., 2022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.4",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110605,
+"g": "E",
+"q": "No estudo do ENIAC, os modelos compactos do Whisper (Tiny e Base) mantiveram, em áudio real, taxas de erro inferiores a 10%, equiparando-se aos modelos de maior porte.",
+"c": "Em áudio real, Tiny e Base passaram de 35% de WER; Turbo, Large e API é que ficaram abaixo de 10%.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 6.1 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.5",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110606,
+"g": "C",
+"q": "O estudo do ENIAC concluiu que avaliações baseadas apenas em áudio sintético e controlado tendem a superestimar a capacidade de generalização de modelos compactos de ASR.",
+"c": "É uma das conclusões do artigo, a partir do contraste entre áudios sintéticos e reais.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 7 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.6",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110607,
+"g": "C",
+"q": "No caso de uso de transcrição da Câmara dos Deputados registrado pela UIP, o reconhecimento correto de siglas e expressões idiomáticas e a detecção da deterioração do desempenho ao longo do tempo figuram entre os desafios.",
+"c": "Ambos constam como potential challenges do caso de uso 022.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "UIP, caso de uso 022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.7",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110608,
+"g": "E",
+"q": "O caso de uso da Câmara registrado pela UIP desaconselha o uso de textos de discursos históricos no aprimoramento dos modelos, por risco de enviesamento.",
+"c": "O caso afirma o contrário: textos de discursos já registrados podem ser usados para melhorar o desempenho dos modelos.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "UIP, caso de uso 022 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.8",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110609,
+"g": "E",
+"q": "Por terem sido obtidos com falantes de várias regiões e em sessões legislativas, os resultados do estudo do ENIAC podem ser generalizados para a transcrição do Plenário da Câmara.",
+"c": "O estudo usou 20 voluntários, quase todos do Pará e do Maranhão, lendo comandos curtos de programação; os próprios autores apontam a limitação de representatividade.",
+"n": "1.6 ASR em português",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 6.5 · Apostila Transcrição e IA, Bloco 1, 1.6.7, item 1.6.9",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 110701,
+"g": "C",
+"q": "Em reconhecimento de fala, streaming designa o reconhecimento das palavras à medida que o áudio é captado, sem esperar o término da sentença.",
+"c": "É a definição de Jurafsky e Martin.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.1",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110702,
+"g": "E",
+"q": "Os modelos codificador-decodificador com atenção são os mais adequados ao streaming, pois começam a decodificar antes de processar toda a entrada.",
+"c": "A atenção precisa da representação de toda a entrada antes de decodificar; CTC e RNN-T é que se adaptam ao streaming.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.2",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110703,
+"g": "E",
+"q": "No Google Speech-to-Text, as requisições síncronas, por devolverem o resultado de uma só vez, aceitam áudios de até 480 minutos, enquanto as assíncronas são limitadas a um minuto.",
+"c": "É o inverso: síncronas até 1 minuto; assíncronas (operação de longa duração) até 480 minutos.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "Google STT, doc. \"Speech requests\" · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.3",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110704,
+"g": "E",
+"q": "Na transcrição em streaming do Google Speech-to-Text, os resultados provisórios são definitivos e não podem ser alterados pelo serviço.",
+"c": "Os resultados provisórios representam o reconhecimento atual e são substituídos pelo resultado final, o melhor palpite para o trecho.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "Google STT, doc. · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.4",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110705,
+"g": "C",
+"q": "O Amazon Transcribe permite transcrição em tempo real (streaming) e em lote a partir de arquivos armazenados no Amazon S3, embora o streaming não esteja disponível para todas as línguas.",
+"c": "A documentação descreve os dois modos e ressalva que as transcrições em streaming não são suportadas em todas as línguas.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.5",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110706,
+"g": "E",
+"q": "O Whisper consegue processar, de uma só vez, gravações de várias horas, pois foi treinado com sessões inteiras de áudio.",
+"c": "Foi treinado com trechos de 30 s; áudio longo é transcrito em janelas consecutivas de 30 s.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "Radford et al., 2023, seção 3.8 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.6",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110707,
+"g": "C",
+"q": "Segundo o Guia Rápido da UIP, a Câmara dos Deputados do Chile usa o Whisper com GPUs de alto desempenho para transcrição em tempo real, o que permitiu publicar a transcrição das sessões no mesmo dia.",
+"c": "É o caso do Chile descrito no guia, com diarização para até seis participantes e exibição ao vivo para o Secretário-Geral.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.7",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110708,
+"g": "E",
+"q": "No estudo do ENIAC, os modelos Whisper Large e Turbo, executados localmente em computador convencional, apresentaram fator de tempo real inferior a 1, o que os torna adequados à transcrição ao vivo.",
+"c": "Apresentaram RTF acima de 2,0 em áudio real; o único modelo local com RTF abaixo de 1 e qualidade aceitável foi o Small.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 6.3 · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.8",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110709,
+"g": "C",
+"q": "Na Câmara dos Deputados, as notas taquigráficas sem revisão são divulgadas no portal antes da revisão e, depois, substituídas pela versão revisada.",
+"c": "É o que descreve o rol de produtos e serviços do departamento de taquigrafia.",
+"n": "1.7 Tempo real",
+"o": "aut",
+"s": "Câmara, DETAQ, Rol de produtos e serviços · Apostila Transcrição e IA, Bloco 1, 1.7.7, item 1.7.9",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 110801,
+"g": "C",
+"q": "O código e os pesos do Whisper foram disponibilizados pela OpenAI sob licença MIT, o que permite executar o modelo na infraestrutura da própria instituição.",
+"c": "O README informa que código e pesos estão sob licença MIT; o modelo pode rodar localmente.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "Whisper, README · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.1",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110802,
+"g": "E",
+"q": "Entre as quatro ferramentas citadas no edital, o Amazon Transcribe é a única de código aberto passível de execução local.",
+"c": "Das quatro, a aberta e executável localmente é o Whisper; Google, Azure e AWS são serviços em nuvem.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "Whisper, README; documentações · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.2",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110803,
+"g": "E",
+"q": "No Amazon Transcribe, o vocabulário personalizado aprende o contexto em que as palavras aparecem, ao passo que o modelo de linguagem personalizado apenas fornece dicas de pronúncia.",
+"c": "É o inverso: o vocabulário personalizado dá dicas (como pronúncias); o modelo de linguagem personalizado aprende o contexto.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.3",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110804,
+"g": "E",
+"q": "O Custom Speech, do Azure AI Speech, limita-se a receber listas de frases antes do reconhecimento, sem permitir o treino de modelos com dados acústicos ou de pronúncia.",
+"c": "Lista de frases é outro recurso (phrase list). O Custom Speech treina modelos personalizados com dados acústicos, de linguagem e de pronúncia.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.4",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110805,
+"g": "C",
+"q": "No Google Speech-to-Text, o recurso de adaptação de modelo permite favorecer o reconhecimento de palavras raras, como nomes próprios, podendo-se atribuir pesos maiores a certas frases por meio do boost.",
+"c": "A documentação apresenta model adaptation para palavras raras e o boost para aumentar o viés de certas frases.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "Google STT, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.5",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110806,
+"g": "E",
+"q": "O programa de registro de dados (data logging) do Google Speech-to-Text é obrigatório para todos os clientes do serviço.",
+"c": "É programa opcional (opt-in); o cliente mantém a propriedade dos dados.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "Google STT, doc. \"Data logging\" · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.6",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110807,
+"g": "C",
+"q": "O Whisper turbo é uma versão otimizada do large-v3, mais rápida e com perda mínima de acurácia, mas não treinada para tarefas de tradução.",
+"c": "É o que diz o README do Whisper.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "Whisper, README · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.7",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110808,
+"g": "C",
+"q": "Segundo a documentação do Azure AI Speech, na transcrição em tempo real o áudio é processado apenas na memória do servidor, sem armazenamento em repouso.",
+"c": "Consta da página de dados, privacidade e segurança.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "Azure Speech, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.8",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110809,
+"g": "E",
+"q": "A Amazon recomenda incluir no vocabulário personalizado do Transcribe os nomes completos e dados de identificação das pessoas cujas falas serão transcritas, para maximizar a acurácia.",
+"c": "A documentação orienta a não incluir informações confidenciais nem dados pessoais (PII) no vocabulário personalizado.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.9",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 110810,
+"g": "C",
+"q": "Segundo o Guia Rápido da UIP, a maioria dos parlamentos prefere o processamento local por razões de segurança e soberania de dados, sendo a nuvem aceitável sobretudo para dados que são ou serão públicos.",
+"c": "É uma das conclusões do guia e da seção sobre soberania de dados.",
+"n": "1.8 Ferramentas e APIs",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Apostila Transcrição e IA, Bloco 1, 1.8.7, item 1.8.10",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 11901,
+"g": "C",
+"q": "Em uma sessão com muitos apartes captados por microfones abertos, espera-se aumento da taxa de erro de palavras em relação ao discurso lido da tribuna, ainda que o mesmo sistema de ASR seja utilizado.",
+"c": "Combina duas dimensões de dificuldade: conversa entre pessoas (mais difícil que fala lida) e microfone distante/ruído.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "JM, cap. 16, 16.1 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M1",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11902,
+"g": "E",
+"q": "Se um sistema transcreve corretamente todas as palavras de uma reunião de comissão, mas atribui as falas aos deputados errados, sua WER e sua DER serão ambas elevadas.",
+"c": "Com as palavras certas, a WER é baixa; o erro de atribuição eleva a DER (confusão de falante).",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "JM, cap. 16; Park et al., 2021 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M2",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11903,
+"g": "C",
+"q": "Para legendagem ao vivo de uma audiência pública, modelos baseados em CTC ou RNN-T tendem a ser mais adequados que codificadores-decodificadores com atenção, que precisam de toda a entrada antes de decodificar.",
+"c": "CTC e RNN-T emitem saída à medida que o áudio chega; a atenção precisa da entrada inteira.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "JM, cap. 16, 16.5.4 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M3",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11904,
+"g": "E",
+"q": "A diferença essencial entre o Whisper e o wav2vec 2.0 está em que o primeiro usa grande volume de áudio sem transcrição, enquanto o segundo usa grande volume de transcrições imperfeitas coletadas na web.",
+"c": "É o inverso: o Whisper usa supervisão fraca (transcrições imperfeitas da web); o wav2vec 2.0 faz pré-treino autossupervisionado com áudio sem transcrição.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "Radford et al., 2023; JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M4",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11905,
+"g": "C",
+"q": "Uma instituição que não admite que o áudio de reuniões reservadas deixe sua infraestrutura deve preferir a execução local de um modelo aberto, como o Whisper, a serviços de transcrição em nuvem.",
+"c": "Execução local mantém o áudio na instituição (soberania de dados), recomendação do Guia da UIP para dados sensíveis.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "UIP, Quick Guide 2025; Whisper, README · Apostila Transcrição e IA, Bloco 1, minissimulado, item M5",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11906,
+"g": "E",
+"q": "Ao enviar ao Gemini um áudio gravado com um microfone por canal, a separação entre os canais é preservada e pode ser usada pelo modelo para indicar o orador.",
+"c": "A documentação informa que o áudio multicanal é combinado em um único canal.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "Gemini API, doc. · Apostila Transcrição e IA, Bloco 1, minissimulado, item M6",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11907,
+"g": "C",
+"q": "A inclusão de siglas de comissões e nomes de deputados em um vocabulário ou lista de frases do serviço de ASR é medida voltada a enfrentar o desafio do vocabulário parlamentar.",
+"c": "Os serviços oferecem lista de frases, adaptação de modelo e vocabulário personalizado para termos raros; o caso da Câmara aponta siglas como desafio.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "UIP, caso 022; Google, Azure e AWS, doc. · Apostila Transcrição e IA, Bloco 1, minissimulado, item M7",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11908,
+"g": "E",
+"q": "Por remover a pontuação antes do cálculo, a WER de um sistema que insere pontuação automática corretamente será menor que a de um sistema que não pontua, mantidas as palavras.",
+"c": "Se a pontuação é removida na normalização, os dois sistemas terão a mesma WER; a métrica não enxerga a pontuação.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025; JM, cap. 16 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M8",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11909,
+"g": "E",
+"q": "No Amazon Transcribe, para que uma sessão com 40 oradores distintos tenha cada um rotulado separadamente pela diarização, basta habilitar o speaker partitioning.",
+"c": "O speaker partitioning diferencia no máximo 30 falantes únicos.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "AWS Transcribe, doc. · Apostila Transcrição e IA, Bloco 1, minissimulado, item M9",
+"ed": [
+"transc|1"
+]
+},
+{
+"id": 11910,
+"g": "C",
+"q": "Um teste de ASR feito apenas com áudios sintéticos gerados por voz computacional pode superestimar o desempenho de modelos compactos em sessões reais.",
+"c": "Conclusão do estudo do ENIAC a partir do contraste entre áudios sintéticos e reais.",
+"n": "1 Minissimulado (integrador)",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025 · Apostila Transcrição e IA, Bloco 1, minissimulado, item M10",
+"ed": [
+"transc|1"
+]
+}
+]
+}

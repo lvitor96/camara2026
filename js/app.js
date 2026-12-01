@@ -23,7 +23,9 @@ const local = {
 const GRAUS = { c: 'Certeza', d: 'Dúvida', k: 'Chute' };
 const MOTIVOS = { cont: 'Falta de conteúdo', leit: 'Leitura do item', peg: 'Pegadinha da banca', chute: 'Chute', aten: 'Desatenção' };
 const INTERVALOS = [1, 3, 7, 15];
-const BANCOS = { leg: 'Legislação e Português', ti: 'TI e Dados', da: 'Dir. Administrativo' };
+const BANCOS = { leg: 'Legislação e Português', ti: 'TI e Dados', da: 'Dir. Administrativo', tr: 'Transcrição e IA' };
+// Bancos de itens autorais publicados como arquivo estático (não vêm do Firestore): somados ao banco na carga.
+const BANCOS_ESTATICOS = { tr: 'dados/banco-tr.json' };
 const BK = Object.keys(BANCOS);
 
 // ---------- estado ----------
@@ -33,6 +35,7 @@ const S = {
   leg: { hist: [], it: {}, cal: {} },
   ti: { hist: [], it: {}, cal: {} },
   da: { hist: [], it: {}, cal: {} },
+  tr: { hist: [], it: {}, cal: {} },
   plano: { chk: {}, dias: {}, sim: {} },
   cad: { A: {}, dom: {}, mot: {}, rev: {} },
   cart: cart.vazio(),
@@ -43,7 +46,7 @@ const S = {
   errAss: local.get('errAss', ''),
   q: null, ens: null, filtros: local.get('filtros', { banco: 'leg', n: '', o: '', modo: 'novos', qtd: 20 }),
 };
-const DOCS = { leg: 'dados/leg', ti: 'dados/ti', da: 'dados/da', plano: 'dados/plano', cad: 'dados/caderno', cart: 'dados/cartoes', marcas: 'dados/marcas' };
+const DOCS = { leg: 'dados/leg', ti: 'dados/ti', da: 'dados/da', tr: 'dados/tr', plano: 'dados/plano', cad: 'dados/caderno', cart: 'dados/cartoes', marcas: 'dados/marcas' };
 
 const timers = {};
 // base[k]: última versão do documento vinda do servidor (ou do cache). Salvar = mandar só a diferença.
@@ -152,8 +155,11 @@ async function carregarBanco() {
   const meta = await fb.ler('banco/meta');
   if (!meta) return null;
   const partes = await Promise.all(Array.from({ length: meta.partes }, (_, i) => fb.ler('banco/p' + i)));
-  const b = { leg: [], ti: [], da: [], cadx: [], TX: {}, TXL: meta.TXL || {}, ORIG: meta.ORIG || ORIG, gerado: meta.gerado };
+  const b = { leg: [], ti: [], da: [], tr: [], cadx: [], TX: {}, TXL: meta.TXL || {}, ORIG: meta.ORIG || ORIG, gerado: meta.gerado };
   partes.forEach((p) => { if (!p) return; for (const k of [...BK, 'cadx']) b[k].push(...(p[k] || [])); Object.assign(b.TX, p.TX || {}); });
+  await Promise.all(Object.entries(BANCOS_ESTATICOS).map(async ([k, u]) => {
+    try { const r = await fetch(u); if (r.ok) b[k] = (await r.json()).itens || []; } catch (e) { aviso('Não consegui ler ' + u + ': ' + e.message); }
+  }));
   return b;
 }
 
@@ -161,10 +167,11 @@ async function importarBanco(json) {
   const pares = [];
   const tam = (o) => JSON.stringify(o).length;
   const novo = () => ({ leg: [], ti: [], da: [], cadx: [], TX: {} });
+  json = { ...json }; for (const k of Object.keys(BANCOS_ESTATICOS)) delete json[k]; // estes não vão para o Firestore
   let atual = novo(), n = 0;
   const fechar = () => { pares.push(['banco/p' + n, atual]); n++; atual = novo(); };
   const LIM = 700000;
-  for (const k of [...BK, 'cadx']) for (const d of json[k] || []) { if (tam(atual) + tam(d) > LIM) fechar(); atual[k].push(d); }
+  for (const k of [...BK.filter((x) => !BANCOS_ESTATICOS[x]), 'cadx']) for (const d of json[k] || []) { if (tam(atual) + tam(d) > LIM) fechar(); atual[k].push(d); }
   for (const [k, v] of Object.entries(json.TX || {})) { if (tam(atual) + tam(v) > LIM) fechar(); atual.TX[k] = v; }
   fechar();
   pares.push(['banco/meta', { partes: n, gerado: json.gerado || new Date().toISOString(), TXL: json.TXL || {}, ORIG: json.ORIG || ORIG, nleg: json.leg.length, nti: json.ti.length, nda: (json.da || []).length }]);
@@ -833,7 +840,7 @@ function vAjustes() {
   return `<h1>Ajustes</h1><section><h2>Conta</h2><p>${esc(S.user.email)}</p><button class="btn sec" data-act="sair">Sair</button>
   <h3>Senha do app</h3><p class="mut">Para entrar no app instalado no iPad e no iPhone, onde o login do Google falha. É a mesma conta: mesmos dados. Mínimo de 6 caracteres.</p>
   <form data-act="definirSenha" class="linha"><input type="password" name="senha" placeholder="Nova senha" autocomplete="new-password" required minlength="6"><button class="btn sec">Salvar senha</button></form></section>
-  <section><h2>Banco de questões</h2><p>${b ? `${b.leg.length} itens de legislação e Português, ${b.ti.length} de TI, ${b.da.length} de Direito Administrativo. Gerado em ${esc((b.gerado || '').slice(0, 10))}.` : 'Ainda não importado.'}</p>
+  <section><h2>Banco de questões</h2><p>${b ? `${b.leg.length} itens de legislação e Português, ${b.ti.length} de TI, ${b.da.length} de Direito Administrativo, ${(b.tr || []).length} de Transcrição e IA. Gerado em ${esc((b.gerado || '').slice(0, 10))}.` : 'Ainda não importado.'}</p>
   <label class="btn sec">Importar banco.json<input type="file" accept=".json,application/json" data-act="impBanco" hidden></label></section>
   <section><h2>Progresso</h2><p class="mut">Importa o arquivo de migração gerado a partir dos artefatos antigos. Mescla com o que já existe: não apaga nada.</p>
   <label class="btn sec">Importar progresso.json<input type="file" accept=".json,application/json" data-act="impProg" hidden></label>
@@ -934,7 +941,7 @@ document.addEventListener('click', async (ev) => {
     }
     case 'ensSair': e.rodando = false; salvarEnsaio(); clearInterval(timers.rel); S.ens = null; ir('desempenho'); break;
     case 'exportar': {
-      const blob = new Blob([JSON.stringify({ leg: S.leg, ti: S.ti, da: S.da, plano: S.plano, cad: S.cad, cart: S.cart, ensaios: S.ensaios, pecas: S.pecas, em: new Date().toISOString() })], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ leg: S.leg, ti: S.ti, da: S.da, tr: S.tr, plano: S.plano, cad: S.cad, cart: S.cart, ensaios: S.ensaios, pecas: S.pecas, em: new Date().toISOString() })], { type: 'application/json' });
       const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'camara2026-copia-' + hojeISO() + '.json'; l.click(); URL.revokeObjectURL(u); break;
     }
     default: cart.acao(act, a); break;
@@ -1015,7 +1022,7 @@ document.addEventListener('input', (ev) => {
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== S.view && (VIEWS[v] || v === 'ajustes')) ir(v); });
 
 // ---------- inicialização ----------
-const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal: {} }, da: { hist: [], it: {}, cal: {} }, plano: { chk: {}, dias: {}, sim: {} }, cad: { A: {}, dom: {}, mot: {}, rev: {} }, cart: cart.vazio(), marcas: hl.vazio() };
+const vazio = { leg: { hist: [], it: {}, cal: {} }, ti: { hist: [], it: {}, cal: {} }, da: { hist: [], it: {}, cal: {} }, tr: { hist: [], it: {}, cal: {} }, plano: { chk: {}, dias: {}, sim: {} }, cad: { A: {}, dom: {}, mot: {}, rev: {} }, cart: cart.vazio(), marcas: hl.vazio() };
 function juntarCart(d) {
   const v = cart.vazio(); d = d || {};
   return { ...v, ...d, cfg: { ...v.cfg, ...(d.cfg || {}), bar: { ...v.cfg.bar, ...((d.cfg || {}).bar || {}) } } };
@@ -1025,11 +1032,11 @@ hl.iniciar({ S, salvar, fb, aviso });
 async function carregarTudo() {
   S.pronto = false; render();
   try {
-    const [leg, ti, da, plano, cad, cartD, ens, pecas, provas, marcasD] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.ler(DOCS.cart).catch((er) => { aviso('Não consegui ler os cartões: ' + er.message); return null; }), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch((er) => { aviso('Não consegui ler as provas: ' + er.message); return []; }), fb.ler(DOCS.marcas).catch(() => null)]);
+    const [leg, ti, da, plano, cad, cartD, ens, pecas, provas, marcasD, tr] = await Promise.all([fb.ler(DOCS.leg), fb.ler(DOCS.ti), fb.ler(DOCS.da), fb.ler(DOCS.plano), fb.ler(DOCS.cad), fb.ler(DOCS.cart).catch((er) => { aviso('Não consegui ler os cartões: ' + er.message); return null; }), fb.listar('ensaios'), fb.listar('pecas'), fb.listar('provas').catch((er) => { aviso('Não consegui ler as provas: ' + er.message); return []; }), fb.ler(DOCS.marcas).catch(() => null), fb.ler(DOCS.tr).catch(() => null)]);
     S.provas = lerProvas(provas);
-    S.leg = { ...vazio.leg, ...(leg || {}) }; S.ti = { ...vazio.ti, ...(ti || {}) }; S.da = { ...vazio.da, ...(da || {}) };
+    S.leg = { ...vazio.leg, ...(leg || {}) }; S.ti = { ...vazio.ti, ...(ti || {}) }; S.da = { ...vazio.da, ...(da || {}) }; S.tr = { ...vazio.tr, ...(tr || {}) };
     S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) }; S.cart = juntarCart(cartD); S.marcas = { ...hl.vazio(), ...(marcasD || {}) }; base.marcas = clone(marcasD);
-    Object.assign(base, { leg: clone(leg), ti: clone(ti), da: clone(da), plano: clone(plano), cad: clone(cad), cart: clone(cartD) });
+    Object.assign(base, { leg: clone(leg), ti: clone(ti), da: clone(da), tr: clone(tr), plano: clone(plano), cad: clone(cad), cart: clone(cartD) });
     S.ensaios = ens; S.pecas = pecas;
     carregarBanco().then((b) => { S.banco = b; if (!S.q && S.view !== 'ensaio' && S.view !== 'peca') render(); }).catch((e) => aviso('Erro ao carregar o banco: ' + e.message));
     S.pronto = true;
