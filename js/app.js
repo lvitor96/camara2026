@@ -160,6 +160,17 @@ async function carregarBanco() {
   await Promise.all(Object.entries(BANCOS_ESTATICOS).map(async ([k, u]) => {
     try { const r = await fetch(u); if (r.ok) b[k] = (await r.json()).itens || []; } catch (e) { aviso('Não consegui ler ' + u + ': ' + e.message); }
   }));
+  // correções pontuais sobre o banco do Firestore (dados/correcoes.json), sem reimportar
+  try {
+    const r = await fetch('dados/correcoes.json');
+    if (r.ok) {
+      const corr = await r.json();
+      for (const [k, porId] of Object.entries(corr)) {
+        if (!Array.isArray(b[k])) continue;
+        for (const d of b[k]) { const c = porId[String(d.id)]; if (c) Object.assign(d, c); }
+      }
+    }
+  } catch (e) { /* sem correções: segue com o banco como está */ }
   return b;
 }
 

@@ -1,0 +1,9 @@
+{
+ "_sobre": "Correções aplicadas por cima do banco do Firestore ao carregar (sem reimportar). Chave: banco -> id -> campos.",
+ "leg": {
+  "94": {
+   "q": "Segundo o texto do art. 20 da Lei 8.112/1990, ao entrar em exercício, o servidor nomeado para cargo efetivo fica sujeito a estágio probatório de vinte e quatro meses, avaliando-se assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade.",
+   "c": "Art. 20, caput: é o texto literal da lei. Sem a ressalva “segundo o art. 20”, o item seria arriscado: prevalece que o estágio probatório acompanha os três anos da estabilidade (CF, art. 41, com a EC 19/1998; STF e STJ). Corrigido em 03/12/2026."
+  }
+ }
+}
