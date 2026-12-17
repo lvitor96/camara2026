@@ -2581,6 +2581,738 @@
 "ed": [
 "transc|2"
 ]
+},
+{
+"id": 170001,
+"g": "E",
+"q": "Na fórmula da taxa de erro de palavras (WER), o numerador soma apenas as substituições e as inserções; as palavras da referência que o sistema deixou de reconhecer entram só no denominador.",
+"c": "As omissões também entram no numerador: WER = 100 × (I + S + D) ÷ N, em que N é o total de palavras da referência.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 16, 16.6 · Simulado Transcrição e IA · 17/12, item 1 (subitem 1.1)",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 170002,
+"g": "C",
+"q": "Um trecho de referência com 13 palavras, no qual o reconhecedor comete 6 substituições, 3 inserções e 1 omissão, tem taxa de erro de palavras superior a 75%.",
+"c": "(6 + 3 + 1) ÷ 13 = 10 ÷ 13 ≈ 76,9%. É o exemplo de Jurafsky e Martin.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 16, 16.6 · Simulado Transcrição e IA · 17/12, item 2 (subitem 1.1)",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 170003,
+"g": "E",
+"q": "Na extração de características para ASR, prefere-se a janela retangular à de Hamming, porque esta cria descontinuidades nas bordas de cada quadro.",
+"c": "É o contrário: a janela de Hamming atenua as bordas justamente para evitar as descontinuidades que a retangular produz.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 15, 15.5 · Simulado Transcrição e IA · 17/12, item 3 (subitem 1.1)",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 170004,
+"g": "C",
+"q": "A taxa de erro de caracteres (CER) segue a mesma lógica da WER, mas no nível do caractere, o que a torna sensível a erros ortográficos finos.",
+"c": "A CER conta substituições, inserções e omissões de caracteres; por isso capta erros pequenos de grafia que a WER trataria como palavra errada inteira.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 2.2 · Simulado Transcrição e IA · 17/12, item 4 (subitem 1.1)",
+"ed": [
+"transc|1.1"
+]
+},
+{
+"id": 170005,
+"g": "C",
+"q": "Nos modelos codificador-decodificador aplicados à fala, o codificador costuma fazer subamostragem da entrada, porque a sequência de vetores acústicos é muito mais longa que a sequência de letras ou tokens de saída.",
+"c": "Um vetor a cada 10 ms gera centenas de vetores por segundo para poucas letras; a subamostragem reduz essa desproporção antes da atenção.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 16, 16.3 · Simulado Transcrição e IA · 17/12, item 5 (subitem 1.2)",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 170006,
+"g": "E",
+"q": "O Whisper foi treinado com cerca de 68 mil horas de áudio transcrito com rigor por anotadores profissionais.",
+"c": "Foram 680 mil horas, e com supervisão fraca: transcrições imperfeitas coletadas na internet e filtradas por heurísticas, não feitas com rigor para o treino.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Radford et al., 2023 · Simulado Transcrição e IA · 17/12, item 6 (subitem 1.2)",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 170007,
+"g": "E",
+"q": "No Whisper, foram tornados públicos os pesos do modelo, o código de inferência, o código de treino e os dados de treino.",
+"c": "Pesos e código de inferência são públicos; o código de treino e os dados de treino, não.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 16, 16.3 · Simulado Transcrição e IA · 17/12, item 7 (subitem 1.2)",
+"ed": [
+"transc|1.2"
+]
+},
+{
+"id": 170008,
+"g": "E",
+"q": "Segundo a documentação do Gemini, o modelo aceita, em um único pedido, no máximo uma hora de áudio.",
+"c": "A documentação fala em até 9,5 horas de áudio por pedido.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Gemini API, doc. \"Audio understanding\", Technical details · Simulado Transcrição e IA · 17/12, item 8 (subitem 1.3)",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 170009,
+"g": "E",
+"q": "A expressão \"áudio nativo\", aplicada a um LLM multimodal, indica que o modelo foi treinado exclusivamente para a tarefa de transcrição.",
+"c": "\"Nativo\" quer dizer que o áudio entra direto no modelo, sem transcritor separado antes. Não diz nada sobre especialização em transcrição; esses modelos também resumem, traduzem e respondem.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Gemini API, doc.; apostila, 1.3 · Simulado Transcrição e IA · 17/12, item 9 (subitem 1.3)",
+"ed": [
+"transc|1.3"
+]
+},
+{
+"id": 170010,
+"g": "C",
+"q": "Nos diarizadores clássicos, que supõem um único falante por trecho, a fala sobreposta é ponto de grande dificuldade; as abordagens neurais ponta a ponta (EEND) foram propostas também para tratá-la.",
+"c": "O aparte por cima do orador quebra a premissa de um falante por segmento. O EEND substitui os módulos por uma rede única capaz de lidar com sobreposição.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Park et al., 2021 · Simulado Transcrição e IA · 17/12, item 10 (subitem 1.4)",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 170011,
+"g": "E",
+"q": "Segundo o Guia Rápido da UIP, a abordagem híbrida de identificação de oradores dispensa supervisão humana, pois a IA separa as vozes e as associa automaticamente aos nomes dos parlamentares.",
+"c": "Na híbrida, a IA separa as vozes (diarização) e são servidores que dizem a quem pertence cada segmento. O guia a descreve como equilíbrio entre automação e precisão, ainda com supervisão humana.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "UIP, Quick Guide 2025 · Simulado Transcrição e IA · 17/12, item 11 (subitem 1.4)",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 170012,
+"g": "C",
+"q": "Na avaliação de diarização, admite-se uma tolerância (collar) em torno das fronteiras dos segmentos, para não punir imprecisões da própria transcrição de referência.",
+"c": "Na avaliação RT de 2006, fixou-se 0,25 s de tolerância nas fronteiras.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Park et al., 2021, seção 1.4.1 · Simulado Transcrição e IA · 17/12, item 12 (subitem 1.4)",
+"ed": [
+"transc|1.4"
+]
+},
+{
+"id": 170013,
+"g": "E",
+"q": "Na formatação de transcrições do Azure, a forma lexical é a versão pontuada, capitalizada e normalizada do texto, e a forma de exibição traz as palavras como reconhecidas, em minúsculas e por extenso.",
+"c": "Os papéis estão trocados: a lexical é a crua (minúsculas, por extenso); a de exibição é a pontuada, capitalizada e normalizada.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Azure Speech, doc. \"Display text formatting\" · Simulado Transcrição e IA · 17/12, item 13 (subitem 1.5)",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 170014,
+"g": "C",
+"q": "Dois sistemas de ASR com a mesma WER, calculada após normalização que retira pontuação e maiúsculas, podem entregar ao revisor textos de qualidade bem diferente quanto à pontuação.",
+"c": "Se a pontuação sai antes do cálculo, a WER não vê vírgula nem maiúscula. Avaliar esses aspectos exige métrica própria ou revisão humana.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, 5.2; Radford et al., 2023 · Simulado Transcrição e IA · 17/12, item 14 (subitem 1.5)",
+"ed": [
+"transc|1.5"
+]
+},
+{
+"id": 170015,
+"g": "C",
+"q": "Code-switching, apontado entre os desafios do ASR no português brasileiro, é a alternância de línguas na mesma fala, como o uso de termos em inglês no meio de frase em português.",
+"c": "No Plenário: \"compliance\", \"fake news\", \"big techs\". O reconhecedor treinado em português tende a errar esses trechos.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, introdução e 2.3 · Simulado Transcrição e IA · 17/12, item 15 (subitem 1.6)",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 170016,
+"g": "E",
+"q": "Os resultados do estudo do ENIAC sobre ASR em português podem ser generalizados para o Plenário, pois a amostra reuniu falantes de todas as regiões do país em discursos longos.",
+"c": "A amostra foi pequena, com falantes quase todos do Pará e do Maranhão, comandos curtos de programação e sem testes estatísticos formais. Os próprios autores apontam esses limites.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 6.5 · Simulado Transcrição e IA · 17/12, item 16 (subitem 1.6)",
+"ed": [
+"transc|1.6"
+]
+},
+{
+"id": 170017,
+"g": "E",
+"q": "No Google Speech-to-Text, o reconhecimento em streaming pode ser feito tanto pela interface REST quanto por gRPC.",
+"c": "O streaming é somente via gRPC. Síncrono vai até 1 minuto; assíncrono, até 480 minutos.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Google STT, doc. \"Speech requests\" · Simulado Transcrição e IA · 17/12, item 17 (subitem 1.7)",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 170018,
+"g": "C",
+"q": "No Amazon Transcribe, a transcrição em streaming exige que a taxa de amostragem do áudio seja informada na requisição, e esse modo não está disponível para todas as línguas do serviço.",
+"c": "São dois detalhes da documentação de entrada e saída de dados da AWS.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "AWS Transcribe, doc. \"Data input and output\" · Simulado Transcrição e IA · 17/12, item 18 (subitem 1.7)",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 170019,
+"g": "C",
+"q": "Um fator de tempo real (RTF) menor que 1 é condição necessária para acompanhar a fala, mas não mede, por si só, o atraso entre a fala e o aparecimento do texto.",
+"c": "RTF é tempo de processamento ÷ duração do áudio. Latência é outra grandeza: o atraso percebido.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Santos et al., ENIAC 2025, seção 2.2 · Simulado Transcrição e IA · 17/12, item 19 (subitem 1.7)",
+"ed": [
+"transc|1.7"
+]
+},
+{
+"id": 170020,
+"g": "E",
+"q": "O Whisper turbo, versão otimizada do large-v3, é a opção indicada pela OpenAI para traduzir fala de outros idiomas para o inglês.",
+"c": "O README informa que o turbo não foi treinado para tradução.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Whisper, README · Simulado Transcrição e IA · 17/12, item 20 (subitem 1.8)",
+"ed": [
+"transc|1.8"
+]
+},
+{
+"id": 170021,
+"g": "C",
+"q": "O Ato da Mesa nº 251/2026 atribui ao Departamento de Registro Oficial e Redação Parlamentar (Derep) a competência de aprovar e participar do planejamento do uso de ferramentas de inteligência artificial relacionadas aos textos legislativos registrados.",
+"c": "É o inciso X do art. 2º. O departamento não só usa: aprova e participa do planejamento.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Ato da Mesa 251/2026, art. 2º, X · Simulado Transcrição e IA · 17/12, item 21 (subitem 2.1)",
+"ed": [
+"transc|2.1"
+]
+},
+{
+"id": 170022,
+"g": "C",
+"q": "Segundo Roy et al. (2010), estimativas automáticas de acurácia e de dificuldade das transcrições ajudam a decidir que trechos precisam de revisão e a distribuir o trabalho a profissionais mais experientes.",
+"c": "Revisar tudo várias vezes é inviável em escala; a estimativa automática serve à triagem.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Roy et al., 2010 · Simulado Transcrição e IA · 17/12, item 22 (subitem 2.2)",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 170023,
+"g": "C",
+"q": "Pela Portaria DG nº 227/2025, os usuários de sistemas de IA generativa são responsáveis pelos documentos que criarem e publicarem a partir desses resultados e devem revisá-los antes de torná-los públicos.",
+"c": "É o art. 14. A responsabilidade é do usuário, não do fornecedor do modelo.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 14 · Simulado Transcrição e IA · 17/12, item 23 (subitem 2.2)",
+"ed": [
+"transc|2.2"
+]
+},
+{
+"id": 170024,
+"g": "C",
+"q": "Para Marcuschi, as quatro primeiras operações de retextualização são de regularização e idealização, e as seguintes, de transformação.",
+"c": "As quatro primeiras mexem pouco no texto (eliminar hesitações, pontuar, retirar repetições, paragrafar); a partir da 5ª, transforma-se.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Diniz, UniCEUB, citando Marcuschi, 2010 · Simulado Transcrição e IA · 17/12, item 24 (subitem 2.3)",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 170025,
+"g": "E",
+"q": "Segundo Marcuschi, as nove operações de retextualização devem ser aplicadas na ordem em que são enumeradas, e o processo só se completa após a nona.",
+"c": "O processo não segue necessariamente essa sequência e pode encerrar-se em qualquer ponto após a primeira operação.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Diniz, UniCEUB, citando Marcuschi, 2010 · Simulado Transcrição e IA · 17/12, item 25 (subitem 2.3)",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 170026,
+"g": "C",
+"q": "A segunda operação de retextualização descrita por Marcuschi consiste em introduzir a pontuação com base na intuição fornecida pela entoação.",
+"c": "É a 2ª da lista; a pontuação detalhada, com paragrafação, vem na 4ª.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Diniz, UniCEUB, citando Marcuschi, 2010, p. 75 · Simulado Transcrição e IA · 17/12, item 26 (subitem 2.3)",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 170027,
+"g": "E",
+"q": "Ao revisar os discursos, o DETAQ emprega a 8ª operação de Marcuschi, de reordenação tópica e reorganização da sequência argumentativa, para dar maior força persuasiva ao texto publicado.",
+"c": "A 8ª é justamente a que não se usa: deslocar argumentos compromete a fidedignidade com o discurso proferido.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Diniz, UniCEUB, 5.3 · Simulado Transcrição e IA · 17/12, item 27 (subitem 2.3)",
+"ed": [
+"transc|2.3"
+]
+},
+{
+"id": 170028,
+"g": "C",
+"q": "Nas notas taquigráficas da Câmara, quando o partido do orador integra bloco parlamentar, a identificação traz \"Bloco/\" antes da sigla partidária.",
+"c": "Exemplo da nota do Conselho de Ética de 06/05/2025: \"O SR. PRESIDENTE (Leur Lomanto Júnior. Bloco/UNIÃO - BA) -\".",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Câmara, NT Coetica 06/05/2025 · Simulado Transcrição e IA · 17/12, item 28 (subitem 2.4)",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 170029,
+"g": "E",
+"q": "Nas notas taquigráficas da Câmara, a marcação \"(Pausa.)\" é usada para indicar que o microfone do orador foi cortado ao fim do tempo.",
+"c": "\"(Pausa.)\" indica que se aguardou resposta ou manifestação que não veio. Corte de microfone é \"(Desligamento do microfone.)\".",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Câmara, NT Coetica 06/05/2025 · Simulado Transcrição e IA · 17/12, item 29 (subitem 2.4)",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 170030,
+"g": "E",
+"q": "Na especificação de transcrição cuidadosa de reuniões do LDC, as palavras interrompidas pelo falante são suprimidas, como ocorre na nota taquigráfica revisada.",
+"c": "No corpus do LDC, a palavra interrompida fica, com hífen no ponto do corte (\"absolu- absolutely\"). O corpus descreve a fala; o registro parlamentar a regulariza.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LDC, Meeting Careful Transcription Spec v1.2 · Simulado Transcrição e IA · 17/12, item 30 (subitem 2.4)",
+"ed": [
+"transc|2.4"
+]
+},
+{
+"id": 170031,
+"g": "E",
+"q": "A conversão de \"R$ 3 bi\" em \"três bilhões de reais\", usada no preparo de texto para síntese de fala, é a operação que os serviços de ASR chamam de normalização inversa do texto (ITN).",
+"c": "Essa é a direção escrito → falado. O ITN faz o contrário: da forma falada para a simbólica (\"nine hundred dollars\" → \"$900\").",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Azure Speech, doc.; apostila, 2.5 · Simulado Transcrição e IA · 17/12, item 31 (subitem 2.5)",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 170032,
+"g": "E",
+"q": "Segundo o artigo do Whisper, o modelo depende de uma etapa separada de normalização inversa, baseada em regras, para produzir números e datas na forma escrita.",
+"c": "O artigo diz que muitos sistemas usam ITN por regras, mas o Whisper aprende a produzir o texto já na forma escrita natural, sem etapa separada.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Radford et al., 2023 · Simulado Transcrição e IA · 17/12, item 32 (subitem 2.5)",
+"ed": [
+"transc|2.5"
+]
+},
+{
+"id": 170033,
+"g": "E",
+"q": "Na escrita por voz (voice writing), o profissional opera um teclado de acordes, e o software converte os toques em texto por consulta a um dicionário.",
+"c": "Isso é estenotipia. Na escrita por voz, o profissional repete a fala num microfone com máscara abafadora, e um ASR treinado na voz dele faz a conversão.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Wikipedia, Voice writing · Simulado Transcrição e IA · 17/12, item 33 (subitem 2.6)",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 170034,
+"g": "C",
+"q": "Em sistemas CAT como o ProCAT, notas, dicionários e transcrições podem ser importados de outros sistemas no formato RTF/CRE, usado no setor para intercâmbio.",
+"c": "RTF/CRE é o formato de intercâmbio do setor de estenotipia.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "ProCAT, páginas do produto · Simulado Transcrição e IA · 17/12, item 34 (subitem 2.6)",
+"ed": [
+"transc|2.6"
+]
+},
+{
+"id": 170035,
+"g": "E",
+"q": "Segundo o LDC, a transcrição rápida (QTR) consome cerca de 25 vezes o tempo real, e a transcrição cuidadosa (CTR), cerca de 5 vezes.",
+"c": "Os números estão invertidos: QTR ≈ 5×; CTR ≈ 25×; máxima acurácia ≈ 50×.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LDC, LREC 2010 · Simulado Transcrição e IA · 17/12, item 35 (subitem 2.7)",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 170036,
+"g": "E",
+"q": "No estudo do LDC sobre notícias de rádio e TV, a maior parte das divergências entre dois transcritores decorreu de palavras reconhecidas de forma diferente, e não de pontuação.",
+"c": "Foram 1,3% de discordância de palavras, e 81% das divergências eram diferenças insignificantes de pontuação.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LDC, LREC 2010 · Simulado Transcrição e IA · 17/12, item 36 (subitem 2.7)",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 170037,
+"g": "C",
+"q": "Pela fórmula do guia da AHDI, o tamanho mínimo da amostra de auditoria cresce com o desvio-padrão da qualidade e com o nível de confiança, e diminui à medida que se tolera uma margem de erro maior.",
+"c": "n = ((confiança × desvio-padrão) ÷ precisão)². Precisão tolerada maior no denominador → amostra menor.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "AHDI, QABP 2017, apêndice D · Simulado Transcrição e IA · 17/12, item 37 (subitem 2.7)",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 170038,
+"g": "C",
+"q": "Na anotação dupla independente, duas pessoas transcrevem o mesmo trecho sem ver o trabalho uma da outra, e as divergências podem ser resolvidas por adjudicação.",
+"c": "Serve para medir concordância, adjudicar, treinar e montar o padrão-ouro. Lembre: concordância não é acurácia.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LDC, Cieri 2006 · Simulado Transcrição e IA · 17/12, item 38 (subitem 2.7)",
+"ed": [
+"transc|2.7"
+]
+},
+{
+"id": 170039,
+"g": "E",
+"q": "A lista de frases (phrase list) do Azure só passa a valer depois de um ciclo de treinamento do modelo com dados de texto do domínio.",
+"c": "A lista de frases é aplicada na hora, sem treino. Treinar modelo próprio é o Custom Speech.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Azure Speech, doc. · Simulado Transcrição e IA · 17/12, item 39 (subitem 2.8)",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 170040,
+"g": "C",
+"q": "Segundo a documentação da AWS, o melhor material para treinar um modelo de linguagem personalizado são transcrições exatas do próprio tipo de áudio; na falta delas, usam-se textos com os mesmos termos em contexto parecido.",
+"c": "Dado do domínio primeiro, dado relacionado ao domínio depois. Na Câmara, o acervo de notas taquigráficas revisadas é o dado do domínio.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "AWS Transcribe, doc. \"Custom language models\" · Simulado Transcrição e IA · 17/12, item 40 (subitem 2.8)",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 170041,
+"g": "E",
+"q": "Na adaptação de vocabulário de um reconhecedor, quanto maior o peso atribuído a um termo, melhor o resultado, já que não há risco de o termo aparecer onde não foi dito.",
+"c": "Viés demais provoca falso positivo: o termo surge onde não foi dito. Por isso se mede a WER antes e depois, no áudio real.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Apostila, 2.8 (limites e cuidados) · Simulado Transcrição e IA · 17/12, item 41 (subitem 2.8)",
+"ed": [
+"transc|2.8"
+]
+},
+{
+"id": 170042,
+"g": "E",
+"q": "Entre as respostas aos riscos da IA recomendadas pelas diretrizes da UIP está a implantação simultânea em todos os processos legislativos, evitando-se testes em ambiente de laboratório, que retardariam os benefícios.",
+"c": "A UIP recomenda adoção em fases, testando primeiro em \"laboratório\", e começar por pilotos pequenos.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "UIP, Diretrizes, riscos e desafios · Simulado Transcrição e IA · 17/12, item 42 (subitem 3.1)",
+"ed": [
+"transc|3.1"
+]
+},
+{
+"id": 170043,
+"g": "C",
+"q": "Na recuperação esparsa ponderada por tf-idf, um termo que ocorre em todos os documentos da coleção recebe peso idf igual a zero.",
+"c": "idf = log(N ÷ df). Se df = N, log 1 = 0. No acervo de discursos, \"Presidente\" e \"Sr.\" pesam quase nada.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 11 · Simulado Transcrição e IA · 17/12, item 43 (subitem 3.2)",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 170044,
+"g": "E",
+"q": "Na busca densa por embeddings, dois trechos só ficam próximos no espaço vetorial se tiverem palavras em comum.",
+"c": "É o contrário: textos de significado parecido ficam próximos mesmo sem palavras em comum. É isso que resolve o descasamento de vocabulário.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 11 · Simulado Transcrição e IA · 17/12, item 44 (subitem 3.2)",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 170045,
+"g": "E",
+"q": "Em sistemas híbridos de busca, a recuperação esparsa costuma ser a mais útil para captar significados aproximados, e a densa, para recuperar nomes, números e siglas exatos.",
+"c": "Trocado: a densa capta o significado; a esparsa é a boa para nomes, números e siglas exatos (PL 2.338/2023).",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "JM, cap. 11; apostila, 3.2 · Simulado Transcrição e IA · 17/12, item 45 (subitem 3.2)",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 170046,
+"g": "C",
+"q": "A Portaria DG nº 227/2025 determina o armazenamento do conjunto de dados utilizado por sistema de IA generativa com geração aumentada por recuperação (RAG), com vista à futura explicação dos resultados.",
+"c": "Art. 25, III, b. A explicabilidade exige guardar a base de onde o RAG recuperou.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 25, III, b · Simulado Transcrição e IA · 17/12, item 46 (subitem 3.2)",
+"ed": [
+"transc|3.2"
+]
+},
+{
+"id": 170047,
+"g": "E",
+"q": "Pelo Ato da Mesa nº 251/2026, a elaboração das atas das sessões plenárias da Câmara compete à Coordenação de Gestão do Discurso.",
+"c": "A competência é do Derep (art. 2º, III), exercida pela Coordenação de Registro Oficial (art. 5º, V).",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Ato da Mesa 251/2026, arts. 2º, III, e 5º, V · Simulado Transcrição e IA · 17/12, item 47 (subitem 3.3)",
+"ed": [
+"transc|3.3"
+]
+},
+{
+"id": 170048,
+"g": "C",
+"q": "Segundo os autores do Sabiá, a maior parte do ganho em português veio do conhecimento de domínio e de cultura adquirido no pré-treino monolíngue, mais do que da captura de nuances linguísticas.",
+"c": "É uma das duas conclusões finas do trabalho; a outra é que o modelo piora em inglês.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Pires et al., 2023 · Simulado Transcrição e IA · 17/12, item 48 (subitem 3.4)",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 170049,
+"g": "E",
+"q": "O Tucano, da Universidade de Bonn, foi divulgado com modelos abertos apenas para pesquisa, sem liberação dos dados nem do código de treino.",
+"c": "Modelos, dados (GigaVerbo) e código foram liberados em licença aberta Apache 2.0.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Corrêa et al., 2024 · Simulado Transcrição e IA · 17/12, item 49 (subitem 3.4)",
+"ed": [
+"transc|3.4"
+]
+},
+{
+"id": 170050,
+"g": "C",
+"q": "Pela LGPD, os dados anonimizados não são considerados dados pessoais, salvo quando o processo de anonimização for revertido com meios próprios ou puder ser revertido com esforços razoáveis.",
+"c": "Art. 12. Em áudio, cuidado: a própria voz identifica; tirar o nome da transcrição não anonimiza a gravação.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LGPD, art. 12 · Simulado Transcrição e IA · 17/12, item 50 (subitem 4.1)",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 170051,
+"g": "E",
+"q": "Pela LGPD, o tratamento de dados pessoais cujo acesso é público dispensa a consideração da finalidade e do interesse público que justificaram sua disponibilização.",
+"c": "Art. 7º, § 3º: deve considerar a finalidade, a boa-fé e o interesse público. Publicar a nota de sessão pública é legítimo; perfilar oradores com o acervo exige nova análise.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LGPD, art. 7º, § 3º · Simulado Transcrição e IA · 17/12, item 51 (subitem 4.1)",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 170052,
+"g": "E",
+"q": "Pela Portaria DG nº 227/2025, quando estritamente necessário, o tratamento de dados pessoais por sistema de IA depende apenas de autorização do Encarregado de Proteção de Dados Pessoais.",
+"c": "Art. 7º, § 1º: exige justificativa formal e autorização prévia e expressa do Gestor de Dados e do Encarregado.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 7º, § 1º · Simulado Transcrição e IA · 17/12, item 52 (subitem 4.1)",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 170053,
+"g": "C",
+"q": "Em contrato de serviço de reconhecimento de fala em nuvem, o fornecedor que trata os dados em nome da Câmara e segundo as instruções dela atua, nos termos da LGPD, como operador.",
+"c": "Operador trata em nome do controlador (art. 5º, VII) e segue as instruções dele (art. 39). A Câmara é a controladora.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LGPD, arts. 5º, VII, e 39 · Simulado Transcrição e IA · 17/12, item 53 (subitem 4.1)",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 170054,
+"g": "C",
+"q": "A LGPD inclui entre os dados pessoais sensíveis tanto a opinião política quanto o dado biométrico, quando vinculados a uma pessoa natural.",
+"c": "Art. 5º, II. Discursos expressam opinião política, e a identificação de orador pela voz aproxima-se do tratamento biométrico.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "LGPD, art. 5º, II · Simulado Transcrição e IA · 17/12, item 54 (subitem 4.1)",
+"ed": [
+"transc|4.1"
+]
+},
+{
+"id": 170055,
+"g": "E",
+"q": "Pela Portaria DG nº 227/2025, os usuários só precisam ser informados de que estão interagindo com agente de IA quando o sistema tratar dados pessoais.",
+"c": "Art. 12, sem condição: os usuários deverão ser informados quando estiverem interagindo com um agente de IA.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 12 · Simulado Transcrição e IA · 17/12, item 55 (subitem 4.2)",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 170056,
+"g": "C",
+"q": "A Portaria DG nº 227/2025 veda o uso e o desenvolvimento de sistemas de IA que valorem traços de personalidade ou características de comportamentos naturais para fins de avaliação de perfis.",
+"c": "Art. 15, III. O mesmo artigo veda resultados discriminatórios ilícitos ou abusivos e a criação ou reforço de vieses.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 15, III · Simulado Transcrição e IA · 17/12, item 56 (subitem 4.2)",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 170057,
+"g": "E",
+"q": "Pela Lei nº 9.610/1998, a citação de passagens de obra alheia para fins de estudo, crítica ou polêmica dispensa a indicação do nome do autor e da origem da obra, desde que na medida justificada.",
+"c": "Art. 46, III: a citação é livre na medida justificada, mas indicando-se o nome do autor e a origem da obra.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Lei 9.610/1998, art. 46, III · Simulado Transcrição e IA · 17/12, item 57 (subitem 4.2)",
+"ed": [
+"transc|4.2"
+]
+},
+{
+"id": 170058,
+"g": "E",
+"q": "Pela Portaria DG nº 227/2025, as minutas de documentos com restrição de acesso, por não serem documentos definitivos, podem ser tratadas por sistemas de IA em nuvem pública.",
+"c": "Art. 19, § 3º: as minutas com restrição de acesso entram na mesma vedação do caput.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 19, § 3º · Simulado Transcrição e IA · 17/12, item 58 (subitem 4.3)",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 170059,
+"g": "C",
+"q": "Segundo a Portaria DG nº 227/2025, quando o projeto de IA envolver aspectos de segurança da informação e cibernética, o CETIA deve consultar o CGSIC antes de emitir seu parecer.",
+"c": "Art. 24, § 3º.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 24, § 3º · Simulado Transcrição e IA · 17/12, item 59 (subitem 4.3)",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 170060,
+"g": "C",
+"q": "Pela Portaria DG nº 227/2025, os sistemas de IA desenvolvidos, contratados ou adaptados pela Câmara devem ser submetidos a testes de robustez para aferir sua resiliência a falhas, a erros e a vulnerabilidades de segurança.",
+"c": "Art. 16, que abre o capítulo de robustez e segurança.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Portaria 227/2025, art. 16 · Simulado Transcrição e IA · 17/12, item 60 (subitem 4.3)",
+"ed": [
+"transc|4.3"
+]
+},
+{
+"id": 170061,
+"g": "C",
+"q": "Em um pipeline de transcrição com IA generativa, a injeção de instruções (prompt injection) pode ocorrer quando o próprio texto de entrada, como uma fala transcrita, contém comandos que o modelo passa a obedecer ao resumi-lo.",
+"c": "É risco próprio da IA no pipeline. Resposta: separar dados de instruções, controle de acesso e revisão humana antes da publicação.",
+"n": "Simulado Transcrição e IA · 17/12",
+"o": "aut",
+"s": "Apostila, 4.3 (riscos próprios da IA) · Simulado Transcrição e IA · 17/12, item 61 (subitem 4.3)",
+"ed": [
+"transc|4.3"
+]
 }
 ]
 }
