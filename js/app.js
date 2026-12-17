@@ -40,7 +40,7 @@ const S = {
   cad: { A: {}, dom: {}, mot: {}, rev: {} },
   cart: cart.vazio(),
   marcas: hl.vazio(),
-  ensaios: [], pecas: [], peca: null, provas: [],
+  ensaios: [], pecas: [], peca: null, provas: [], propostas: [],
   view: local.get('view', 'hoje'),
   foco: local.get('foco', false),
   errAss: local.get('errAss', ''),
@@ -796,13 +796,26 @@ function resumoDiscursiva() {
   return `<table class="tab"><thead><tr><th>Data</th><th>Tema</th><th class="n">NC</th><th class="n">Erros</th><th class="n">Nota</th></tr></thead><tbody>${ps.map((p) => { const n = notaPeca(p); return `<tr><td>${dm(p.data)}</td><td><a href="#" data-act="abrirPeca" data-id="${p.id}">${esc(p.tema || '(sem tema)')}</a></td><td class="n">${n.nc}/${n.max}</td><td class="n">${n.ne}</td><td class="n ${n.max && n.nota < n.max / 2 ? 'alerta' : ''}">${n.nota}</td></tr>`; }).join('')}</tbody></table>
   ${top ? `<p>Erros de língua mais frequentes: <b>${top}</b>.</p>` : ''}<p class="mut">Mínimo na prova: 30 dos 60 pontos da discursiva. Peça: NPT = NC − 6 × NE ÷ TL (item 9.8.5.2). Cada questão: NQ = NC − 3 × NE ÷ TL (item 9.8.5.1). NFPD = NQ1 + NQ2 + NPT. Cada erro em 50 linhas custa 0,12; um comando esquecido custa muito mais.</p>`;
 }
+// Peças propostas (dados/discursivas.json): enunciado transcrito no app; o espelho só aparece depois de registrar as linhas (TL).
+const propostaDe = (p) => (p && p.modelo ? S.propostas.find((x) => x.id === p.modelo) : null);
+function espelhoPeca(p) {
+  const pr = propostaDe(p); if (!pr) return '';
+  if (!(+p.tl > 0)) return '<p class="mut">O espelho de correção aparece aqui depois que você registrar as linhas escritas (TL), lá embaixo.</p>';
+  return `<details class="txp"><summary>Espelho de correção</summary>${hl.folha(`<div class="ptexto" data-hl>${pr.espelho.split('\n').map((l) => `<p>${fmtProva(l)}</p>`).join('')}</div>`)}</details>`;
+}
+function vPropostas() {
+  const abertas = S.propostas.filter((m) => !S.pecas.some((p) => p.modelo === m.id));
+  if (!abertas.length) return '';
+  return `<section><h2>Peças propostas</h2>${abertas.map((m) => `<p><b>${dm(m.data)}</b> · ${esc(m.tema)} <button class="btn sm" data-act="pecaModelo" data-id="${esc(m.id)}">Começar</button></p>`).join('')}<p class="mut">O enunciado abre dentro da peça. O espelho de correção só aparece depois que você registrar as linhas escritas (TL).</p></section>`;
+}
 function vDiscursiva() {
-  return `<h1>Discursiva</h1>${resumoDiscursiva()}<p><button class="btn" data-act="novaPeca">Nova peça</button></p>
+  return `<h1>Discursiva</h1>${vPropostas()}${resumoDiscursiva()}<p><button class="btn" data-act="novaPeca">Nova peça</button></p>
   <p><a href="https://claude.ai/artifact/2DtjeHWPxj5hJUwnvDRupz" target="_blank" rel="noopener">Guia de treino da peça técnica</a> · <a href="https://drive.google.com/drive/folders/1EeB6nK9o6fc4_Ktt7cCoNAyOWFrtc2aT" target="_blank" rel="noopener">Provas anteriores e padrões de resposta</a></p>`;
 }
-function novaPeca(tipo = 'peca') {
-  const m = MODELOS_PECA[tipo];
-  S.peca = { id: 'p' + Date.now(), data: hojeISO(), tipo, tema: '', fonte: '', comandos: m.comandos.map(([t, max]) => ({ t, max, obt: '' })), tl: '', mult: m.mult, erros: {}, tempo: 0, rodando: false, obs: '' };
+function novaPeca(tipo = 'peca', prop = null) {
+  const m = MODELOS_PECA[prop ? prop.tipo : tipo] || MODELOS_PECA.peca;
+  S.peca = { id: 'p' + Date.now(), data: hojeISO(), tipo: prop ? prop.tipo : tipo, tema: prop ? prop.tema : '', fonte: prop ? prop.fonte : '', comandos: (prop ? prop.quesitos : m.comandos).map(([t, max]) => ({ t, max, obt: '' })), tl: '', mult: m.mult, erros: {}, tempo: 0, rodando: false, obs: '' };
+  if (prop) { S.peca.modelo = prop.id; salvarPeca(); }
   ir('peca');
 }
 function salvarPeca() {
@@ -819,6 +832,7 @@ function vPeca() {
   return `<div class="ensaio-top"><div><h1>Peça · ${dm(p.data)}</h1><p class="mut">${m.nome} · 1h30 na prova</p></div>
     <div class="relogio"><span id="rel">${fmtTempo(p.tempo)}</span><button class="btn sm" data-act="pecaRelogio">${p.rodando ? 'Pausar' : 'Iniciar'}</button></div></div>
     ${p.tempo > lim ? '<p class="alerta">Passou de 1h30: na prova, o tempo da peça acabou.</p>' : ''}
+    ${(() => { const pr = propostaDe(p); if (!pr) return ''; return `<details class="txp" open><summary>Enunciado</summary>${hl.folha(`<div class="ptexto" data-hl>${pr.enunciado.split('\n').map((l) => `<p>${fmtProva(l)}</p>`).join('')}</div>`)}</details>` + `<div id="espelhoPeca">${espelhoPeca(p)}</div>`; })()}
     <form class="filtros" data-form="peca">
       <label>Tipo<select name="tipo">${Object.entries(MODELOS_PECA).map(([k, v]) => `<option value="${k}" ${p.tipo === k ? 'selected' : ''}>${v.nome}</option>`).join('')}</select></label>
       <label>Data<input name="data" type="date" value="${esc(p.data)}"></label>
@@ -920,6 +934,7 @@ document.addEventListener('click', async (ev) => {
     }
     case 'novoEnsaio': novoEnsaio(); break;
     case 'novaPeca': novaPeca(); break;
+    case 'pecaModelo': { const m = S.propostas.find((x) => x.id === a.dataset.id); if (m) novaPeca(m.tipo, m); break; }
     case 'cob': { S.plano.cob = S.plano.cob || {}; const x = cobertura()[a.dataset.k]; let nx = PELO_RANK[(RANK[x.st] + 1) % 4]; if (RANK[nx] <= RANK[x.auto]) nx = ''; if (nx) S.plano.cob[a.dataset.k] = nx; else delete S.plano.cob[a.dataset.k]; salvar('plano'); render(); break; }
     case 'planoAba': S.planoAba = a.dataset.a; render(); break;
     case 'semAbre': S.semAberta = S.semAberta === a.dataset.s ? 'nenhuma' : a.dataset.s; render(); break;
@@ -1022,6 +1037,7 @@ document.addEventListener('input', (ev) => {
     else p[t.dataset.pf] = t.value;
     salvarPeca();
     const n = notaPeca(p); const el = $('#notaPeca'); if (el) el.textContent = n.nota;
+    if (t.dataset.pf === 'tl') { const ep = $('#espelhoPeca'); if (ep && (+p.tl > 0) !== !!ep.querySelector('details')) ep.innerHTML = espelhoPeca(p); }
     return;
   }
   if (t.dataset.act === 'anot') {
@@ -1049,6 +1065,7 @@ async function carregarTudo() {
     S.plano = { ...vazio.plano, ...(plano || {}) }; S.cad = { ...vazio.cad, ...(cad || {}) }; S.cart = juntarCart(cartD); S.marcas = { ...hl.vazio(), ...(marcasD || {}) }; base.marcas = clone(marcasD);
     Object.assign(base, { leg: clone(leg), ti: clone(ti), da: clone(da), tr: clone(tr), plano: clone(plano), cad: clone(cad), cart: clone(cartD) });
     S.ensaios = ens; S.pecas = pecas;
+    fetch('dados/discursivas.json').then((r) => (r.ok ? r.json() : null)).then((j) => { S.propostas = (j && j.pecas) || []; if (S.view === 'discursiva' || S.view === 'peca') render(); }).catch(() => {});
     carregarBanco().then((b) => { S.banco = b; if (!S.q && S.view !== 'ensaio' && S.view !== 'peca') render(); }).catch((e) => aviso('Erro ao carregar o banco: ' + e.message));
     S.pronto = true;
     for (const k of Object.keys(DOCS)) fb.ouvir(DOCS[k], (d, meta) => {
