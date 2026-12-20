@@ -20,7 +20,7 @@ export const SEMANAS = [
 export const ESPECIAIS = {
   '2026-11-22': 'Diagnóstico (feito em 23/11)',
   '2026-12-20': 'Ensaio de dia inteiro: 180 itens + discursiva, no horário da prova',
-  '2027-01-10': 'Ensaio final: 180 itens',
+  '2027-01-10': 'Ensaio final: 180 itens, só a objetiva',
   '2027-01-16': 'Véspera: descanso',
   '2027-01-17': 'PROVA',
 };
@@ -43,6 +43,42 @@ const AJUSTES = {
 };
 const ajustar = (iso, lista) => lista.map((t) => (AJUSTES[iso] && AJUSTES[iso][t.k] ? { ...t, det: AJUSTES[iso][t.k] } : t));
 
+// S9 (10 a 16/01): revisão geral aprovada em 20/12. Dois imersivos por dia (ouvir no carro), Apêndice só com
+// errados, acertados com Dúvida/Chute e não respondidos (teto ~80/dia). Fonte: plano-revisao-s9/ no projeto.
+const IMERSIVO = 'Ouvir no carro; se não der, entram nas 4 h e o Apêndice do dia encolhe.';
+const S9 = {
+  '2027-01-11': [
+    { k: 'imer', t: 'Imersivos R1 Português · R2 Lógica', h: '1 h', det: IMERSIVO },
+    { k: 'corr', t: 'Correção do ensaio de 10/01', h: '1h30', det: 'Erros para o caderno, com o motivo; P1 e P2 contra 18 / 27 / 54' },
+    { k: 'ap', t: 'Apêndice: RICD arts. 1º a 94', h: '1 h', det: 'Só errados, Dúvida/Chute e não respondidos' },
+    { k: 'port', t: 'Português: simulado do Caderno, itens 31–61', h: '1 h', det: 'Cronometrado, “?” nos chutes. Relatório de revisão no caderno de Português do NotebookLM' },
+  ],
+  '2027-01-12': [
+    { k: 'imer', t: 'Imersivos R3 Direito Administrativo · R4 Ciência Política', h: '1h10', det: IMERSIVO },
+    { k: 'ap', t: 'Apêndice: 8.112, 9.784, 8.429, 14.133 e Decreto 9.203', h: '1h30', det: 'Só errados, Dúvida/Chute e não respondidos; teto ~80' },
+    { k: 'err', t: 'Caderno de erros: DA e CP', h: '1 h', det: 'Relatórios de revisão nos cadernos de DA e CP do NotebookLM' },
+    { k: 'port', t: 'Português: só os erros', h: '30 min', det: 'Caderno de erros, LP pendentes' },
+  ],
+  '2027-01-13': [
+    { k: 'imer', t: 'Imersivos R5 Linguística · R6 Técnica legislativa e comunicações', h: '1h10', det: IMERSIVO },
+    { k: 'ap', t: 'Apêndice: LC 95 + cartões da LC 95 e dos pronomes de tratamento + mapa mental', h: '1 h', det: '' },
+    { k: 'disc', t: 'Discursiva: 1 questão de 20 linhas', h: '40 min', det: '10 min de plano, 25 de escrita, 5 de revisão. Correção amanhã' },
+    { k: 'err', t: 'Caderno de erros: Linguística (coesão primeiro) e Lógica + 15 itens de Lógica', h: '1 h', det: 'Relatórios de revisão nos cadernos de Linguística, TL/CO e Lógica' },
+  ],
+  '2027-01-14': [
+    { k: 'imer', t: 'Imersivos R7 Transcrição e IA · R8 TI e Dados', h: '1 h', det: IMERSIVO },
+    { k: 'ap', t: 'Apêndice: LAI, LGPD e 9.610; banco tr', h: '1h30', det: 'Simulado de Transcrição de 17/12, se ainda não feito' },
+    { k: 'disc', t: 'Correção da discursiva de ontem', h: '20 min', det: 'Pelo padrão fixo de correção' },
+    { k: 'err', t: 'Caderno de erros: TI e Transcrição', h: '40 min', det: 'Relatórios de revisão nos cadernos de TI e de Transcrição' },
+    { k: 'ing', t: 'Inglês: 1 texto de prova anterior', h: '30 min', det: 'Sem áudio' },
+  ],
+  '2027-01-15': [
+    { k: 'imer', t: 'Imersivos R9 Regimento Interno · R10 Regimento Comum + CF', h: '1h10', det: IMERSIVO },
+    { k: 'bloco', t: 'Leitura corrida de RICD e RCCN, artigos marcados', h: '2 h', det: 'Relatórios de revisão do RICD e do RCCN/CF no NotebookLM' },
+    { k: 'ap', t: 'Apêndice: RICD arts. 95 em diante, RCCN e CF', h: '1 h', det: 'Só errados, Dúvida/Chute e não respondidos' },
+  ],
+};
+
 // Roteiro do dia (4 h). Cada tarefa tem uma chave usada no registro diário.
 export function roteiro(dataISO) { return ajustar(dataISO, roteiroBase(dataISO)); }
 function roteiroBase(dataISO) {
@@ -52,8 +88,13 @@ function roteiroBase(dataISO) {
   const bloco = s ? s.bloco : 'Bloco da semana';
   const ev = ESPECIAIS[dataISO];
   if (dataISO === PROVA) return [{ k: 'prova', t: 'Dia da prova', h: '8 h', det: 'Objetiva 5 h de manhã, discursiva 3 h à tarde' }];
-  if (dow === 6 || dataISO === '2027-01-16') return [{ k: 'desc', t: 'Descanso', h: '', det: 'Se estudar à noite, só revisão leve: cartões, áudio. Nada de conteúdo novo.' }];
+  if (dataISO === '2027-01-16') return [{ k: 'desc', t: 'Véspera: descanso', h: '', det: 'Nada de estudo, nem áudio.' }];
+  if (S9[dataISO]) return S9[dataISO];
+  if (dow === 6) return [{ k: 'desc', t: 'Descanso', h: '', det: 'Se estudar à noite, só revisão leve: cartões, áudio. Nada de conteúdo novo.' }];
   if (dow === 0) {
+    if (dataISO === '2027-01-10') return [
+      { k: 'ens', t: 'Ensaio final: objetiva completa', h: '5 h', det: '180 itens inéditos, no horário da prova, com grau de certeza. Chute vira branco.' },
+    ];
     if (dataISO === '2026-12-20') return [
       { k: 'ens', t: 'Ensaio de dia inteiro: objetiva', h: '5 h', det: '180 itens inéditos, no horário da prova, com grau de certeza' },
       { k: 'disc', t: 'Discursiva', h: '3 h', det: 'Tema inédito, à tarde' },
@@ -94,12 +135,32 @@ export function resumoDia(dataISO) {
   if (dataISO === PROVA) return 'Prova';
   if (dow === 6) return 'Descanso';
   if (dow === 0) return dataISO === '2026-12-20' ? 'Dia inteiro' : 'Ensaio';
+  const r9 = { '2027-01-11': 'LP · Lóg.', '2027-01-12': 'DA · CP', '2027-01-13': 'Ling. · TL', '2027-01-14': 'Transc. · TI', '2027-01-15': 'RICD · RCCN' }[dataISO];
+  if (r9) return r9;
   if (dow === 1) return 'Correção';
   const s = semanaDe(dataISO);
   return { 2: 'Português', 3: 'Dir. Adm.', 4: quintaPortugues(dataISO) ? 'Português' : s && s.n % 2 === 0 ? 'Inglês' : 'C. Política', 5: s && s.n % 2 === 0 ? 'Dir. Adm.' : 'TI e Dados' }[dow];
 }
 
 export const MATERIAIS = [
+  { g: 'Cadernos do NotebookLM (relatórios de revisão geral da S9 em cada um)', itens: [
+    { t: 'Português', u: 'https://notebook.google.com/notebook/d6a5ef3c-a30e-400c-a65f-b995d49635b5' },
+    { t: 'Lógica', u: 'https://notebook.google.com/notebook/2480c338-41f6-4990-af0f-0f55cc457cc9' },
+    { t: 'Linguística 1 (S6)', u: 'https://notebook.google.com/notebook/253835e2-6855-4f57-bd25-273792d269c3' },
+    { t: 'Técnica Legislativa (LC 95) e Comunicações Oficiais', u: 'https://notebook.google.com/notebook/d9da853a-5538-41ff-9271-2378a2a0b929' },
+    { t: 'Direito Administrativo', u: 'https://notebook.google.com/notebook/aab81df9-d8b9-4cab-ab14-9e4c155de56c' },
+    { t: 'Ciência Política', u: 'https://notebook.google.com/notebook/be1a2602-5302-42cd-a07e-785b5c93bba5' },
+    { t: 'TI e Dados', u: 'https://notebook.google.com/notebook/760d5922-e35a-4c04-adcc-be0abca61a25' },
+    { t: 'Transcrição e IA (v3, itens 1 a 4)', u: 'https://notebook.google.com/notebook/032035ba-d6bc-4515-9271-297ea4a0509c' },
+    { t: 'RICD — Títulos V e VII (tem o RICD inteiro; relatório de revisão do Regimento)', u: 'https://notebook.google.com/notebook/7e7934a8-a07d-4bda-a881-833dec68436b' },
+    { t: 'Regimento Comum e CF Título IV (S4)', u: 'https://notebook.google.com/notebook/3e9893f1-158c-4e7b-9d46-133efa444b04' },
+  ] },
+  { g: 'Cadernos do NotebookLM por semana (Regimento)', itens: [
+    { t: 'RICD — Título I', u: 'https://notebook.google.com/notebook/3b1d09a8-8cf2-4c20-9bd1-098dfbe973a3' },
+    { t: 'RICD — Título II (arts. 18 a 21-O)', u: 'https://notebook.google.com/notebook/538b5956-7e44-475b-81f5-3e5fa203957f' },
+    { t: 'RICD — Título III', u: 'https://notebook.google.com/notebook/c2dd21bc-b2ce-4a61-9fe5-82f0ea59d112' },
+    { t: 'Transcrição de Fala e IA (caderno antigo)', u: 'https://notebook.google.com/notebook/e0e92948-50c5-412f-8f52-145867f153ed' },
+  ] },
   { g: 'Apostilas e cadernos', itens: [
     { t: 'Vol. 1 — CF, LC 95, RICD e Regimento Comum', u: 'https://drive.google.com/file/d/1eaCKfuiQ7IthTIOWWl-2t5Ueu5WsAKp-/view' },
     { t: 'Vol. 2 — 8.112, 9.784, 8.429, LAI, LGPD, 9.610, Dec. 9.203, 14.133 (conferido com o Planalto em 03/12; valores de 2026 da 14.133)', u: 'https://drive.google.com/file/d/1e8G8g_JtrE83dXqGlm7E2dsLwX16ziQ4/view' },
