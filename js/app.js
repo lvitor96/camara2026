@@ -357,9 +357,9 @@ function vHoje() {
   const tarefas = roteiro(hoje).map((t) => `<label class="tarefa ${marcas.has(t.k) ? 'feita' : ''}">
       <input type="checkbox" data-act="marca" data-k="${t.k}" ${marcas.has(t.k) ? 'checked' : ''}>
       <span><b>${esc(t.t)}</b>${t.h ? ' · ' + esc(t.h) : ''}<br><small>${esc(t.det)}</small></span>
-      ${t.k === 'q' || t.k === 'port' ? `<a class="btn sm" href="#questoes" data-view="questoes">Questões</a>` : ''}
+      ${t.k === 'q' || t.k === 'port' || t.k === 'ap' ? `<a class="btn sm" href="#questoes" data-view="questoes">Questões</a>` : ''}
       ${t.k === 'ens' ? `<a class="btn sm" href="#" data-act="novoEnsaio">Ensaio</a>` : ''}
-      ${t.k === 'corr' ? `<a class="btn sm" href="#erros" data-view="erros">Caderno</a>` : ''}
+      ${t.k === 'corr' || t.k === 'err' ? `<a class="btn sm" href="#erros" data-view="erros">Caderno</a>` : ''}
       ${t.k === 'disc' ? `<a class="btn sm" href="#" data-act="novaPeca">Peça</a>` : ''}
     </label>`).join('');
   const ult = S.leg.hist[S.leg.hist.length - 1];
