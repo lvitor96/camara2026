@@ -167,26 +167,70 @@ async function carregarBanco() {
       const corr = await r.json();
       for (const [k, porId] of Object.entries(corr)) {
         if (!Array.isArray(b[k])) continue;
-        for (const d of b[k]) { const c = porId[String(d.id)]; if (c) Object.assign(d, c); }
+        b[k] = b[k].filter((d) => {
+          const c = porId[String(d.id)]; if (!c) return true;
+          const { fora, definitivo, ...campos } = c;
+          if (fora) return false; // item anulado depois de entrar no banco
+          if (definitivo) marcarDefinitivo(d, definitivo);
+          Object.assign(d, campos);
+          return true;
+        });
       }
     }
   } catch (e) { /* sem correções: segue com o banco como está */ }
   return b;
 }
 
-async function importarBanco(json) {
+// Troca as menções ao gabarito preliminar quando sai o definitivo. Se a resposta mudou, a correção traz também g e c.
+function marcarDefinitivo(d, data) {
+  for (const f of ['s', 't', 'c', 'FS']) {
+    if (typeof d[f] !== 'string') continue;
+    d[f] = d[f].replace(/ ?\(Gabarito preliminar do Cebraspe, [\d/]+: pode mudar no definitivo\.\)/, '')
+      .replace(/(abarito) preliminar( do Cebraspe[ (,]*)[\d/]+/g, `$1 definitivo$2${data}`)
+      .replace(/abarito preliminar/g, 'abarito definitivo');
+  }
+}
+
+// Divide itens e textos em partes que cabem num documento do Firestore, a partir de banco/p{inicio}.
+function dividirBanco(json, inicio = 0) {
   const pares = [];
   const tam = (o) => JSON.stringify(o).length;
   const novo = () => ({ leg: [], ti: [], da: [], cadx: [], TX: {} });
-  json = { ...json }; for (const k of Object.keys(BANCOS_ESTATICOS)) delete json[k]; // estes não vão para o Firestore
-  let atual = novo(), n = 0;
+  let atual = novo(), n = inicio;
   const fechar = () => { pares.push(['banco/p' + n, atual]); n++; atual = novo(); };
   const LIM = 700000;
   for (const k of [...BK.filter((x) => !BANCOS_ESTATICOS[x]), 'cadx']) for (const d of json[k] || []) { if (tam(atual) + tam(d) > LIM) fechar(); atual[k].push(d); }
   for (const [k, v] of Object.entries(json.TX || {})) { if (tam(atual) + tam(v) > LIM) fechar(); atual.TX[k] = v; }
   fechar();
-  pares.push(['banco/meta', { partes: n, gerado: json.gerado || new Date().toISOString(), TXL: json.TXL || {}, ORIG: json.ORIG || ORIG, nleg: json.leg.length, nti: json.ti.length, nda: (json.da || []).length }]);
+  return { pares, partes: n };
+}
+
+async function importarBanco(json) {
+  const { pares, partes } = dividirBanco(json);
+  pares.push(['banco/meta', { partes, gerado: json.gerado || new Date().toISOString(), TXL: json.TXL || {}, ORIG: json.ORIG || ORIG, nleg: json.leg.length, nti: json.ti.length, nda: (json.da || []).length }]);
   await fb.gravarVarios(pares);
+}
+
+// Pacote com "acrescentar": true: grava em partes novas e não toca nas que já existem.
+// Item com id já presente fica de fora, então importar o mesmo arquivo duas vezes não duplica nada.
+async function acrescentarBanco(json) {
+  const meta = await fb.ler('banco/meta');
+  if (!meta) throw new Error('não há banco para receber o pacote');
+  const partes = await Promise.all(Array.from({ length: meta.partes }, (_, i) => fb.ler('banco/p' + i)));
+  if (partes.some((p) => !p)) throw new Error('não consegui ler o banco atual; tente com conexão');
+  const novos = { TX: {} };
+  let n = 0;
+  for (const k of ['leg', 'ti', 'da', 'cadx']) {
+    const ids = new Set(partes.flatMap((p) => p[k] || []).map((d) => String(d.id)));
+    novos[k] = (json[k] || []).filter((d) => !ids.has(String(d.id)));
+    n += novos[k].length;
+  }
+  if (!n) return 0;
+  for (const [k, v] of Object.entries(json.TX || {})) if (!partes.some((p) => p.TX && k in p.TX)) novos.TX[k] = v;
+  const r = dividirBanco(novos, meta.partes);
+  r.pares.push(['banco/meta', { ...meta, partes: r.partes }]);
+  await fb.gravarVarios(r.pares);
+  return n;
 }
 
 // ---------- registro de respostas ----------
@@ -866,6 +910,7 @@ function vAjustes() {
   <h3>Senha do app</h3><p class="mut">Para entrar no app instalado no iPad e no iPhone, onde o login do Google falha. É a mesma conta: mesmos dados. Mínimo de 6 caracteres.</p>
   <form data-act="definirSenha" class="linha"><input type="password" name="senha" placeholder="Nova senha" autocomplete="new-password" required minlength="6"><button class="btn sec">Salvar senha</button></form></section>
   <section><h2>Banco de questões</h2><p>${b ? `${b.leg.length} itens de legislação e Português, ${b.ti.length} de TI, ${b.da.length} de Direito Administrativo, ${(b.tr || []).length} de Transcrição e IA. Gerado em ${esc((b.gerado || '').slice(0, 10))}.` : 'Ainda não importado.'}</p>
+  <p class="mut">Um pacote de questões novas é somado ao banco. Um banco.json completo substitui o atual.</p>
   <label class="btn sec">Importar banco.json<input type="file" accept=".json,application/json" data-act="impBanco" hidden></label></section>
   <section><h2>Progresso</h2><p class="mut">Importa o arquivo de migração gerado a partir dos artefatos antigos. Mescla com o que já existe: não apaga nada.</p>
   <label class="btn sec">Importar progresso.json<input type="file" accept=".json,application/json" data-act="impProg" hidden></label>
@@ -1021,6 +1066,11 @@ document.addEventListener('change', async (ev) => {
       const j = JSON.parse(await f.text());
       if (act === 'impBanco') {
         if (!j.leg || !j.ti || !j.da) throw new Error('arquivo não parece ser o banco');
+        if (j.acrescentar) {
+          aviso('Acrescentando as questões…'); const n = await acrescentarBanco(j); S.banco = await carregarBanco();
+          aviso(n ? `${n} questões acrescentadas. Nada do que já existia mudou.` : 'Essas questões já estavam no app. Nada mudou.');
+          render(); return;
+        }
         aviso('Importando o banco…'); await importarBanco(j); S.banco = await carregarBanco(); aviso(`Banco importado: ${BK.map((b) => S.banco[b].length + ' ' + b).join(', ')}.`);
       } else { aviso('Importando o progresso…'); const r = await importarProgresso(j); aviso(`Progresso importado: ${r.confirmados} de ${r.docs} documentos gravados · ${r.hist} sessões · ${r.erros} erros no caderno.`); }
       render();

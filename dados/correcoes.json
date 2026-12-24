@@ -1,9 +1,146 @@
 {
- "_sobre": "Correções aplicadas por cima do banco do Firestore ao carregar (sem reimportar). Chave: banco -> id -> campos.",
+ "_sobre": "Correções aplicadas por cima do banco do Firestore ao carregar (sem reimportar). Chave: banco -> id -> campos. \"definitivo\": data em que saiu o gabarito definitivo (atualiza as menções ao preliminar); \"fora\": true tira do banco o item anulado.",
  "leg": {
   "94": {
    "q": "Segundo o texto do art. 20 da Lei 8.112/1990, ao entrar em exercício, o servidor nomeado para cargo efetivo fica sujeito a estágio probatório de vinte e quatro meses, avaliando-se assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade.",
    "c": "Art. 20, caput: é o texto literal da lei. Sem a ressalva “segundo o art. 20”, o item seria arriscado: prevalece que o estágio probatório acompanha os três anos da estabilidade (CF, art. 41, com a EC 19/1998; STF e STJ). Corrigido em 03/12/2026."
+  },
+  "5174": {
+   "definitivo": "23/12/2026"
+  },
+  "5175": {
+   "definitivo": "23/12/2026"
+  },
+  "5176": {
+   "definitivo": "23/12/2026"
+  },
+  "5177": {
+   "definitivo": "23/12/2026"
+  },
+  "5178": {
+   "definitivo": "23/12/2026"
+  },
+  "5179": {
+   "definitivo": "23/12/2026"
+  },
+  "5180": {
+   "definitivo": "23/12/2026"
+  },
+  "5181": {
+   "definitivo": "23/12/2026"
+  },
+  "5182": {
+   "fora": true
+  },
+  "5183": {
+   "definitivo": "23/12/2026"
+  },
+  "5184": {
+   "definitivo": "23/12/2026"
+  },
+  "5185": {
+   "definitivo": "23/12/2026"
+  },
+  "5186": {
+   "definitivo": "23/12/2026"
+  },
+  "5187": {
+   "definitivo": "23/12/2026"
+  },
+  "5188": {
+   "definitivo": "23/12/2026"
+  },
+  "5189": {
+   "definitivo": "23/12/2026"
+  },
+  "5190": {
+   "definitivo": "23/12/2026"
+  },
+  "5191": {
+   "definitivo": "23/12/2026"
+  },
+  "5192": {
+   "definitivo": "23/12/2026"
+  },
+  "5193": {
+   "definitivo": "23/12/2026"
+  },
+  "5194": {
+   "definitivo": "23/12/2026"
+  },
+  "5195": {
+   "definitivo": "23/12/2026"
+  },
+  "5196": {
+   "definitivo": "23/12/2026"
+  },
+  "5197": {
+   "definitivo": "23/12/2026"
+  },
+  "7256": {
+   "definitivo": "23/12/2026"
+  },
+  "7257": {
+   "definitivo": "23/12/2026"
+  },
+  "7258": {
+   "definitivo": "23/12/2026"
+  },
+  "7259": {
+   "definitivo": "23/12/2026"
+  },
+  "7260": {
+   "definitivo": "23/12/2026"
+  },
+  "7261": {
+   "definitivo": "23/12/2026"
+  },
+  "7262": {
+   "definitivo": "23/12/2026"
+  },
+  "7263": {
+   "definitivo": "23/12/2026"
+  },
+  "7264": {
+   "definitivo": "23/12/2026"
+  },
+  "7265": {
+   "definitivo": "23/12/2026"
+  },
+  "7266": {
+   "definitivo": "23/12/2026"
+  },
+  "7267": {
+   "definitivo": "23/12/2026"
+  }
+ },
+ "ti": {
+  "1084": {
+   "definitivo": "23/12/2026"
+  },
+  "1085": {
+   "definitivo": "23/12/2026"
+  },
+  "1086": {
+   "definitivo": "23/12/2026"
+  },
+  "1087": {
+   "definitivo": "23/12/2026"
+  },
+  "1088": {
+   "definitivo": "23/12/2026"
+  },
+  "1089": {
+   "definitivo": "23/12/2026"
+  },
+  "1090": {
+   "definitivo": "23/12/2026"
+  },
+  "1091": {
+   "definitivo": "23/12/2026"
+  },
+  "1092": {
+   "definitivo": "23/12/2026"
   }
  }
 }
