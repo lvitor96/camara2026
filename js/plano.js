@@ -164,6 +164,7 @@ export const MATERIAIS = [
   { g: 'Apostilas e cadernos', itens: [
     { t: 'Vol. 1 — CF, LC 95, RICD e Regimento Comum', u: 'https://drive.google.com/file/d/1eaCKfuiQ7IthTIOWWl-2t5Ueu5WsAKp-/view' },
     { t: 'Vol. 2 — 8.112, 9.784, 8.429, LAI, LGPD, 9.610, Dec. 9.203, 14.133 (conferido com o Planalto em 03/12; valores de 2026 da 14.133)', u: 'https://drive.google.com/file/d/1e8G8g_JtrE83dXqGlm7E2dsLwX16ziQ4/view' },
+    { t: 'Apostila de Linguística — itens 1 a 10, com mapas mentais e treino (iPad)', u: 'https://drive.google.com/file/d/1GK72olPeNN18s3PyzKM-9frgkLt271tr/view' },
     { t: 'Conferência das Leis 8.112, 9.784 e 14.133 com o Planalto (03/12/2026)', u: 'https://drive.google.com/file/d/1oW1prahHut5W6Sji6-87Oswd1h0CWEM5/view' },
     { t: 'Pasta de material próprio (Apêndice, Cadernos de Português e de Lógica, plano)', u: 'https://drive.google.com/drive/folders/1Kwyz8x3eEedT0o9mD25-GDC5SdjINeQU' },
     { t: 'Peça técnica — guia de treino (discursiva)', u: 'https://claude.ai/artifact/2DtjeHWPxj5hJUwnvDRupz' },
