@@ -23,10 +23,37 @@ const local = {
 const GRAUS = { c: 'Certeza', d: 'Dúvida', k: 'Chute' };
 const MOTIVOS = { cont: 'Falta de conteúdo', leit: 'Leitura do item', peg: 'Pegadinha da banca', chute: 'Chute', aten: 'Desatenção' };
 const INTERVALOS = [1, 3, 7, 15];
-const BANCOS = { leg: 'Legislação e Português', ti: 'TI e Dados', da: 'Dir. Administrativo', tr: 'Transcrição e IA' };
+// Banco = onde as respostas ficam guardadas (S[banco].it[id]). Não mover itens de banco: o histórico e os erros se soltariam.
+const BANCOS = { leg: 'Legislação, Português e outras', ti: 'TI e Dados', da: 'Dir. Administrativo', tr: 'Transcrição e IA' };
 // Bancos de itens autorais publicados como arquivo estático (não vêm do Firestore): somados ao banco na carga.
 const BANCOS_ESTATICOS = { tr: 'dados/banco-tr.json' };
 const BK = Object.keys(BANCOS);
+// Matéria = como os itens aparecem na tela (Questões e Caderno de erros). O banco leg guarda várias matérias.
+const MATERIAS = {
+  pt: { t: 'Português', b: 'leg' }, ing: { t: 'Inglês', b: 'leg' }, ling: { t: 'Linguística e redação oficial', b: 'leg' }, log: { t: 'Lógica', b: 'leg' },
+  leg: { t: 'Legislação', b: 'leg' }, da: { t: 'Dir. Administrativo', b: 'da' }, gp: { t: 'Gestão pública', b: 'leg' }, cp: { t: 'Ciência Política', b: 'leg' },
+  ti: { t: 'TI e Dados', b: 'ti' }, tr: { t: 'Transcrição e IA', b: 'tr' },
+};
+// Regras para o banco leg, pelo nome da fonte (campo n), na ordem. O que não casar com nenhuma é Legislação.
+// Os nomes sem prefixo (Compreensão de texto, Estratégia, Conflitos…) são de itens do diagnóstico, que só aparecem no caderno.
+const REGRAS_MATERIA = [
+  ['ling', /^Linguística|Redação oficial/],
+  ['cp', /^(Ciência Política|Formas e sistemas de governo|Política internacional)/],
+  ['pt', /^\d|Português|Língua Portuguesa|Texto, linguagem|^Compreensão de texto/],
+  ['ing', /Inglês|Língua Inglesa/],
+  ['log', /Lógica|^Raciocínio/],
+  ['gp', /Gestão|^(Reforma do Estado|Governança|Intermediação de interesses|Mudanças? |Estratégia|Planejamento|Conflitos)/],
+  ['da', /^(Organização administrativa|Ato administrativo|Responsabilidade civil)/],
+  ['ti', /^Hardware/],
+];
+function materia(b, d) {
+  if (b !== 'leg') return b;
+  const n = d.n || '';
+  // simulado misto: os itens de lei trazem o dispositivo em R; os demais são de Português
+  if (n.startsWith('Simulado de fixação')) return /^(RCCN|CF|RICD)/.test(d.R || '') ? 'leg' : 'pt';
+  const r = REGRAS_MATERIA.find(([, re]) => re.test(n));
+  return r ? r[0] : 'leg';
+}
 
 // ---------- estado ----------
 const S = {
@@ -43,9 +70,11 @@ const S = {
   ensaios: [], pecas: [], peca: null, provas: [], propostas: [],
   view: local.get('view', 'hoje'),
   foco: local.get('foco', false),
-  errAss: local.get('errAss', ''),
-  q: null, ens: null, filtros: local.get('filtros', { banco: 'leg', n: '', o: '', modo: 'novos', qtd: 20 }),
+  errAss: local.get('errMat', ''),
+  q: null, ens: null, filtros: local.get('filtros', { mat: 'leg', n: '', o: '', modo: 'novos', qtd: 20 }),
 };
+// filtro salvo pela versão anterior, que escolhia pelo banco
+if (!MATERIAS[S.filtros.mat]) { const { banco, ...f } = S.filtros; S.filtros = { ...f, mat: materia(BANCOS[banco] ? banco : 'leg', f) }; }
 const DOCS = { leg: 'dados/leg', ti: 'dados/ti', da: 'dados/da', tr: 'dados/tr', plano: 'dados/plano', cad: 'dados/caderno', cart: 'dados/cartoes', marcas: 'dados/marcas' };
 
 const timers = {};
@@ -463,14 +492,15 @@ function tabelaCalibracao(t) {
 }
 
 // ----- Questões -----
-function fontes(b) { return [...new Set(itens(b).map((d) => d.n))]; }
+function itensMat(m) { const b = MATERIAS[m].b; return itens(b).filter((d) => materia(b, d) === m); }
+function fontes(m) { return [...new Set(itensMat(m).map((d) => d.n))]; }
 function vQuestoes() {
   if (!S.banco) return `<h1>Questões</h1><p>Carregando o banco de questões… Se demorar e nada aparecer, o banco ainda não foi importado. Vá em <a href="#ajustes" data-view="ajustes">Ajustes</a> e importe o arquivo <code>banco.json</code>.</p>`;
   const f = S.filtros;
-  const opF = fontes(f.banco).map((n) => `<option ${f.n === n ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  const opF = fontes(f.mat).map((n) => `<option ${f.n === n ? 'selected' : ''}>${esc(n)}</option>`).join('');
   const disp = filtrar().length;
   return `<h1>Questões</h1><form class="filtros" data-form="filtros">
-    <label>Banco<select name="banco">${BK.map((b) => `<option value="${b}" ${f.banco === b ? 'selected' : ''}>${BANCOS[b]} (${itens(b).length})</option>`).join('')}</select></label>
+    <label>Matéria<select name="mat">${Object.keys(MATERIAS).map((m) => [m, itensMat(m).length]).filter(([m, n]) => n || f.mat === m).map(([m, n]) => `<option value="${m}" ${f.mat === m ? 'selected' : ''}>${MATERIAS[m].t} (${n})</option>`).join('')}</select></label>
     <label>Fonte<select name="n"><option value="">Todas</option>${opF}</select></label>
     <label>Origem<select name="o"><option value="">Todas</option>${Object.entries(ORIG).map(([k, v]) => `<option value="${k}" ${f.o === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label>Quais<select name="modo">${[['novos', 'Ainda não vistos'], ['erros', 'Só os que já errei'], ['todos', 'Todos']].map(([k, v]) => `<option value="${k}" ${f.modo === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -480,8 +510,8 @@ function vQuestoes() {
   <section class="dica"><h2>Como responder</h2><p>Antes de marcar C ou E, diga o grau de certeza. É isso que mostra, com os seus números, quando o chute compensa e quando deixar em branco. Antes de marcar C, procure o erro de propósito.</p></section>`;
 }
 function filtrar() {
-  const f = S.filtros; const st = S[f.banco];
-  return itens(f.banco).filter((d) => (!f.n || d.n === f.n) && (!f.o || origem(d) === f.o) && (
+  const f = S.filtros; const st = S[MATERIAS[f.mat].b];
+  return itensMat(f.mat).filter((d) => (!f.n || d.n === f.n) && (!f.o || origem(d) === f.o) && (
     f.modo === 'todos' ? true : f.modo === 'novos' ? !st.it[d.id] : (st.it[d.id] && st.it[d.id].e > 0)));
 }
 function iniciarSessao(lista, rotulo, banco, revisao = false) {
@@ -552,19 +582,24 @@ function pendentesRevisao() {
   const hoje = hojeISO();
   return Object.keys(S.cad.A).filter((k) => !S.cad.dom[k] && (!S.cad.rev[k] || (S.cad.rev[k].next || '') <= hoje));
 }
+// Filtro do caderno: '' (tudo), 'matéria' ou 'matéria|fonte'. Itens de ensaio (pv:) têm grupo próprio.
+function noAssunto(k) {
+  const ass = S.errAss; if (!ass) return true;
+  const [m, n] = ass.split('|'), d = acharItem(k);
+  return !!d && materia(k.split(':')[0], d) === m && (n === undefined || (d.n || '—') === n);
+}
 function vErros() {
   const todos = Object.entries(S.cad.A).filter(([k]) => !S.cad.dom[k]);
   const pend = new Set(pendentesRevisao());
   const filtro = S.errFiltro || 'pend';
-  // Assuntos presentes nos erros em aberto, agrupados por disciplina (banco)
+  // Assuntos presentes nos erros em aberto, agrupados por matéria
   const grupos = {};
-  todos.forEach(([k]) => { const d = acharItem(k); if (!d) return; const b = k.split(':')[0]; const g = grupos[b] = grupos[b] || {}; g[d.n || '—'] = (g[d.n || '—'] || 0) + 1; });
+  todos.forEach(([k]) => { const d = acharItem(k); if (!d) return; const b = materia(k.split(':')[0], d); const g = grupos[b] = grupos[b] || {}; g[d.n || '—'] = (g[d.n || '—'] || 0) + 1; });
   const ass = S.errAss || '';
-  const noAss = (k) => { if (!ass) return true; const [b] = k.split(':'); const [fb_, fn] = ass.split('|'); if (b !== fb_) return false; if (fn === undefined) return true; const d = acharItem(k); return d && (d.n || '—') === fn; };
-  let lista = todos.filter(([k]) => (filtro === 'todos' || pend.has(k)) && noAss(k));
-  if (filtro === 'semmot') lista = todos.filter(([k]) => !S.cad.mot[k] && noAss(k));
-  const pendF = [...pend].filter(noAss).length;
-  const NOMEB = { ...BANCOS, cad: 'Diagnóstico', pv: 'Ensaios' };
+  let lista = todos.filter(([k]) => (filtro === 'todos' || pend.has(k)) && noAssunto(k));
+  if (filtro === 'semmot') lista = todos.filter(([k]) => !S.cad.mot[k] && noAssunto(k));
+  const pendF = [...pend].filter(noAssunto).length;
+  const NOMEB = { ...Object.fromEntries(Object.entries(MATERIAS).map(([m, x]) => [m, x.t])), cad: 'Diagnóstico', pv: 'Ensaios' };
   const opAss = `<select data-act="errAss"><option value="">Todas as disciplinas</option>${Object.entries(grupos).map(([b, g]) => `<optgroup label="${esc(NOMEB[b] || b)}"><option value="${b}" ${ass === b ? 'selected' : ''}>${esc(NOMEB[b] || b)}: tudo (${Object.values(g).reduce((x, y) => x + y, 0)})</option>${Object.entries(g).sort((x, y) => x[0].localeCompare(y[0], 'pt')).map(([n, c]) => `<option value="${esc(b + '|' + n)}" ${ass === b + '|' + n ? 'selected' : ''}>${esc(n)} (${c})</option>`).join('')}</optgroup>`).join('')}</select>`;
   lista.sort((a, b) => (b[1].last || '').localeCompare(a[1].last || ''));
   const contMot = {}; todos.forEach(([k]) => { const m = S.cad.mot[k] || 'sem'; contMot[m] = (contMot[m] || 0) + 1; });
@@ -909,7 +944,7 @@ function vAjustes() {
   return `<h1>Ajustes</h1><section><h2>Conta</h2><p>${esc(S.user.email)}</p><button class="btn sec" data-act="sair">Sair</button>
   <h3>Senha do app</h3><p class="mut">Para entrar no app instalado no iPad e no iPhone, onde o login do Google falha. É a mesma conta: mesmos dados. Mínimo de 6 caracteres.</p>
   <form data-act="definirSenha" class="linha"><input type="password" name="senha" placeholder="Nova senha" autocomplete="new-password" required minlength="6"><button class="btn sec">Salvar senha</button></form></section>
-  <section><h2>Banco de questões</h2><p>${b ? `${b.leg.length} itens de legislação e Português, ${b.ti.length} de TI, ${b.da.length} de Direito Administrativo, ${(b.tr || []).length} de Transcrição e IA. Gerado em ${esc((b.gerado || '').slice(0, 10))}.` : 'Ainda não importado.'}</p>
+  <section><h2>Banco de questões</h2><p>${b ? `${Object.keys(MATERIAS).map((m) => [MATERIAS[m].t, itensMat(m).length]).filter(([, n]) => n).map(([t, n]) => t + ': ' + n).join(' · ')}. Gerado em ${esc((b.gerado || '').slice(0, 10))}.` : 'Ainda não importado.'}</p>
   <p class="mut">Um pacote de questões novas é somado ao banco. Um banco.json completo substitui o atual.</p>
   <label class="btn sec">Importar banco.json<input type="file" accept=".json,application/json" data-act="impBanco" hidden></label></section>
   <section><h2>Progresso</h2><p class="mut">Importa o arquivo de migração gerado a partir dos artefatos antigos. Mescla com o que já existe: não apaga nada.</p>
@@ -963,18 +998,17 @@ document.addEventListener('click', async (ev) => {
     case 'sair': await fb.sair(); location.reload(); break;
     case 'foco': S.foco = !S.foco; local.set('foco', S.foco); render(); break;
     case 'dia': S.diaSel = a.dataset.d; render(); break;
-    case 'iniciar': { const l = embaralhar(filtrar()).slice(0, +S.filtros.qtd); const f = S.filtros; iniciarSessao(l, (f.n || BANCOS[f.banco]) + (f.modo === 'erros' ? ' · meus erros' : ''), f.banco); break; }
+    case 'iniciar': { const l = embaralhar(filtrar()).slice(0, +S.filtros.qtd); const f = S.filtros; iniciarSessao(l, (f.n || MATERIAS[f.mat].t) + (f.modo === 'erros' ? ' · meus erros' : ''), MATERIAS[f.mat].b); break; }
     case 'grau': if (q && !q.feito) { q.gsel = a.dataset.g; render(); } break;
     case 'resp': if (q && !q.feito) { const r = a.dataset.a; q.ans[q.i] = r; q.grau[q.i] = r === 'B' ? '' : q.gsel; q.feito = true; registrar(q.banco, q.items[q.i], r, q.grau[q.i]); salvar(q.banco); salvar('cad'); render(); } break;
     case 'prox': if (q) { if (q.i < q.items.length - 1) { q.i++; q.feito = false; q.gsel = null; render(); window.scrollTo(0, 0); } else fecharSessao(); } break;
     case 'encerrar': if (q) { q.items = q.items.slice(0, q.ans.length); fecharSessao(); } break;
     case 'dominei': S.cad.dom[a.dataset.k] = new Date().toISOString(); delete S.cad.rev[a.dataset.k]; salvar('cad'); render(); break;
     case 'revisar': {
-      const ass = S.errAss || '';
-      const ks = pendentesRevisao().filter((k) => { if (!ass) return true; const [fb_, fn] = ass.split('|'); if (k.split(':')[0] !== fb_) return false; if (fn === undefined) return true; const d = acharItem(k); return d && (d.n || '—') === fn; });
+      const ks = pendentesRevisao().filter(noAssunto);
       const por = [...BK, 'pv'].map((b) => [b, ks.filter((k) => k.startsWith(b + ':')).map(acharItem).filter(Boolean)]).sort((x, y) => y[1].length - x[1].length);
       const [b, l] = por[0];
-      if (l.length) iniciarSessao(embaralhar(l).slice(0, 40), 'Revisão do caderno · ' + (BANCOS[b] || 'Ensaios'), b, true);
+      if (l.length) iniciarSessao(embaralhar(l).slice(0, 40), 'Revisão do caderno · ' + ((MATERIAS[(S.errAss || '').split('|')[0]] || {}).t || BANCOS[b] || 'Ensaios'), b, true);
       break;
     }
     case 'novoEnsaio': novoEnsaio(); break;
@@ -1038,7 +1072,7 @@ document.addEventListener('change', async (ev) => {
     salvarPeca(); render(); return;
   }
   if (t.dataset.act && t.dataset.act.startsWith('cart') && cart.mudanca(t.dataset.act, t)) return;
-  if (form) { S.filtros[t.name] = t.value; if (t.name === 'banco') S.filtros.n = ''; local.set('filtros', S.filtros); render(); return; }
+  if (form) { S.filtros[t.name] = t.value; if (t.name === 'mat') S.filtros.n = ''; local.set('filtros', S.filtros); render(); return; }
   const act = t.dataset.act;
   const dia = S.diaSel || hojeISO();
   if (act === 'marca') {
@@ -1052,7 +1086,7 @@ document.addEventListener('change', async (ev) => {
   } else if (act === 'motivo') {
     if (t.value) S.cad.mot[t.dataset.k] = t.value; else delete S.cad.mot[t.dataset.k]; salvar('cad');
   } else if (act === 'errFiltro') { S.errFiltro = t.value; render(); }
-  else if (act === 'errAss') { S.errAss = t.value; local.set('errAss', t.value); render(); }
+  else if (act === 'errAss') { S.errAss = t.value; local.set('errMat', t.value); render(); }
   else if (act === 'ensProva') {
     const pr = S.provas.find((p) => p.id === t.value); const e = S.ens;
     if (e) { if (pr) { e.provaId = pr.id; e.n = pr.n; e.corte = pr.corte || pr.n; e.blocosTxt = pr.blocosTxt || e.blocosTxt; e.nome = 'Ensaio ' + dm(e.data) + ' · ' + (pr.curto || pr.nome); } else delete e.provaId; render(); }
