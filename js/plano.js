@@ -43,37 +43,37 @@ const AJUSTES = {
 };
 const ajustar = (iso, lista) => lista.map((t) => (AJUSTES[iso] && AJUSTES[iso][t.k] ? { ...t, det: AJUSTES[iso][t.k] } : t));
 
-// S9 (10 a 16/01): revisão geral aprovada em 20/12. Dois imersivos por dia (ouvir no carro), Apêndice só com
+// S9 (10 a 16/01): revisão geral aprovada em 20/12. Duas matérias por dia, em videoaula (pedido de 01/01) ou, se ela não sair, no áudio R1–R10 (reserva), Apêndice só com
 // errados, acertados com Dúvida/Chute e não respondidos (teto ~80/dia). Fonte: plano-revisao-s9/ no projeto.
-const IMERSIVO = 'Ouvir no carro; se não der, entram nas 4 h e o Apêndice do dia encolhe.';
+const IMERSIVO = 'Duas videoaulas por matéria, com MP3 para o carro. Matéria sem videoaula: ouvir o áudio de revisão já planejado (R). Se não der fora do horário de estudo, entram nas 4 h e o Apêndice do dia encolhe.';
 const S9 = {
   '2027-01-11': [
-    { k: 'imer', t: 'Imersivos R1 Português · R2 Lógica', h: '1 h', det: IMERSIVO },
+    { k: 'imer', t: 'Videoaulas: Português · Lógica (reserva: áudios R1 e R2)', h: '1 h', det: IMERSIVO },
     { k: 'corr', t: 'Correção do ensaio de 10/01', h: '1h30', det: 'Erros para o caderno, com o motivo; P1 e P2 contra 18 / 27 / 54' },
     { k: 'ap', t: 'Apêndice: RICD arts. 1º a 94', h: '1 h', det: 'Só errados, Dúvida/Chute e não respondidos' },
     { k: 'port', t: 'Português: simulado do Caderno, itens 31–61', h: '1 h', det: 'Cronometrado, “?” nos chutes. Relatório de revisão no caderno de Português do NotebookLM' },
   ],
   '2027-01-12': [
-    { k: 'imer', t: 'Imersivos R3 Direito Administrativo · R4 Ciência Política', h: '1h10', det: IMERSIVO },
+    { k: 'imer', t: 'Videoaulas: Direito Administrativo · Ciência Política (reserva: áudios R3 e R4)', h: '1h10', det: IMERSIVO },
     { k: 'ap', t: 'Apêndice: 8.112, 9.784, 8.429, 14.133 e Decreto 9.203', h: '1h30', det: 'Só errados, Dúvida/Chute e não respondidos; teto ~80' },
     { k: 'err', t: 'Caderno de erros: DA e CP', h: '1 h', det: 'Relatórios de revisão nos cadernos de DA e CP do NotebookLM' },
     { k: 'port', t: 'Português: só os erros', h: '30 min', det: 'Caderno de erros, LP pendentes' },
   ],
   '2027-01-13': [
-    { k: 'imer', t: 'Imersivos R5 Linguística · R6 Técnica legislativa e comunicações', h: '1h10', det: IMERSIVO },
+    { k: 'imer', t: 'Videoaulas: Linguística · Técnica legislativa e comunicações (reserva: áudios R5 e R6)', h: '1h10', det: IMERSIVO },
     { k: 'ap', t: 'Apêndice: LC 95 + cartões da LC 95 e dos pronomes de tratamento + mapa mental', h: '1 h', det: '' },
     { k: 'disc', t: 'Discursiva: 1 questão de 20 linhas', h: '40 min', det: '10 min de plano, 25 de escrita, 5 de revisão. Correção amanhã' },
     { k: 'err', t: 'Caderno de erros: Linguística (coesão primeiro) e Lógica + 15 itens de Lógica', h: '1 h', det: 'Relatórios de revisão nos cadernos de Linguística, TL/CO e Lógica' },
   ],
   '2027-01-14': [
-    { k: 'imer', t: 'Imersivos R7 Transcrição e IA · R8 TI e Dados', h: '1 h', det: IMERSIVO },
+    { k: 'imer', t: 'Videoaulas: Transcrição e IA · TI e Dados (reserva: áudios R7 e R8)', h: '1 h', det: IMERSIVO },
     { k: 'ap', t: 'Apêndice: LAI, LGPD e 9.610; banco tr', h: '1h30', det: 'Simulado de Transcrição de 17/12, se ainda não feito' },
     { k: 'disc', t: 'Correção da discursiva de ontem', h: '20 min', det: 'Pelo padrão fixo de correção' },
     { k: 'err', t: 'Caderno de erros: TI e Transcrição', h: '40 min', det: 'Relatórios de revisão nos cadernos de TI e de Transcrição' },
     { k: 'ing', t: 'Inglês: 1 texto de prova anterior', h: '30 min', det: 'Sem áudio' },
   ],
   '2027-01-15': [
-    { k: 'imer', t: 'Imersivos R9 Regimento Interno · R10 Regimento Comum + CF', h: '1h10', det: IMERSIVO },
+    { k: 'imer', t: 'Videoaulas: Regimento Interno · Regimento Comum + CF (reserva: áudios R9 e R10)', h: '1h10', det: IMERSIVO },
     { k: 'bloco', t: 'Leitura corrida de RICD e RCCN, artigos marcados', h: '2 h', det: 'Relatórios de revisão do RICD e do RCCN/CF no NotebookLM' },
     { k: 'ap', t: 'Apêndice: RICD arts. 95 em diante, RCCN e CF', h: '1 h', det: 'Só errados, Dúvida/Chute e não respondidos' },
   ],
