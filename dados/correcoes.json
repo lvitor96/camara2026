@@ -115,6 +115,15 @@
   }
  },
  "ti": {
+  "115": {
+   "q": "Data Studio, ferramenta do Google que já foi denominada Looker Studio, permite criar relatórios e painéis interativos a partir de diversas fontes de dados.",
+   "c": "O nome mudou duas vezes: Data Studio virou Looker Studio em outubro de 2022 e voltou a ser Data Studio em abril de 2026. O edital usa Data Studio. Corrigido em 01/01/2027: o item dizia que Looker Studio era o nome atual.",
+   "FS": "Google Cloud — Data Studio (documentação)",
+   "FU": "https://docs.cloud.google.com/data-studio/welcome"
+  },
+  "116": {
+   "c": "Power BI é da Microsoft; o Data Studio (chamado Looker Studio entre outubro de 2022 e abril de 2026) é do Google; o Tableau pertence à Salesforce."
+  },
   "1084": {
    "definitivo": "23/12/2026"
   },
